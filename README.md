@@ -4,6 +4,10 @@
 [![Download the launcher](https://img.shields.io/github/v/release/Inverticus/OpenThief?include_prereleases&label=Download&style=for-the-badge)](https://github.com/Inverticus/OpenThief/releases/latest)
 [![Documentation](https://img.shields.io/badge/Documentation-read%20the%20guides-d6ab52?style=for-the-badge)](https://inverticus.github.io/OpenThief/)
 
+[![Decompiled](https://decomp.dev/Inverticus/OpenThief.svg?mode=shield&measure=matched_code_percent&category=main&label=Decompiled)](https://decomp.dev/Inverticus/OpenThief)
+[![Functions](https://decomp.dev/Inverticus/OpenThief.svg?mode=shield&measure=matched_functions&category=main&label=Functions)](https://decomp.dev/Inverticus/OpenThief)
+[![Progress report](https://github.com/Inverticus/OpenThief/actions/workflows/build.yml/badge.svg)](https://github.com/Inverticus/OpenThief/actions/workflows/build.yml)
+
 **T3SDK** is a modding SDK for **Thief: Deadly Shadows** (Ion Storm, 2004), PC.
 It fixes the PC version's display problems, loads mods into your installed
 copy of the game, and gives them access to the engine. The goal is mods as
@@ -265,9 +269,15 @@ your own copy of `T3Main.exe` and writes its results into ignored folders.
   [wibo](https://github.com/decompals/wibo) instead.
 - **Matching**: `tools/agent/` is the per-function loop used by people and AI
   agents alike (claim a function, get its context, try a candidate, pass the
-  strict gate); see [docs/matching.md](docs/matching.md). Progress is published
-  on [decomp.dev](https://decomp.dev) by CI
-  ([docs/decomp-dev.md](docs/decomp-dev.md)).
+  strict gate); see [docs/matching.md](docs/matching.md).
+- **Progress**: `tools/progress_report.py write` turns a local build's objdiff
+  report into `progress/PC_20040610/report.json`, which is committed; CI
+  checks that it matches `src/` and publishes it to
+  [decomp.dev](https://decomp.dev/Inverticus/OpenThief)
+  ([docs/decomp-dev.md](docs/decomp-dev.md)). The code by unit, matched in
+  colour:
+
+  [![decomp.dev progress by unit](https://decomp.dev/Inverticus/OpenThief.svg?w=512&h=256)](https://decomp.dev/Inverticus/OpenThief)
 
 ## Contributing
 
