@@ -239,7 +239,7 @@
         <p class="row center">
           <button
             class="btn small"
-            onclick={() => api.openLink("https://github.com/Inverticus/OpenThief/blob/main/docs/mods.md")}
+            onclick={() => api.openLink("https://github.com/Inverticus/OpenThief/blob/master/docs/mods.md")}
           >
             <Icon name="book" size={14} />The mod package format
           </button>
