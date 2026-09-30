@@ -4,7 +4,7 @@ contact_links:
     url: https://inverticus.github.io/OpenThief/
     about: Player guide, mod-author guide and API reference.
   - name: Add a mod to the mod index
-    url: https://github.com/Inverticus/OpenThief/blob/master/modindex/README.md
+    url: https://github.com/Inverticus/OpenThief/blob/main/modindex/README.md
     about: Mods are added with a pull request, not an issue.
   - name: Report a security problem
     url: https://github.com/Inverticus/OpenThief/security/advisories/new
