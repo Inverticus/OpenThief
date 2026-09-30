@@ -182,8 +182,8 @@ export default defineConfig({
       // Runs in the browser: no references to this module's variables.
       pattern: ({ filePath }) =>
         filePath === "reference/api.md"
-          ? "https://github.com/Inverticus/OpenThief/edit/master/sdk/include/t3sdk/t3sdk.h"
-          : `https://github.com/Inverticus/OpenThief/edit/master/docs/${filePath}`,
+          ? "https://github.com/Inverticus/OpenThief/edit/main/sdk/include/t3sdk/t3sdk.h"
+          : `https://github.com/Inverticus/OpenThief/edit/main/docs/${filePath}`,
       text: "Edit this page on GitHub",
     },
     socialLinks: [

@@ -17,4 +17,4 @@
 
 - [ ] No game files, extracted assets, raw decompiler output or disassembly
 - [ ] No personal data (local paths, user names, keys)
-- [ ] Commit messages follow Conventional Commits ([CONTRIBUTING.md](https://github.com/Inverticus/OpenThief/blob/master/CONTRIBUTING.md))
+- [ ] Commit messages follow Conventional Commits ([CONTRIBUTING.md](https://github.com/Inverticus/OpenThief/blob/main/CONTRIBUTING.md))
