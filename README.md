@@ -4,8 +4,8 @@
 [![Download the launcher](https://img.shields.io/github/v/release/Inverticus/OpenThief?include_prereleases&label=Download&style=for-the-badge)](https://github.com/Inverticus/OpenThief/releases/latest)
 [![Documentation](https://img.shields.io/badge/Documentation-read%20the%20guides-d6ab52?style=for-the-badge)](https://inverticus.github.io/OpenThief/)
 
-[![Decompiled](https://decomp.dev/Inverticus/OpenThief.svg?mode=shield&measure=matched_code_percent&category=main&label=Decompiled)](https://decomp.dev/Inverticus/OpenThief)
-[![Functions](https://decomp.dev/Inverticus/OpenThief.svg?mode=shield&measure=matched_functions&category=main&label=Functions)](https://decomp.dev/Inverticus/OpenThief)
+[![Decompiled](https://bytematch.dev/Inverticus/OpenThief.svg?mode=shield&measure=matched_code_percent&category=main&label=Decompiled)](https://bytematch.dev/Inverticus/OpenThief)
+[![Functions](https://bytematch.dev/Inverticus/OpenThief.svg?mode=shield&measure=matched_functions&category=main&label=Functions)](https://bytematch.dev/Inverticus/OpenThief)
 [![Progress report](https://github.com/Inverticus/OpenThief/actions/workflows/build.yml/badge.svg)](https://github.com/Inverticus/OpenThief/actions/workflows/build.yml)
 
 **T3SDK** is a modding SDK for **Thief: Deadly Shadows** (Ion Storm, 2004), PC.
@@ -274,11 +274,11 @@ your own copy of `T3Main.exe` and writes its results into ignored folders.
 - **Progress**: `tools/progress_report.py write` turns a local build's objdiff
   report into `progress/PC_20040610/report.json`, which is committed; CI
   checks that it matches `src/` and publishes it to
-  [decomp.dev](https://decomp.dev/Inverticus/OpenThief)
-  ([docs/decomp-dev.md](docs/decomp-dev.md)). The code by unit, matched in
+  [bytematch.dev](https://bytematch.dev/Inverticus/OpenThief)
+  ([docs/bytematch.md](docs/bytematch.md)). The code by unit, matched in
   colour:
 
-  [![decomp.dev progress by unit](https://decomp.dev/Inverticus/OpenThief.svg?w=512&h=256)](https://decomp.dev/Inverticus/OpenThief)
+  [![bytematch.dev progress by unit](https://bytematch.dev/Inverticus/OpenThief.svg?w=512&h=256)](https://bytematch.dev/Inverticus/OpenThief)
 
 ## Contributing
 
@@ -309,5 +309,5 @@ config/PC_20040610/      symbols.txt, splits.txt
 docs/                    engine notes, SDK and launcher guides, formats, matching, current status
 site/                    the documentation site (VitePress) built from docs/
 orig/PC_20040610/        your copy of T3Main.exe for the workbench (never committed)
-.github/workflows/       CI: launcher and SDK builds, releases, the decomp.dev report, the docs site
+.github/workflows/       CI: launcher and SDK builds, releases, the bytematch.dev report, the docs site
 ```
