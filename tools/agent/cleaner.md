@@ -23,12 +23,17 @@ include. It was nine files with six conflicting copies of one class.
 | `clean find <addr or name> ...` | what an address, class or name is called now, and in which header |
 | `clean name <plan.json> --task <ID>` | register names with their evidence |
 | `clean check <file.cpp> ...` | compile, and compare every function with the game |
-| `clean submit <ID> <file.cpp> ... [--partial]` | hand over; give all your files each time |
+| `clean submit <ID> <file.cpp> ... [--partial]` | hand over; give all your files each time. It can wait minutes for other agents' edits: run it with a timeout of 600000 |
+| `clean rename <Class::Old> <Class::New> --why "..."` | a better name for a member, in its class, the derived ones and their users; it lists the uses it could not decide. `clean rename <cOld> <cNew>` renames a class and its files |
+| `clean unname <addr> [<name>]` | take back an entry that is on the wrong address |
 
 ## Loop
 
 1. `clean task <ID>`, then read your units with the command it prints (in
-   parts of about ten units). Read the old headers they include.
+   parts of about ten units). Read the old headers they include. The exe keeps
+   the functions of one source file next to each other: neighbours in the list
+   are often one class or one subject, and the clean files it names as near
+   your functions may be where some of them belong.
 2. Work out what the system is: which placeholder classes are really one class
    (same vtable, same fields at the same offsets, one calls the other on
    `this`), and what each is for. Decide the files.
@@ -47,8 +52,10 @@ include. It was nine files with six conflicting copies of one class.
 - One class per header, in a `#ifndef GAME_<SYSTEM>_<CLASS>_H` guard. A tiny
   struct used by one class only may share its header. Free functions of a
   system go in a header and source named after what they do.
+- A class that has a clean `.cpp` already: add your functions to it, where
+  their addresses put them, and hand that file over with yours.
 - A line `// FUNCTION: 0x10B3E820` right before each function. No decorated
-  name, except for a destructor the compiler writes itself
+  name, except for what the compiler writes itself, such as a destructor
   (`// FUNCTION: 0x10B3E820 ??_GcFoo@@UAEPAXI@Z`, on no definition).
 - Headers and sources never include the old `include/Game/<Class>.h` files or
   copy their placeholder classes. They include `Core/Core.h`, the script
@@ -65,6 +72,9 @@ include. It was nine files with six conflicting copies of one class.
 Other agents work at the same time. Before you declare any class, function or
 global that is not yours alone, `clean find` it (address or placeholder name).
 
+- Change a shared header in one edit that leaves it whole, and `clean check` a
+  file that uses it right after: every other agent compiles against it. Write a
+  new one complete. Never overwrite a header that exists.
 - It has a clean header: include it. Missing a member? Add it to that header:
   a method, or a named field in place of unknown bytes at its offset. Never
   remove, move or rename what is there; read the file again right before you
@@ -94,7 +104,8 @@ global that is not yours alone, `clean find` it (address or placeholder name).
   "GetStats() returns it; slot 0 reads a statistic by name"]}`. Addresses for
   functions and globals, placeholder names for classes. Add `"folded"` as a
   third item when the linker folded two identical functions into that address
-  and both names are right.
+  and both names are right, `"overload"` when the name is also another
+  function's with other arguments.
 
 ## Code
 
@@ -120,6 +131,10 @@ global that is not yours alone, `clean find` it (address or placeholder name).
   `const float` becomes a variable of its own. When the game keeps a second copy
   of a number near a class's vtable, that is what its source had: declare it at
   the top of the .cpp file, with a name.
+- A constructor or destructor with nothing in it was often never written: leave
+  it out of the class, and the compiler's own goes on a marker line
+  (`// FUNCTION: 0x10962860 ??0cFoo@@QAE@XZ`). That also makes derived classes
+  inline it, as the game's do.
 - `0.0f == X` and `X == 0.0f` differ. So does the order of a sum's terms.
 - Passing an object by value, a smart pointer's assignment and a destructor
   leave exception tables: write the class, not its expansion.

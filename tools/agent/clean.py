@@ -7,7 +7,8 @@
     python tools/agent/clean.py asm <address> | field <offset> # read the exe; script classes with a member there
     python tools/agent/clean.py check <file.cpp> ...           # compile and compare every function with the exe
     python tools/agent/clean.py submit <ID> <file.cpp> ... [--partial]   # check, then hand the files over
-    python tools/agent/clean.py rename <old> <new> --why ".."  # a better name, in every clean file
+    python tools/agent/clean.py rename <old> <new> --why ".."  # a better name, in every clean file (Class::Member)
+    python tools/agent/clean.py unname <address> [<name>]      # take a wrong entry out of the registry
     python tools/agent/clean.py status                         # tasks handed over
     python tools/agent/clean.py land [--dry-run]               # lead: move the functions out of their old units
 
@@ -27,13 +28,14 @@ to config/<version>/names.txt.
 """
 import argparse
 import collections
+import hashlib
 import json
 import os
 import re
 import sys
 import tempfile
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
@@ -60,6 +62,11 @@ BANNED = [(re.compile(r"\b(?:__asm|_emit|__declspec\s*\(\s*naked)"), "inline ass
            "rows of VirtualN(): use UNKNOWN_VIRTUALS(first, count) from Core/VTable.h"),
           (re.compile(r"\(\s*(?:char|BYTE|unsigned char)\s*\*\s*\)\s*\w+\s*\+\s*(?:0x)?\d"), "pointer plus offset: "
            "declare the field")]
+
+
+def norm(name: str) -> str:
+    """A name without what demangling adds to it: `cArray<struct X>::Add` and `cArray<X>::Add` are one."""
+    return re.sub(r"\s+", "", re.sub(r"\b(?:struct|class|enum|union) ", "", name))
 
 
 class State:
@@ -89,7 +96,7 @@ class State:
 class CleanCheck(verify._Check):
     """The gate's rules for names: an address answers to its names in symbols.txt and to the registered one."""
     registry: dict = {}
-    registry_index: Dict[str, str] = {}
+    registry_index: Dict[str, Set[str]] = {}
     unregistered: Dict[int, str] = {}
     addresses: Dict[str, int] = {}
 
@@ -98,26 +105,31 @@ class CleanCheck(verify._Check):
         cache = self.v.__dict__.setdefault("_qualified", {})
         if address not in cache:
             dem = demangle(self.p, names)
-            cache[address] = {qualified_name(n, dem.get(n, "")) for n in names}
+            cache[address] = {norm(qualified_name(n, dem.get(n, ""))) for n in names}
         return cache[address]
 
     def allowed(self, address: int, name: str) -> Optional[str]:
-        qualified = qualified_name(name, self.dem.get(name, ""))
+        qualified = norm(qualified_name(name, self.dem.get(name, "")))
         known = self.p.by_name.get(name)
         if known is not None and known.address != address and not SPECIAL.match(name):
             return f"{qualified} is at {fmt_addr(known.address)}, the game uses {fmt_addr(address)} here"
         entry = self.registry["symbols"].get(fmt_addr(address))
         if entry:
-            if qualified in entry["names"] or SPECIAL.match(name):
+            registered = {norm(n) for n in entry["names"]}
+            if qualified in registered or SPECIAL.match(name):
+                return None
+            # the source says the registered name, which tools/cc.py turned into the first one symbols.txt has
+            if known is not None and is_placeholder(qualified.split("::")[-1]) and registered & self._names(address):
                 return None
             return f"{fmt_addr(address)} is registered as {' / '.join(entry['names'])}, not {qualified}: use that " \
                    f"name (its header: clean.py find {entry['names'][0]})"
         if SPECIAL.match(name) or qualified in self._names(address) \
                 or qualified.split("::")[-1].lower().endswith(f"_{address:08x}"):
             return None
-        other = self.registry_index.get(qualified)
-        if other and other != fmt_addr(address):
-            return f"{qualified} is registered for {other}; the game uses {fmt_addr(address)} here"
+        others = self.registry_index.get(qualified)
+        if others and fmt_addr(address) not in others:
+            return f"{qualified} is registered for {', '.join(sorted(others))}; the game uses {fmt_addr(address)} here " \
+                   f"(an overload? register it with \"overload\" as third item)"
         # not registered yet: one address, one name all the same
         said = self.unregistered.setdefault(address, qualified)
         there = self.addresses.setdefault(qualified, address)
@@ -153,9 +165,10 @@ def definitions(text: str) -> Dict[int, Tuple[str, str]]:
     for m in FUNCTION_MARKER.finditer(text):
         rest = text[m.end():m.end() + 1500]
         rest = re.sub(r"^(?:\s*//[^\n]*\n|\s+)*", "", rest)
-        d = re.match(r"[^{;]*?((?:\w+(?:<[^>{;]*>)?::)*(?:~?\w+|operator[^(]{1,12}))\s*\(", rest)
+        d = re.match(r"[^{;]*?((?:\w+(?:<[^>{;]*>)?::)*(?:operator\(\)|operator[^(\w]{1,4}|operator [^(]{1,40}|~?\w+))\s*\(",
+                     rest)
         out[int(m.group(1), 16)] = (m.group(2).strip().split(" ")[0] if m.group(2).strip() else "",
-                                    re.sub(r"\s+", "", d.group(1)) if d else "")
+                                    norm(d.group(1)) if d else "")
     return out
 
 
@@ -169,7 +182,8 @@ def placeholders(text: str) -> List[str]:
     return PLACEHOLDER.findall(bare)
 
 
-def check_file(p: Project, v: verify.Verifier, path: Path, work: Path) -> dict:
+def check_file(p: Project, v: verify.Verifier, path: Path, work: Path, part: Tuple[int, int] = (0, 1)) -> dict:
+    """The file's functions against the exe; `part` (i, n) takes every n-th of them, for n processes to share."""
     text = path.read_text(encoding="utf-8")
     out = {"file": path, "text": text, "problems": lint(text), "results": {}, "log": ""}
     wanted = definitions(text)
@@ -187,11 +201,14 @@ def check_file(p: Project, v: verify.Verifier, path: Path, work: Path) -> dict:
     dem = demangle(p, defined)
     by_qualified = collections.defaultdict(list)
     for name in defined:
-        by_qualified[qualified_name(name, dem.get(name, ""))].append(name)
-    for address, (decorated, qualified) in wanted.items():
+        by_qualified[norm(qualified_name(name, dem.get(name, "")))].append(name)
+    for address, (decorated, qualified) in list(wanted.items())[part[0]::part[1]]:
         # tools/cc.py gives a function its address's name in symbols.txt, whatever the source calls it
         candidates = [decorated] if decorated else by_qualified.get(qualified, []) \
             + [n for n in v.names_at(address) if n in defined]
+        if not candidates and re.search(r"\boperator\w", qualified):  # a conversion: `const char*` or `char const *`
+            owner = qualified.split("operator")[0]
+            candidates = [n for q, ns in by_qualified.items() if re.match(re.escape(owner) + r"operator\w", q) for n in ns]
         best = None
         for symbol in dict.fromkeys(candidates):
             res = v.run(address, None, work / f"{address:08X}", symbol=symbol, compiled=obj_path)
@@ -207,38 +224,126 @@ def check_file(p: Project, v: verify.Verifier, path: Path, work: Path) -> dict:
 
 
 def two_places(results: List[dict]) -> List[Tuple[dict, str]]:
-    """Constructors and destructors need no registering, but each is one function all the same: those that these
-    files use for two addresses. The usual cause is a class between the two that the source leaves out."""
+    """A decorated name is one function or variable: those that these files use for two addresses. For constructors
+    and destructors, which need no registering, the usual cause is a class between the two that the source leaves
+    out; for the rest, an overload that the source calls with the wrong arguments."""
     seen: Dict[str, int] = {res.symbol: a for r in results for a, res in r["results"].items() if res.match}
     out = []
     for r in results:
         for a, res in r["results"].items():
             for b in res.bindings:
-                if b.name.startswith("??") and not b.name.startswith("??_C@") and b.kind in ("function", "data") \
+                if b.name.startswith("?") and not b.name.startswith("??_C@") and b.kind in ("function", "data") \
                         and seen.setdefault(b.name, b.addr) != b.addr:
+                    hint = " (is a class between the two missing?)" if re.match(r"\?\?[01]", b.name) else ""
                     out.append((r, f"{fmt_addr(a)}: {b.name} is at {fmt_addr(seen[b.name])}, the game uses "
-                                   f"{fmt_addr(b.addr)} here (is a class between the two missing?)"))
+                                   f"{fmt_addr(b.addr)} here{hint}"))
     return out
 
 
 def verifier(p: Project, state: State) -> verify.Verifier:
     names = state.names()
     CleanCheck.registry = names
-    CleanCheck.registry_index = {n: a for a, e in names["symbols"].items() for n in e["names"]}
+    CleanCheck.registry_index = collections.defaultdict(set)
+    for a, e in names["symbols"].items():
+        for n in e["names"]:
+            CleanCheck.registry_index[norm(n)].add(a)
     CleanCheck.unregistered, CleanCheck.addresses = {}, {}
     verify._Check = CleanCheck
     return verify.Verifier(p)
 
 
-def run_checks(p: Project, state: State, paths: List[Path]) -> List[dict]:
-    v = verifier(p, state)
+JOBS = int(os.environ.get("T3_JOBS", 4))
+
+
+PART = 30  # functions: more are shared out over processes, since comparing is Python and holds one core
+
+
+def check_files(p: Project, v: verify.Verifier, parts: List[Tuple[Path, Tuple[int, int]]]) -> List[dict]:
     v.names_at(0)
     p.by_name, p.by_addr  # noqa: B018 - filled before the threads start
     work = Path(tempfile.mkdtemp(prefix="clean-", dir=p.state_dir("tmp")))
-    with ThreadPoolExecutor(min(6, max(1, len(paths)))) as ex:
-        results = list(ex.map(lambda x: check_file(p, v, x, work / x.stem), paths))
+    with ThreadPoolExecutor(min(4, max(1, len(parts)))) as ex:
+        return list(ex.map(lambda x: check_file(p, v, x[0], work / f"{x[0].stem}-{x[1][0]}", x[1]), parts))
+
+
+def check_part(job: Tuple[str, List[Tuple[Path, Tuple[int, int]]]]) -> Tuple[List[dict], Dict[int, str]]:
+    p = Project(job[0])
+    return check_files(p, verifier(p, State(p)), job[1]), CleanCheck.unregistered
+
+
+def clean_files(p: Project) -> List[Path]:
+    return [f.resolve() for d in (p.include_dir, p.src_dir) for s in SYSTEMS
+            for f in sorted((d / "Game" / s).rglob("*")) if f.suffix in (".h", ".cpp")]
+
+
+def handed_over(p: Project, state: State) -> List[Path]:
+    """The clean sources that count: landed in this round or an earlier one, or handed over by a task."""
+    landed = {(p.src_dir / u.source).resolve() for u in p.units() if not u.auto}
+    given = {(p.root / f).resolve() for r in state.submitted().values() for f in r.get("files", {})}
+    return [f for f in clean_files(p) if f.suffix == ".cpp" and f in landed | given]
+
+
+class Holds:
+    """What each clean file and its headers were when all its functions last matched: a hand-over compiles only the
+    files of others that something changed for since, and says what."""
+
+    def __init__(self, p: Project, state: State):
+        self.p, self.dir, self.sums = p, state.dir / "holds", {}
+
+    def sum(self, f: Path) -> str:
+        if f not in self.sums:
+            self.sums[f] = hashlib.sha1(f.read_bytes()).hexdigest() if f.is_file() else ""
+        return self.sums[f]
+
+    def record_path(self, f: Path) -> Path:
+        return self.dir / (f.resolve().relative_to(self.p.src_dir).as_posix().replace("/", "~") + ".json")
+
+    def now(self, f: Path) -> Dict[str, str]:
+        return {x.relative_to(self.p.root).as_posix(): self.sum(x) for x in {f.resolve()} | includes(self.p, f)
+                if self.p.root in x.parents}
+
+    def changed(self, f: Path) -> List[str]:
+        was, now = read_json(self.record_path(f), {}) or {}, self.now(f)
+        return sorted(k for k in was.keys() | now.keys() if was.get(k) != now.get(k))
+
+    def record(self, f: Path, now: Dict[str, str]) -> None:
+        self.dir.mkdir(exist_ok=True)
+        atomic_write(self.record_path(f), json.dumps(now, indent=0, sort_keys=True))
+
+
+def holds(r: dict) -> bool:
+    return not r["log"] and not r["problems"] and all(x.match for x in r["results"].values())
+
+
+def run_checks(p: Project, state: State, paths: List[Path]) -> List[dict]:
+    seen = Holds(p, state)
+    before = {f: seen.now(f) for f in paths if f.is_file()}
+    size = {f: len(FUNCTION_MARKER.findall(f.read_text(encoding="utf-8"))) if f.is_file() else 0 for f in paths}
+    shares = [(f, (i, n)) for f in paths for n in [max(1, -(-size[f] // PART))] for i in range(n)]
+    jobs = min(JOBS, sum(size.values()) // PART)
+    if jobs > 1:
+        with ProcessPoolExecutor(jobs) as ex:
+            parts = list(ex.map(check_part, [(p.version, shares[i::jobs]) for i in range(jobs)]))
+        verifier(p, state)
+        got = [r for part, _ in parts for r in part]
+        for _, unregistered in parts:
+            CleanCheck.unregistered.update(unregistered)
+    else:
+        got = check_files(p, verifier(p, state), shares)
+    whole: Dict[Path, dict] = {}
+    for r in got:  # a file's parts make one result again
+        first = whole.setdefault(r["file"], r)
+        if first is not r:
+            first["results"].update(r["results"])
+            first["problems"] += [x for x in r["problems"] if x not in first["problems"]]
+            first["log"] = first["log"] or r["log"]
+    results = [whole[f] for f in paths]
     for r, problem in two_places(results):
         r["problems"].append(problem)
+    if not CleanCheck.unregistered:
+        for r in results:
+            if holds(r) and r["file"] in before:
+                seen.record(r["file"], before[r["file"]])
     return results
 
 
@@ -277,12 +382,16 @@ def cmd_task(p: Project, state: State, args) -> int:
         sys.exit(f"no task {args.id}")
     print(f"{args.id}: {task['title']}\nfunctions {len(task['functions'])}, units {len(task['units'])}")
     names = state.names()["symbols"]
+    done = {a: f for f in clean_files(p) if f.suffix == ".cpp" for a in definitions(f.read_text(encoding="utf-8"))}
     for a, unit in task["functions"].items():
         f = p.by_addr.get(int(a, 16))
         dem = demangle(p, [f.name]) if f else {}
         entry = names.get(a)
         print(f"  {a} {f.size if f else 0:5}  {qualified_name(f.name, dem.get(f.name, '')) if f else '?':<56} {unit}"
-              + (f"  -> {entry['names'][0]}" if entry else ""))
+              + (f"  -> {entry['names'][0]}" if entry else "")
+              + (f"  (already in {done[int(a, 16)].relative_to(p.src_dir).as_posix()})" if int(a, 16) in done else ""))
+    if task.get("near"):
+        print("clean files with functions between or next to these: " + ", ".join(task["near"]))
     print("evidence (source, strings, callers, callees):\n  .venv/Scripts/python tools/agent/classinfo.py --units "
           + ",".join(task["units"]) + " --max-lines 400")
     return 0
@@ -290,13 +399,12 @@ def cmd_task(p: Project, state: State, args) -> int:
 
 def cmd_find(p: Project, state: State, args) -> int:
     names = state.names()
-    clean = [f for d in (p.include_dir, p.src_dir) for s in SYSTEMS for f in (d / "Game" / s).rglob("*") if f.is_file()]
-    texts = {f: f.read_text(encoding="utf-8", errors="replace") for f in clean}
+    texts = {f: f.read_text(encoding="utf-8", errors="replace") for f in clean_files(p)}
     for q in args.query:
         shown = False
         address = f"0x{int(m.group(1), 16):08X}" if (m := re.fullmatch(r"(?:0x|FUN_|DAT_)?([0-9A-Fa-f]{8})", q)) else None
         for a, e in names["symbols"].items():
-            if a == address or q in e["names"] or any(q == n.split("::")[-1] or q == n.split("::")[0] for n in e["names"]):
+            if a == address or any(q in (n, norm(n), n.split("::")[-1], n.split("::")[0]) for n in e["names"]):
                 print(f"{a} = {' / '.join(e['names'])}   ({e['why']}; {e['by']})")
                 shown = True
         for old, e in names["classes"].items():
@@ -324,11 +432,11 @@ def cmd_name(p: Project, state: State, args) -> int:
     said = 0
     with state.lock():
         names = state.names()
-        taken = {n: a for a, e in names["symbols"].items() for n in e["names"]}
+        taken = {norm(n): a for a, e in names["symbols"].items() for n in e["names"]}
         classes = {e["name"]: old for old, e in names["classes"].items()}
         for key, value in plan.items():
             name, why = (value[0], value[1]) if isinstance(value, list) else (value.get("name"), value.get("evidence"))
-            folded = isinstance(value, list) and len(value) > 2 and value[2] == "folded"
+            also = value[2] if isinstance(value, list) and len(value) > 2 else ""
             if not name or not why or len(why) < 8:
                 print(f"{key}: give a name and its evidence")
                 continue
@@ -336,16 +444,17 @@ def cmd_name(p: Project, state: State, args) -> int:
             if m:
                 a = f"0x{int(m.group(1), 16):08X}"
                 e = names["symbols"].get(a)
-                if taken.get(name, a) != a:
-                    print(f"{key}: {name} is already {taken[name]}")
-                elif e and name not in e["names"] and not folded:
+                if taken.get(norm(name), a) != a and also != "overload":
+                    print(f"{key}: {name} is already {taken[norm(name)]} (a wrong entry of yours: `clean.py unname`; "
+                          f"another function of that name with other arguments: add \"overload\" as third item)")
+                elif e and norm(name) not in map(norm, e["names"]) and also != "folded":
                     print(f"{key}: already registered as {e['names'][0]} by {e['by']} ({e['why']}); use it, or "
                           f"`clean.py rename` with a better reason")
                 else:
                     e = names["symbols"].setdefault(a, {"names": [], "why": why, "by": args.task})
-                    if name not in e["names"]:
+                    if norm(name) not in map(norm, e["names"]):
                         e["names"].append(name)
-                    taken[name] = a
+                    taken[norm(name)] = a
                     said += 1
             else:
                 e = names["classes"].get(key)
@@ -388,6 +497,11 @@ def cmd_submit(p: Project, state: State, args) -> int:
         if len(rel) < 3 or rel[0] != "Game" or rel[1] not in SYSTEMS:
             sys.exit(f"{f.name}: clean files go to src/Game/<System>/, System one of {', '.join(SYSTEMS)}")
     results = run_checks(p, state, paths)
+    there = {a: f for f in clean_files(p) if f.suffix == ".cpp" and f not in paths
+             for a in definitions(f.read_text(encoding="utf-8"))}
+    for r in results:
+        r["problems"] += [f"{fmt_addr(a)} is also in {there[a].relative_to(p.src_dir).as_posix()}: keep one"
+                          for a in r["results"] if a in there]
     good = report(p, results, quiet=True)
     done = {a for r in results for a, res in r["results"].items() if res.match}
     left = {fmt_addr(p.parse_addr(a)) for a in args.left.split(",") if a.strip()}
@@ -400,16 +514,26 @@ def cmd_submit(p: Project, state: State, args) -> int:
         good = False
     if not good:
         return 1
-    # the clean files handed over before that use a header of this task's: do they still hold?
+    # the clean files handed over before that use a header of this task's: do they still hold? Another agent may be in
+    # the middle of an edit, so what does not is tried again
     used = {h for f in paths for h in includes(p, f)}
-    others = sorted({p.root / f for t, r in state.submitted().items() if t != args.id for f in r.get("files", {})
-                     if (p.root / f).is_file() and used & includes(p, p.root / f)} - set(paths))
-    if others:
-        again = run_checks(p, state, others)
-        broken = [r for r in again if r["log"] or r["problems"] or any(not x.match for x in r["results"].values())]
-        if broken:
-            print(f"your headers break {len(broken)} files handed over before:")
-            report(p, broken)
+    others = [f for f in handed_over(p, state) if f not in paths and used & includes(p, f)]
+    broken: List[dict] = []
+    for wait in (0, 30, 60):
+        time.sleep(wait if broken else 0)
+        seen = Holds(p, state)
+        others = [f for f in others if f.is_file() and seen.changed(f)]
+        why = {f: seen.changed(f) for f in others}
+        broken = [r for r in run_checks(p, state, others) if not holds(r)] if others else []
+        if not broken:
+            break
+    if broken:
+        print(f"{len(broken)} files handed over before do not hold any more:")
+        report(p, broken)
+        for r in broken:
+            print(f"{r['file'].name}: changed since it last did: {', '.join(why[r['file']])}")
+        if not args.not_mine:
+            print("Fix what your edits caused. If none of these changes is yours, run this again with --not-mine.")
             return 1
     record = {"task": args.id, "at": time.time(), "left": sorted(left), "files": {}, "placeholders": 0}
     for r in results:
@@ -476,39 +600,171 @@ def cmd_field(p: Project, state: State, args) -> int:
     return 0
 
 
+CLASS_HEAD = re.compile(r"^[ \t]*(?:template\s*<[^>{;]*>\s*)?(?:class|struct)\s+(\w+)\s*(?::\s*([^{;()]+?))?\s*\{", re.M)
+METHOD_HEAD = re.compile(r"^(?![ \t/#}])[^;{}()=]*?\b(\w+)(?:<[^>{;]*>)?::~?\w+\s*\([^;{}]*\)[^;{}]*\{", re.M)
+
+
+def closing(text: str, start: int) -> int:
+    """The end of the block whose `{` is at `start`, comments and strings skipped."""
+    depth = 0
+    for m in re.compile(r"//[^\n]*|/\*.*?\*/|\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'|[{}]", re.S).finditer(text, start):
+        depth += {"{": 1, "}": -1}.get(m.group(), 0)
+        if depth == 0:
+            return m.end()
+    return len(text)
+
+
+def class_bodies(text: str) -> List[Tuple[str, List[str], int, int]]:
+    """(class, its bases, start and end of its body) for each class a text defines."""
+    return [(m.group(1), re.findall(r"\w+", re.sub(r"\b(?:public|protected|private|virtual)\b|<[^>]*>", "", m.group(2) or "")),
+             m.end() - 1, closing(text, m.end() - 1)) for m in CLASS_HEAD.finditer(text)]
+
+
+def rename_member(texts: Dict[Path, str], owner: str, old: str, new: str,
+                  sees=lambda f: None) -> Tuple[Dict[Path, str], List[str]]:
+    """The texts with a member of one class renamed, and the uses that may be another class's member of that name.
+
+    The member is the owner's, and the same virtual function or field in its bases and derived classes. `sees`
+    gives the files whose declarations a file has before it."""
+    where: Dict[str, List[Path]] = collections.defaultdict(list)
+    bases: Dict[str, Set[str]] = collections.defaultdict(set)
+    says: Set[str] = set()
+    declared = re.compile(rf"(?<![.>:\w]){re.escape(old)}\s*[(;\[,=:]")
+    for f, t in texts.items():
+        for name, up, a, b in class_bodies(t):
+            where[name].append(f)
+            bases[name] |= set(up)
+            if declared.search(re.sub(r"//[^\n]*", "", t[a:b])):
+                says.add(name)
+    family, todo = {owner}, [owner]
+    while todo:  # up and down the class tree, through classes that do not repeat the declaration
+        c = todo.pop()
+        near = bases[c] | {x for x, up in bases.items() if c in up}
+        todo += near - family
+        family |= near
+    rivals = says - family
+    out, unsure = dict(texts), []
+    word = re.compile(rf"\b{re.escape(old)}\b")
+    for f, t in texts.items():
+        if not word.search(t):
+            continue
+        inside = [(a, b) for name, _, a, b in class_bodies(t) if name in family]
+        methods = [(m.group(1), m.end() - 1, closing(t, m.end() - 1)) for m in METHOD_HEAD.finditer(t)]
+        inside += [(a, b) for name, a, b in methods if name in family]
+        theirs = [(a, b) for name, a, b in methods if name in rivals]
+        theirs += [(a, b) for name, _, a, b in class_bodies(t) if name in rivals]
+        seen = sees(f)
+        contested = any(seen is None or set(where[c]) & seen or f in where[c] for c in rivals)
+        reaches = seen is None or f in where[owner] or bool(set(where[owner]) & seen)
+
+        def swap(m: "re.Match[str]") -> str:
+            before = t[max(0, m.start() - 200):m.start()].rstrip()
+            if t.rfind("//", t.rfind("\n", 0, m.start()) + 1, m.start()) >= 0:
+                return new if any(a <= m.start() < b for a, b in inside) and not contested else old
+            q = re.search(r"(\w+)(?:<[^<>]*>)?\s*::\s*~?$", before)
+            if q:
+                return new if q.group(1) in family else old
+            if re.search(r"(?:\.|->)$", before) and not re.search(r"\bthis\s*->$", before):
+                if not contested:
+                    return new if reaches else old
+            elif any(a <= m.start() < b for a, b in inside):
+                return new
+            elif not reaches or any(a <= m.start() < b for a, b in theirs):
+                return old
+            line = t.count("\n", 0, m.start())
+            unsure.append(f"{f.name}:{line + 1}: {t.splitlines()[line].strip()}")
+            return old
+
+        out[f] = word.sub(swap, t)
+    return out, unsure
+
+
 def cmd_rename(p: Project, state: State, args) -> int:
     old, new = args.old.split("::")[-1], args.new.split("::")[-1]
     if not re.fullmatch(r"~?\w+", new):
         sys.exit(f"{new} is not an identifier")
     owner = args.old.split("::")[0] if "::" in args.old else ""
+    to = args.new.split("::")[0] if "::" in args.new else owner
     with state.lock():
         names = state.names()
+        texts = {f: f.read_text(encoding="utf-8") for f in clean_files(p)}
+        members = {n for t in texts.values() for n, _, a, b in class_bodies(t)
+                   if re.search(rf"(?<![.>:\w]){re.escape(old)}\s*[(;\[]", re.sub(r"//[^\n]*", "", t[a:b]))} if not owner else set()
+        if members:
+            sys.exit(f"{old} is a member of {', '.join(sorted(members)[:8])}: say whose, as Class::{old}")
         touched = 0
         for e in list(names["symbols"].values()):
             for i, n in enumerate(e["names"]):
                 parts = n.split("::")
-                if (parts[-1] == old and (not owner or parts[0] == owner)) or (not owner and parts[0] == old):
-                    e["names"][i] = "::".join(new if x == old else x for x in parts)
+                if (parts[-1] == old and owner and parts[0] == owner) or (not owner and old in (parts[0], parts[-1])):
+                    if owner:
+                        parts[0], parts[-1] = to, new
+                    e["names"][i] = "::".join(parts if owner else [new if x == old else x for x in parts])
                     e["why"] = args.why
                     touched += 1
         for e in names["classes"].values():
-            if e["name"] == old:
+            if e["name"] == old and not owner:
                 e["name"], e["why"] = new, args.why
                 touched += 1
-        files = []
-        for d in (p.include_dir, p.src_dir):
-            for s in SYSTEMS:
-                for f in (d / "Game" / s).rglob("*"):
-                    if f.suffix in (".h", ".cpp"):
-                        t = f.read_text(encoding="utf-8")
-                        u = re.sub(rf"\b{re.escape(old)}\b", new, t)
-                        if u != t:
-                            atomic_write(f, u)
-                            files.append(f)
+        unsure: List[str] = []
+        if owner and to != owner:
+            print(f"the registered name moved to {to}: move its declaration and its uses yourself")
+            out = texts
+        elif owner:
+            out, unsure = rename_member(texts, owner, old, new, lambda f: includes(p, f))
+        else:
+            guard = (f"_{old.upper()}_H", f"_{new.upper()}_H")
+            out = {f: re.sub(rf"\b{re.escape(old)}\b", new, t).replace(*guard) for f, t in texts.items()}
+        files, moved = [], {}
+        for f, t in texts.items():
+            u = out[f]
+            if u != t:
+                atomic_write(f, u)
+            if not owner and f.stem == old:  # a class's own files go by its name
+                target = f.with_name(new + f.suffix)
+                if target.exists():
+                    print(f"{target.name} exists already: merge {f.name} into it")
+                else:
+                    f.rename(target)
+                    moved[f.relative_to(p.root).as_posix()] = target.relative_to(p.root).as_posix()
+                    f = target
+            if u != t:
+                files.append(f)
+        if moved:
+            for task, r in state.submitted().items():
+                if set(r.get("files", {})) & set(moved):
+                    r["files"] = {moved.get(k, k): v for k, v in r["files"].items()}
+                    atomic_write(state.dir / "submitted" / f"{task}.json", json.dumps(r, indent=1))
         state.save(names)
-    print(f"{touched} names and {len(files)} files changed")
+    print(f"{touched} names and {len(files)} files changed" + "".join(f"\n{a} is now {b}" for a, b in moved.items()))
+    if unsure:
+        print(f"other classes have a {old} too; left as they are, change those that are {owner}'s by hand:")
+        print("\n".join("   " + x for x in unsure[:40]))
     units = [f for f in files if f.suffix == ".cpp"]
     return 0 if not units or report(p, run_checks(p, state, units), quiet=True) else 1
+
+
+def cmd_unname(p: Project, state: State, args) -> int:
+    """Take a wrong entry out of the registry: its address or placeholder is free to be named again."""
+    with state.lock():
+        names = state.names()
+        m = re.fullmatch(r"(?:0x|FUN_|DAT_)([0-9A-Fa-f]{8})", args.key)
+        kind, key = ("symbols", f"0x{int(m.group(1), 16):08X}") if m else ("classes", args.key)
+        e = names[kind].get(key)
+        if not e:
+            sys.exit(f"{args.key}: nothing registered")
+        have = e["names"] if m else [e["name"]]
+        rest = [n for n in have if args.name and norm(n) != norm(args.name)]
+        if len(rest) == len(have):
+            sys.exit(f"{args.key} is registered as {' / '.join(have)}, not {args.name}")
+        if rest:
+            e["names"] = rest
+        else:
+            del names[kind][key]
+        state.save(names)
+    print(f"{args.key}: {' / '.join(n for n in have if n not in rest)} taken out"
+          + (f"; still {' / '.join(rest)}" if rest else ""))
+    return 0
 
 
 def cmd_status(p: Project, state: State, args) -> int:
@@ -520,7 +776,7 @@ def cmd_status(p: Project, state: State, args) -> int:
               f"placeholders {r['placeholders']}" if r else "open") + f"   {task['title']}")
     names = state.names()
     print(f"names: {len(names['symbols'])} functions and globals, {len(names['classes'])} classes")
-    clean = [f for d in (p.include_dir, p.src_dir) for s in SYSTEMS for f in (d / "Game" / s).glob("*") if f.is_file()]
+    clean = clean_files(p)
     texts = [f.read_text(encoding="utf-8") for f in clean]
     print(f"clean files: {len(clean)}, {sum(t.count(chr(10)) for t in texts)} lines, "
           f"{sum(len(FUNCTION_MARKER.findall(t)) for t in texts)} functions, "
@@ -530,7 +786,10 @@ def cmd_status(p: Project, state: State, args) -> int:
 
 def cmd_land(p: Project, state: State, args) -> int:
     done = state.submitted()
-    paths = [p.root / f for f in dict.fromkeys(f for r in done.values() for f in r["files"])]
+    paths = handed_over(p, state)
+    missing = {f for r in done.values() for f in r["files"] if not (p.root / f).is_file()}
+    if missing:
+        print("handed over, but gone: " + ", ".join(sorted(missing)))
     if not paths:
         print("nothing to land")
         return 0
@@ -790,9 +1049,11 @@ def main() -> int:
     s = sub.add_parser("submit"); s.add_argument("id"); s.add_argument("files", nargs="+")  # noqa: E702
     s.add_argument("--left", default="", help="functions of the task that stay in their old units")
     s.add_argument("--partial", action="store_true", help="hand over what is done; the rest stays where it is")
+    s.add_argument("--not-mine", action="store_true", help="others' files that do not hold were not broken by you")
     s = sub.add_parser("asm"); s.add_argument("address")  # noqa: E702
     s = sub.add_parser("field"); s.add_argument("offset")  # noqa: E702
     s = sub.add_parser("rename"); s.add_argument("old"); s.add_argument("new"); s.add_argument("--why", required=True)  # noqa: E702
+    s = sub.add_parser("unname"); s.add_argument("key"); s.add_argument("name", nargs="?", default="")  # noqa: E702
     sub.add_parser("status")
     s = sub.add_parser("land"); s.add_argument("--dry-run", action="store_true")  # noqa: E702
     args = ap.parse_args()

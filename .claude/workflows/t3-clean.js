@@ -1,7 +1,7 @@
 export const meta = {
   name: 't3-clean',
   description: 'Rewrite matched functions as readable game code, one system per agent, each function still byte for byte the game\'s',
-  whenToUse: 'After clean.py tasks exist (build/agent/clean/tasks.json). args: {shared: [ids], systems: [ids], reviewers: n}',
+  whenToUse: 'After clean.py tasks exist (build/agent/clean/tasks.json). args: {round: n, done: text, shared: [ids], systems: [ids], reviewers: n}',
   phases: [
     { title: 'Shared classes', detail: 'Opus: the classes every system uses' },
     { title: 'Systems', detail: 'Sonnet: one game system each' },
@@ -13,6 +13,7 @@ const a = args || {}
 const shared = a.shared || []
 const systems = a.systems || []
 const reviewers = a.reviewers || 0
+const round = a.round || 1
 
 const DONE = {
   type: 'object',
@@ -42,7 +43,7 @@ const REVIEWED = {
 const clean = (id, extra) => `Your task ID is ${id}.
 Read tools/agent/cleaner.md and follow it: it is your whole protocol. ${extra}
 Hand over with \`clean submit ${id} <all your files> --partial\` after every class, so nothing is lost if you stop.
-Work until the functions with real logic are done; about 60 to 100 functions is a full task. Return the summary.`
+Work until the functions with real logic are done; about 60 to 100 functions is a full task. ${round > 1 ? 'Earlier rounds cleaned about ' + (a.done || 'a third') + ' of the matched code, so most classes your code uses have clean headers under include/Game/<System>/, and some of your functions belong to a class that has a clean .cpp already.' : ''} Return the summary.`
 
 phase('Shared classes')
 const first = (await parallel(shared.map(id => () => agent(

@@ -687,7 +687,10 @@ def qualified_name(name: str, demangled: str = "") -> str:
         return name
     # Drop trailing qualifiers, then the parameter list: the "(...)" matching the last ")".
     text = re.sub(r"(\s*(const|volatile|throw\(.*?\)|__ptr64))*$", "", text)
-    if text.endswith(")"):
+    if text.endswith("]"):  # an array, or a pointer to one: "int X[4][4]", "int (* X)[4]"
+        text = re.sub(r"(\[\d*\])+$", "", text).rstrip()
+        text = text[:-1].rstrip() if text.endswith(")") else text
+    elif text.endswith(")"):
         depth = 0
         for i in range(len(text) - 1, -1, -1):
             depth += {")": 1, "(": -1}.get(text[i], 0)
@@ -696,11 +699,13 @@ def qualified_name(name: str, demangled: str = "") -> str:
                 break
     # A function-pointer variable, "void (__thiscall UObject::** GNatives)(...)":
     # its name closes the parenthesised declarator (after any array bounds).
-    if text.endswith(")"):
+    if text.endswith(")") and not text.endswith("operator()"):
         text = re.sub(r"(\[\d*\])+$", "", text[:-1].rstrip()).rstrip()
-    # The name is the last space-separated token outside template brackets.
+    # The name is the last space-separated token outside template brackets; an operator's own symbols and type
+    # ("operator<", "operator char const *") are not part of that search.
+    ops = [m.start() for m in re.finditer(r"(?<!\w)operator(?!\w)", text)]
     depth = 0
-    for i in range(len(text) - 1, -1, -1):
+    for i in range((ops[-1] if ops else len(text)) - 1, -1, -1):
         c = text[i]
         depth += {">": 1, "<": -1}.get(c, 0)
         if c == " " and depth == 0:

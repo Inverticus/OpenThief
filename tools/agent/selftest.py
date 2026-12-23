@@ -27,7 +27,7 @@ sys.path.insert(0, str(HERE))
 
 import coff  # noqa: E402
 import fixture  # noqa: E402
-from common import PATIENCE, ROOT, Project, splitslib, symbolslib  # noqa: E402
+from common import PATIENCE, ROOT, Project, qualified_name, splitslib, symbolslib  # noqa: E402
 
 DECLS = """struct Foo { int a; int b; float c; int Get() const; };
 extern int g_counter;
@@ -1286,6 +1286,22 @@ def test_clean(base: Path) -> None:
           == ["C" + lines[0][1:], lines[1], lines[2], lines[3]], "a misplaced name leaves its address")
     check(clean.give_back(list(lines), {"A": 0x10900010}) == lines, "names that sit right stay")
     check(clean.remove_unit(splits, "Game/A.cpp") == "Game/B.cpp:\n\t.text  start:0x2 end:0x3\n", "a unit goes")
+    check(clean.norm("cArray<struct cKey *>::Add") == clean.norm("cArray<cKey*>::Add") == "cArray<cKey*>::Add", "one name")
+    check({clean.norm(qualified_name("?", d)) for d in (
+        "bool __cdecl operator<(class cString const &, class cString const &)", "int X[4][4]", "int (* X)[4]",
+        "public: bool __thiscall cF::operator()(int) const", "class A & __cdecl operator<<(class A &, class B &)",
+        "public: __thiscall cF::operator char const *(void) const")}
+        == {"operator<", "X", "cF::operator()", "operator<<", "cF::operatorcharconst*"}, "operators and arrays by name")
+    a, b, c = Path("A.h"), Path("B.h"), Path("C.cpp")
+    texts = {a: "class cA {\n    void Go(int);\n};\nclass cA2 : public cA {\n    void Go(int);\n};\n",
+             b: "class cB {\n    void Go();\n};\n",
+             c: "void cA2::Go(int n) { cA::Go(n); Go(1); }\nvoid cB::Go() { Go(); }\nvoid F(cA* a) { a->Go(1); }\n"}
+    out, unsure = clean.rename_member(texts, "cA", "Go", "Run", lambda f: {a, b} if f == c else set())
+    check(out[a].count("Run") == 2 and out[b] == texts[b], "a member is renamed in its class and the derived ones only")
+    check("void cA2::Run(int n) { cA::Run(n); Run(1); }\nvoid cB::Go() { Go(); }" in out[c] and len(unsure) == 1
+          and "a->Go(1)" in unsure[0], "a use that may be another class's is listed, not changed")
+    out, unsure = clean.rename_member(texts, "cA", "Go", "Run", lambda f: {a} if f == c else set())
+    check("a->Run(1)" in out[c] or unsure, "a use is changed where only one class has the name")
 
 
 TESTS.append(test_clean)
