@@ -9,7 +9,7 @@
 
 <div class="progress">
   <div class="bar">
-    <span class:indeterminate={share === null && !p?.finished} style:width="{p?.finished ? 100 : (share ?? 30)}%"
+    <span class={{ indeterminate: share === null && !p?.finished }} style:width="{p?.finished ? 100 : (share ?? 30)}%"
     ></span>
   </div>
   <p class="muted small">

@@ -13,8 +13,7 @@
 </script>
 
 <button
-  class="toggle"
-  class:on={checked}
+  class={["toggle", { on: checked }]}
   {disabled}
   role="switch"
   aria-checked={checked}

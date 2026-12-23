@@ -80,7 +80,7 @@
     {#if checking}
       <span class="badge">Checking…</span>
     {:else if result}
-      <span class="badge" class:ok={result.ok} class:err={!result.ok}>
+      <span class={["badge", { ok: result.ok, err: !result.ok }]}>
         <Icon name={result.ok ? "check" : "alert"} size={13} />{result.ok ? "OK" : "Problem"}
       </span>
     {:else if !optional}
@@ -98,7 +98,7 @@
     <button class="btn" onclick={browse}><Icon name="folder" />Browse</button>
   </div>
   {#if result}
-    <p class="result" class:bad={!result.ok}>
+    <p class={["result", { bad: !result.ok }]}>
       {result.message}{#if result.detail}<span class="faint">{` · ${result.detail}`}</span>{/if}
     </p>
   {/if}

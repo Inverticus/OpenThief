@@ -488,7 +488,8 @@ fn sibling(saves: &Path, suffix: &str) -> Option<PathBuf> {
 fn extract(archive: &mut zip::ZipArchive<File>, into: &Path) -> Result<(), String> {
     for i in 0..archive.len() {
         let mut entry = archive.by_index(i).map_err(|e| e.to_string())?;
-        let rel = entry.enclosed_name().ok_or_else(|| format!("unsafe path in the backup: {}", entry.name()))?;
+        let name = entry.name().map_err(|e| e.to_string())?.into_owned();
+        let rel = entry.enclosed_name().ok_or_else(|| format!("unsafe path in the backup: {name}"))?;
         if rel == Path::new(META) {
             continue;
         }

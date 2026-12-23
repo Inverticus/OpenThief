@@ -6,13 +6,14 @@
 </script>
 
 <button
-  class="btn small ghost gear"
-  class:active={open}
+  class={["btn small ghost gear", { active: open }]}
   aria-expanded={open}
   aria-label={`Settings for ${label}`}
   title="Settings"
-  onclick={ontoggle}><Icon name="sliders" size={15} /></button
+  onclick={ontoggle}
 >
+  <Icon name="sliders" size={15} />
+</button>
 
 <style>
   .gear {

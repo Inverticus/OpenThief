@@ -53,7 +53,7 @@
       </div>
       <nav>
         {#each tabs as tab (tab.page)}
-          <button class:active={app.page === tab.page} onclick={() => (app.page = tab.page)}>{tab.label}</button>
+          <button class={{ active: app.page === tab.page }} onclick={() => (app.page = tab.page)}>{tab.label}</button>
         {/each}
       </nav>
       <div class="grow"></div>
@@ -76,11 +76,17 @@
       <button
         class="link"
         title="Taffer Tavern, the community's Discord"
-        onclick={() => api.openLink("https://discord.gg/eaJkC5C6WJ")}><Icon name="discord" size={18} /></button
+        onclick={() => api.openLink("https://discord.gg/eaJkC5C6WJ")}
       >
-      <button class="link" title="Documentation" onclick={() => api.openLink("https://inverticus.github.io/OpenThief/")}
-        ><Icon name="book" size={18} /></button
+        <Icon name="discord" size={18} />
+      </button>
+      <button
+        class="link"
+        title="Documentation"
+        onclick={() => api.openLink("https://inverticus.github.io/OpenThief/")}
       >
+        <Icon name="book" size={18} />
+      </button>
     </header>
 
     <main>
@@ -97,7 +103,7 @@
 
 <div class="toasts">
   {#each app.toasts as t (t.id)}
-    <div class="toast" class:error={t.kind === "error"}>
+    <div class={["toast", { error: t.kind === "error" }]}>
       <Icon name={t.kind === "error" ? "alert" : "check"} />{t.text}
     </div>
   {/each}

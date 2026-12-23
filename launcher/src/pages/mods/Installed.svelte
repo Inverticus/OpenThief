@@ -122,8 +122,10 @@
           class="btn small"
           onclick={() => {
             queueTextures(list.textures);
-          }}>Apply now</button
+          }}
         >
+          Apply now
+        </button>
       {/if}
     </div>
   {/if}
@@ -137,7 +139,7 @@
       <span class="muted">Comes with T3SDK</span>
     </div>
     {#each pack as fix (fix.name)}
-      <div class="mod" class:off={!fix.enabled}>
+      <div class={["mod", { off: !fix.enabled }]}>
         <div class="main">
           <Toggle
             checked={fix.enabled}
@@ -174,8 +176,8 @@
 
   <div class="list card">
     {#each list.packages as p, i (p.id)}
-      {@const issues = issuesFor(list, p.id)}
-      <div class="mod" class:off={!p.enabled}>
+      {const issues = $derived(issuesFor(list, p.id))}
+      <div class={["mod", { off: !p.enabled }]}>
         <div class="main">
           <Toggle
             checked={p.enabled}
@@ -208,8 +210,10 @@
               onclick={() => {
                 confirming = null;
                 void removeMod(p.id);
-              }}>Remove</button
+              }}
             >
+              Remove
+            </button>
             <button class="btn small ghost" onclick={() => (confirming = null)}>Keep</button>
           {:else}
             <Menu items={menu(p, i, list.packages.length)} label={`More for ${p.name}`} />
@@ -221,7 +225,7 @@
             <Icon name={icon(issue)} size={13} />
             <span class="grow">{issue.message}</span>
             {#if issue.fix}
-              {@const action = issue.fix.action}
+              {const action = $derived(issue.fix.action)}
               <button class="btn small" disabled={mods.busy} onclick={() => fix(action)}>{issue.fix.label}</button>
             {/if}
           </div>
@@ -232,15 +236,15 @@
         <h3>No mods yet</h3>
         <p>Add a <code>.t3mod</code> file, drop one on this window, or find one in Browse.</p>
         <p class="row center">
-          <button class="btn small" onclick={() => (app.modsTab = "browse")}
-            ><Icon name="search" size={14} />Browse mods</button
-          >
+          <button class="btn small" onclick={() => (app.modsTab = "browse")}>
+            <Icon name="search" size={14} />Browse mods
+          </button>
         </p>
       </div>
     {/each}
 
     {#each loose as m (m.name)}
-      <div class="mod" class:off={!m.enabled}>
+      <div class={["mod", { off: !m.enabled }]}>
         <div class="main">
           <Toggle
             checked={m.enabled}

@@ -104,7 +104,7 @@
   };
 </script>
 
-<div class="page narrow" class:setup>
+<div class={["page narrow", { setup }]}>
   {#if setup}
     <div class="welcome">
       <img src="/icon.svg" alt="" width="56" height="56" />
@@ -147,11 +147,11 @@
     {/if}
 
     <details class="card group advanced" open={setup ? !toolsOk : showTools || undefined}>
-      <summary
-        ><span class="chevron"><Icon name="chevron" size={16} /></span>
+      <summary>
+        <span class="chevron"><Icon name="chevron" size={16} /></span>
         <h2>Advanced</h2>
-        <span class="muted">The launcher's tools. It ships with its own.</span></summary
-      >
+        <span class="muted">The launcher's tools. It ships with its own.</span>
+      </summary>
       <PathField
         label="T3SDK folder"
         bind:value={draft.sdkRoot}
@@ -219,8 +219,9 @@
           <button
             class="btn small ghost"
             onclick={() => saveConfig({ ...(app.config ?? emptyConfig), setupComplete: false })}
-            >Run the first-time setup again</button
           >
+            Run the first-time setup again
+          </button>
         </div>
       {/if}
     </details>

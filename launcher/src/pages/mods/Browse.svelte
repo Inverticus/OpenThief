@@ -42,31 +42,31 @@
 
 <div class="chips">
   {#if updates.size}
-    <button class="chip hot" class:on={onlyUpdates} onclick={() => (onlyUpdates = !onlyUpdates)}>
+    <button class={["chip hot", { on: onlyUpdates }]} onclick={() => (onlyUpdates = !onlyUpdates)}>
       {updates.size} update{updates.size > 1 ? "s" : ""} available
     </button>
   {/if}
-  <button class="chip" class:on={tag === null} onclick={() => (tag = null)}>All</button>
+  <button class={["chip", { on: tag === null }]} onclick={() => (tag = null)}>All</button>
   {#each tags as t (t)}
-    <button class="chip" class:on={tag === t} onclick={() => (tag = tag === t ? null : t)}>{t}</button>
+    <button class={["chip", { on: tag === t }]} onclick={() => (tag = tag === t ? null : t)}>{t}</button>
   {/each}
 </div>
 
 {#if mods.indexError}
   <div class="note card">
     <Icon name="alert" />
-    <span class="grow"
-      >Could not read the mod index: {mods.indexError}. Check the connection, or the index URL in Settings.</span
-    >
+    <span class="grow">
+      Could not read the mod index: {mods.indexError}. Check the connection, or the index URL in Settings.
+    </span>
   </div>
 {/if}
 
 {#if index}
   <div class="entries">
     {#each shown as m (m.id)}
-      {@const v = versionOf(m)}
-      {@const button = installButton(m, v)}
-      {@const downloading = mods.download?.id === m.id ? mods.download : null}
+      {const v = $derived(versionOf(m))}
+      {const button = $derived(installButton(m, v))}
+      {const downloading = $derived(mods.download?.id === m.id ? mods.download : null)}
       <div class="entry card">
         <div class="head">
           <h3 class="row-title">{m.name}</h3>
@@ -105,8 +105,7 @@
             <span class="faint small">{percent(downloading.received, downloading.total)}%</span>
           {:else}
             <button
-              class="btn"
-              class:primary={button.primary}
+              class={["btn", { primary: button.primary }]}
               disabled={!button.version || mods.busy || mods.download !== null}
               title={v && !v.compatible ? "Installs, but the problems above stay until they are fixed" : undefined}
               onclick={() => button.version && installFromIndex(m.id, button.version)}

@@ -53,7 +53,7 @@ pub fn inspect(path: &Path) -> Result<(ZipArchive<File>, Manifest), String> {
     let mut total = 0u64;
     for i in 0..zip.len() {
         let entry = zip.by_index_raw(i).map_err(|e| format!("{label}: {e}"))?;
-        let name = entry.name().to_string();
+        let name = entry.name().map_err(|e| format!("{label}: {e}"))?.into_owned();
         let dir = entry.is_dir();
         let rel = if dir { name.trim_end_matches('/') } else { name.as_str() };
         if let Err(e) = files::check_rel(rel) {
@@ -145,7 +145,7 @@ fn extract(zip: &mut ZipArchive<File>, dest: &Path) -> Result<(), String> {
         if entry.is_dir() {
             continue;
         }
-        let name = entry.name().to_string();
+        let name = entry.name().map_err(|e| e.to_string())?.into_owned();
         let out = files::join_rel(dest, &name);
         if let Some(parent) = out.parent() {
             std::fs::create_dir_all(parent).map_err(|e| format!("cannot create {}: {e}", parent.display()))?;

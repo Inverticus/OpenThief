@@ -40,9 +40,9 @@
   <div class="row head">
     <h2 class="grow">Game fixes</h2>
     {#if app.config?.developer}
-      <button class="btn small ghost" onclick={() => (app.page = "sdk")}
-        ><Icon name="sliders" size={14} />Every T3SDK setting</button
-      >
+      <button class="btn small ghost" onclick={() => (app.page = "sdk")}>
+        <Icon name="sliders" size={14} />Every T3SDK setting
+      </button>
     {/if}
   </div>
   {#if !app.overview?.sdk.installed || !settings?.exists}

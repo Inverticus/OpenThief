@@ -72,9 +72,9 @@
     <select bind:value={target} aria-label="Profile to delete">
       {#each others as p (p)}<option value={p}>{p}</option>{/each}
     </select>
-    <button class="btn small danger" onclick={submit} disabled={!target || mods.busy}
-      ><Icon name="trash" size={14} />Delete</button
-    >
+    <button class="btn small danger" onclick={submit} disabled={!target || mods.busy}>
+      <Icon name="trash" size={14} />Delete
+    </button>
     <button class="btn small ghost" onclick={() => (mode = "idle")}>Cancel</button>
   {:else}
     <Menu

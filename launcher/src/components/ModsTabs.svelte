@@ -17,7 +17,7 @@
     <button
       role="tab"
       aria-selected={app.modsTab === part.tab}
-      class:active={app.modsTab === part.tab}
+      class={{ active: app.modsTab === part.tab }}
       onclick={() => (app.modsTab = part.tab)}
     >
       <Icon name={part.icon} size={15} />{part.label}

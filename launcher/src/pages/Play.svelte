@@ -96,9 +96,11 @@
     <div class="title">
       <h1>Thief: Deadly Shadows</h1>
       <ul class="steps">
-        <li class:done={game?.ok}><Icon name={game?.ok ? "check" : "x"} size={14} />Game found</li>
-        <li class:done={o?.sdk.installed}><Icon name={o?.sdk.installed ? "check" : "x"} size={14} />T3SDK installed</li>
-        <li class:done={(o?.modsEnabled ?? 0) > 0}>
+        <li class={{ done: game?.ok }}><Icon name={game?.ok ? "check" : "x"} size={14} />Game found</li>
+        <li class={{ done: o?.sdk.installed }}>
+          <Icon name={o?.sdk.installed ? "check" : "x"} size={14} />T3SDK installed
+        </li>
+        <li class={{ done: (o?.modsEnabled ?? 0) > 0 }}>
           <Icon name="puzzle" size={14} />{o?.modsEnabled ?? 0} mod{o?.modsEnabled === 1 ? "" : "s"} on
         </li>
       </ul>
@@ -123,8 +125,10 @@
         onclick={() => {
           app.showTools = true;
           app.page = "settings";
-        }}>Find them</button
+        }}
       >
+        Find them
+      </button>
     </div>
   {/if}
 

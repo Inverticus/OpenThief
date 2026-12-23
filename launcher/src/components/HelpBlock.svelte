@@ -43,9 +43,9 @@
       <pre bind:this={view}>{log.join("\n")}</pre>
       <div class="row">
         <button class="btn small ghost" onclick={load}><Icon name="refresh" size={13} />Refresh</button>
-        <button class="btn small ghost" onclick={() => guard(api.openLocation("log"))}
-          ><Icon name="folder" size={13} />Open</button
-        >
+        <button class="btn small ghost" onclick={() => guard(api.openLocation("log"))}>
+          <Icon name="folder" size={13} />Open
+        </button>
       </div>
     {:else}
       <p class="faint small">Empty until the game has run with T3SDK.</p>

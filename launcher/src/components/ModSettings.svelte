@@ -101,8 +101,8 @@
     {#each settings.sections as section (section.name)}
       {#if several}<h4>{section.name}</h4>{/if}
       {#each section.settings as s (s.key)}
-        {@const k = id(section.name, s.key)}
-        {@const v = values[k] ?? ""}
+        {const k = $derived(id(section.name, s.key))}
+        {const v = $derived(values[k] ?? "")}
         <div class="setting">
           <span class="label">{s.label}</span>
           <div class="control">
@@ -115,7 +115,7 @@
                 }}
               />
             {:else if s.control.kind === "number"}
-              {@const c = s.control}
+              {const c = $derived(s.control)}
               {#if c.min !== null && c.max !== null}
                 <input
                   type="range"
@@ -158,23 +158,29 @@
                   class="btn small ghost"
                   onclick={() => {
                     recording = null;
-                  }}>Cancel</button
+                  }}
                 >
+                  Cancel
+                </button>
               {:else}
-                <span class="combo" class:faint={!keyCodes(v).length}>{comboText(v)}</span>
+                <span class={["combo", { faint: !keyCodes(v).length }]}>{comboText(v)}</span>
                 <button
                   class="btn small"
                   onclick={() => {
                     record(k);
-                  }}>Change</button
+                  }}
                 >
+                  Change
+                </button>
                 {#if keyCodes(v).length}
                   <button
                     class="btn small ghost"
                     onclick={() => {
                       set(section.name, s.key, "");
-                    }}>Off</button
+                    }}
                   >
+                    Off
+                  </button>
                 {/if}
               {/if}
             {:else}
@@ -192,15 +198,17 @@
             <!-- The reset button's place is kept on every row, so the controls line up. -->
             <span class="slot">
               {#if s.default !== null && v !== s.default && s.control.kind !== "toggle"}
-                {@const back = s.default}
+                {const back = $derived(s.default)}
                 <button
                   class="reset"
                   title={`Back to ${s.control.kind === "keys" ? comboText(back) : back}`}
                   aria-label={`Reset ${s.label}`}
                   onclick={() => {
                     set(section.name, s.key, back);
-                  }}><Icon name="undo" size={13} /></button
+                  }}
                 >
+                  <Icon name="undo" size={13} />
+                </button>
               {/if}
             </span>
           </div>

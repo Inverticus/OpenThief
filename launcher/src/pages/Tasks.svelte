@@ -50,7 +50,7 @@
   <div class="split">
     <div class="list card">
       {#each [...jobs.list].reverse() as j (j.key)}
-        <button class="job" class:active={j.key === jobs.selected} onclick={() => (jobs.selected = j.key)}>
+        <button class={["job", { active: j.key === jobs.selected }]} onclick={() => (jobs.selected = j.key)}>
           <div class="grow">
             <span class="title">{j.title}</span>
             <span class="faint small">{duration(j)}</span>
@@ -70,19 +70,22 @@
             {#if job.command}<p class="faint mono cmd" title={job.command}>{job.command}</p>{/if}
           </div>
           {#if job.code !== null && job.state !== "done"}<span class="faint small">exit code {job.code}</span>{/if}
-          <button class="btn small ghost" onclick={copy} disabled={!job.lines.length}
-            ><Icon name="copy" size={14} />Copy</button
-          >
+          <button class="btn small ghost" onclick={copy} disabled={!job.lines.length}>
+            <Icon name="copy" size={14} />Copy
+          </button>
           {#if job.state === "running" || job.state === "queued"}
             <button
               class="btn small danger"
               onclick={() => {
                 cancel(job);
-              }}><Icon name="stop" size={14} />Cancel</button
+              }}
             >
+              <Icon name="stop" size={14} />Cancel
+            </button>
           {/if}
         </div>
-        <pre bind:this={output} onscroll={onScroll}>{#each job.lines as l, i (i)}<span class:err={l.stream === "stderr"}
+        <pre bind:this={output} onscroll={onScroll}>{#each job.lines as l, i (i)}<span
+              class={{ err: l.stream === "stderr" }}
               >{l.line}
 </span>{/each}{#if job.state === "running"}<span class="cursor">▍</span>{/if}</pre>
       {:else}

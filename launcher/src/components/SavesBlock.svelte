@@ -97,7 +97,7 @@
         <div class="backup">
           <div class="grow">
             <span>{dateTime(b.created)}</span>
-            {#if b.label}<span class="badge" class:info={automatic.includes(b.label)}>{b.label}</span>{/if}
+            {#if b.label}<span class={["badge", { info: automatic.includes(b.label) }]}>{b.label}</span>{/if}
             <span class="faint small">{b.saves === null ? bytes(b.bytes) : `${b.saves.toString()} saves`}</span>
           </div>
           {#if confirm?.file === b.file}
@@ -112,15 +112,18 @@
               class="btn small"
               disabled={running || working !== ""}
               onclick={() => (confirm = { file: b.file, action: "restore" })}
-              ><Icon name="undo" size={13} />Restore</button
             >
+              <Icon name="undo" size={13} />Restore
+            </button>
             <button
               class="btn small ghost"
               aria-label="Delete this backup"
               title="Delete this backup"
               disabled={working !== ""}
-              onclick={() => (confirm = { file: b.file, action: "delete" })}><Icon name="trash" size={13} /></button
+              onclick={() => (confirm = { file: b.file, action: "delete" })}
             >
+              <Icon name="trash" size={13} />
+            </button>
           {/if}
         </div>
       {/each}

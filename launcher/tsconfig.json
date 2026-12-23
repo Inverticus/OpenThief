@@ -18,5 +18,6 @@
     "types": ["svelte", "vite/client", "vitest/importMeta"],
     "paths": { "$lib/*": ["./src/lib/*"], "$components/*": ["./src/components/*"] }
   },
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper", "include": ["src/**/*"] }],
   "include": ["src/**/*.ts", "src/**/*.svelte", "*.config.ts", "*.config.js"]
 }

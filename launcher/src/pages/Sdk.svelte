@@ -74,7 +74,7 @@
         <h2>{section.name === "T3SDK" ? "General" : section.name}</h2>
         <div class="grid">
           {#each section.settings as s (s.key)}
-            {@const k = id(section.name, s.key)}
+            {const k = $derived(id(section.name, s.key))}
             <div class="setting">
               <h3>
                 {settingLabel(s.key)}

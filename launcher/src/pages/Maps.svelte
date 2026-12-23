@@ -100,8 +100,10 @@
         onclick={() => {
           exportMap(null);
         }}
-        disabled={busy}><Icon name="download" />Export all</button
+        disabled={busy}
       >
+        <Icon name="download" />Export all
+      </button>
     </div>
     <p>Edit a map in Godot, then put it in the game. The original is kept.</p>
   </div>
@@ -127,8 +129,8 @@
       </div>
       <div class="rows">
         {#each shown as m (m.id)}
-          {@const s = stage(m)}
-          <button class="map" class:active={m.id === selectedId} onclick={() => (selectedId = m.id)}>
+          {const s = $derived(stage(m))}
+          <button class={["map", { active: m.id === selectedId }]} onclick={() => (selectedId = m.id)}>
             <div class="grow names">
               <span class="name" title={m.title ?? m.id}>{m.title ?? m.id}</span>
               <span class="faint mono">{m.id}.gmp</span>
@@ -165,13 +167,12 @@
         </div>
 
         <!-- Each step: its name and buttons on one line, what it does below. -->
-        <div class="stage" class:done={sel.exported}>
+        <div class={["stage", { done: sel.exported }]}>
           <div class="num">1</div>
           <h3>Export to Godot</h3>
           <div class="row actions">
             <button
-              class="btn"
-              class:primary={!sel.exported}
+              class={["btn", { primary: !sel.exported }]}
               onclick={() => {
                 exportMap(sel.id);
               }}
@@ -192,18 +193,19 @@
           </p>
         </div>
 
-        <div class="stage" class:done={!!sel.editedActors}>
+        <div class={["stage", { done: !!sel.editedActors }]}>
           <div class="num">2</div>
           <h3>Edit</h3>
           <div class="row actions">
             <button
-              class="btn"
-              class:primary={sel.exported && !sel.editedActors}
+              class={["btn", { primary: sel.exported && !sel.editedActors }]}
               onclick={() => {
                 openMap(sel, true);
               }}
-              disabled={!sel.exported || !hasGodot}><Icon name="edit" />Edit in Godot</button
+              disabled={!sel.exported || !hasGodot}
             >
+              <Icon name="edit" />Edit in Godot
+            </button>
             <button
               class="btn"
               onclick={() => {
@@ -224,13 +226,12 @@
           </p>
         </div>
 
-        <div class="stage" class:done={sel.patched && !sel.stale}>
+        <div class={["stage", { done: sel.patched && !sel.stale }]}>
           <div class="num">3</div>
           <h3>Repack</h3>
           <div class="row actions">
             <button
-              class="btn"
-              class:primary={!!sel.editedActors && (!sel.patched || sel.stale)}
+              class={["btn", { primary: !!sel.editedActors && (!sel.patched || sel.stale) }]}
               onclick={() => enqueue({ kind: "repack", level: sel.id }, `Repack ${sel.id}`)}
               disabled={busy || !sel.editedActors}
             >
@@ -255,7 +256,7 @@
           </p>
         </div>
 
-        <div class="stage" class:done={sel.installed}>
+        <div class={["stage", { done: sel.installed }]}>
           <div class="num">4</div>
           <h3>Install</h3>
           <div class="row actions">
@@ -269,8 +270,7 @@
               </button>
             {/if}
             <button
-              class="btn"
-              class:primary={sel.patched && !sel.installed && !sel.stale}
+              class={["btn", { primary: sel.patched && !sel.installed && !sel.stale }]}
               onclick={() => {
                 install(sel);
               }}
@@ -294,15 +294,15 @@
         </div>
 
         <div class="row foot">
-          <button class="btn small ghost" onclick={() => guard(api.openLocation("project"))}
-            ><Icon name="folder" size={14} />Godot project</button
-          >
-          <button class="btn small ghost" onclick={() => guard(api.openLocation("patched"))}
-            ><Icon name="folder" size={14} />Patched maps</button
-          >
-          <button class="btn small ghost" onclick={() => guard(api.openLocation("backup"))}
-            ><Icon name="folder" size={14} />Backups</button
-          >
+          <button class="btn small ghost" onclick={() => guard(api.openLocation("project"))}>
+            <Icon name="folder" size={14} />Godot project
+          </button>
+          <button class="btn small ghost" onclick={() => guard(api.openLocation("patched"))}>
+            <Icon name="folder" size={14} />Patched maps
+          </button>
+          <button class="btn small ghost" onclick={() => guard(api.openLocation("backup"))}>
+            <Icon name="folder" size={14} />Backups
+          </button>
           <div class="grow"></div>
           <button
             class="btn small ghost danger"

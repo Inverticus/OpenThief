@@ -44,26 +44,29 @@
 
 <div class="menu" bind:this={root}>
   <button
-    class="more"
-    class:large
+    class={["more", { large }]}
     aria-label={label}
     title={label}
     aria-haspopup="menu"
     aria-expanded={open}
-    onclick={toggle}><Icon name="more" size={large ? 20 : 16} /></button
+    onclick={toggle}
   >
+    <Icon name="more" size={large ? 20 : 16} />
+  </button>
   {#if open}
-    <div class="list" class:up role="menu">
+    <div class={["list", { up }]} role="menu">
       {#each items as item (item.label)}
         <button
           role="menuitem"
-          class:danger={item.danger}
+          class={{ danger: item.danger }}
           disabled={item.disabled}
           onclick={() => {
             open = false;
             item.run();
-          }}><Icon name={item.icon} size={15} />{item.label}</button
+          }}
         >
+          <Icon name={item.icon} size={15} />{item.label}
+        </button>
       {/each}
     </div>
   {/if}
