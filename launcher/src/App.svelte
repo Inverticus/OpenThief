@@ -78,10 +78,7 @@
         title="Taffer Tavern, the community's Discord"
         onclick={() => api.openLink("https://discord.gg/eaJkC5C6WJ")}><Icon name="discord" size={18} /></button
       >
-      <button
-        class="link"
-        title="Documentation"
-        onclick={() => api.openLink("https://inverticus.github.io/OpenThief/")}
+      <button class="link" title="Documentation" onclick={() => api.openLink("https://inverticus.github.io/OpenThief/")}
         ><Icon name="book" size={18} /></button
       >
     </header>
