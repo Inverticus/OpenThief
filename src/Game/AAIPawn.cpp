@@ -17,12 +17,6 @@ class AAIPawn;
 
 Class_10B9BCA0* GetAIPawnController(AAIPawn* Pawn);
 
-// FUNCTION: 0x10B97B40 ?InternalConstructor@AAIPawn@@SAXPAX@Z
-void AAIPawn::InternalConstructor(void* X)
-{
-    new ((EInternal*)X) AAIPawn();
-}
-
 // FUNCTION: 0x10BC2F50 ?FUN_10bc2f50@AAIPawn@@UAE_NH@Z
 bool AAIPawn::Virtual74(int A)
 {

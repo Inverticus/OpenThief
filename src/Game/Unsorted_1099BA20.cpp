@@ -28,21 +28,3 @@ int GetStaticClassULinkDataObject()
     }
     return DAT_10f7b5bc;
 }
-
-// FUNCTION: 0x1099BC10 ?ConstructAStimulusModifierObject@@YAXPAX@Z
-void ConstructAStimulusModifierObject(void* Memory)
-{
-    new ((EInternal*)Memory) AStimulusModifierObject();
-}
-
-// FUNCTION: 0x1099BC20 ?ConstructASwooshEffectObject@@YAXPAX@Z
-void ConstructASwooshEffectObject(void* Memory)
-{
-    new ((EInternal*)Memory) ASwooshEffectObject();
-}
-
-// FUNCTION: 0x1099BC30 ?ConstructAVulnerabilityObject@@YAXPAX@Z
-void ConstructAVulnerabilityObject(void* Memory)
-{
-    new ((EInternal*)Memory) AVulnerabilityObject();
-}

@@ -5,11 +5,6 @@
 #include "Engine/EngineClasses.h"
 #include "Game/Struct_10BC2D00_List.h"
 
-// FUNCTION: 0x10B93C50 ??0ALookPoint@@QAE@XZ
-ALookPoint::ALookPoint()
-{
-}
-
 // FUNCTION: 0x10BC2D90 ?Virtual72@ALookPoint@@UAEXH@Z
 void ALookPoint::Virtual72(int p1)
 {

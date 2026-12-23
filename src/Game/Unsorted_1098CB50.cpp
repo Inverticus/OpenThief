@@ -5,12 +5,6 @@
 #include "Game/Class_1098CB90.h"
 #include "Engine/EngineClasses.h"
 
-// FUNCTION: 0x1098CB80 ?InternalConstructor@APlayerPawn@@SAXPAX@Z
-void APlayerPawn::InternalConstructor(void* p)
-{
-    new (p) APlayerPawn;
-}
-
 // FUNCTION: 0x1098CB90 ?FUN_1098cb90@Class_1098CB90@@QAEPAV1@HH@Z
 Class_1098CB90* Class_1098CB90::FUN_1098cb90(int A, int B)
 {

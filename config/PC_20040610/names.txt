@@ -7312,3 +7312,4 @@ function 0x10FF7120 GSchemaMetaFile the pointer GetSchemaMetaFile creates and re
 function 0x10FFC854 DAT_10ffc854 unnamed global flag
 function 0x11008978 _crtheap the heap the C runtime's malloc allocates from (HeapAlloc's first argument)
 function 0x10E6C100 GEmptyText an empty string of its own, not the literal "" (0x10E47660); conversation events and trigger parameters use it
+function 0x10961950 UT3GamePhysics::InternalConstructor UT3GamePhysics registers it as the constructor of its class

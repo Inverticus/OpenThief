@@ -11,12 +11,6 @@ inline void* operator new(unsigned int, EInternal* Mem)
     return Mem;
 }
 
-// FUNCTION: 0x10B95220 ?InternalConstructor@APatrolPoint@@SAXPAX@Z
-void APatrolPoint::InternalConstructor(void* X)
-{
-    new ((EInternal*)X) APatrolPoint();
-}
-
 // FUNCTION: 0x10BC2E50 ?Virtual72@APatrolPoint@@UAEXH@Z
 void APatrolPoint::Virtual72(int Param)
 {

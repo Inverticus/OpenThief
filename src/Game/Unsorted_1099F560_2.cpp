@@ -1,5 +1,6 @@
 // Game/Unsorted_1099F560_2.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+
 #include "Game/Class_10E55E78.h"
 #include "Game/Class_10E563C8.h"
 #include "Game/Class_10E56450.h"
@@ -45,43 +46,6 @@ class Class_10E56340 : public UAttachmentLinkDataObject
 public:
     Class_10E56340* Construct();
 };
-
-// FUNCTION: 0x1099F5E0 ?Construct@Class_10E561A8@@QAEPAV1@XZ
-Class_10E561A8* Class_10E561A8::Construct()
-{
-    this->UAttachmentLinkDataObject::UAttachmentLinkDataObject();
-    Unknown00 = DAT_10e561a8;
-    return this;
-}
-
-// FUNCTION: 0x1099F680 ?Construct@Class_10E56230@@QAEPAV1@XZ
-Class_10E56230* Class_10E56230::Construct()
-{
-    this->UAttachmentLinkDataObject::UAttachmentLinkDataObject();
-    Unknown00 = DAT_10e56230;
-    return this;
-}
-
-// FUNCTION: 0x1099F720 ?Construct@Class_10E562B8@@QAEPAV1@XZ
-Class_10E562B8* Class_10E562B8::Construct()
-{
-    this->UAttachmentLinkDataObject::UAttachmentLinkDataObject();
-    Unknown00 = DAT_10e562b8;
-    return this;
-}
-
-// FUNCTION: 0x1099F7B0 ?Construct@Class_10E56340@@QAEPAV1@XZ
-Class_10E56340* Class_10E56340::Construct()
-{
-    this->UAttachmentLinkDataObject::UAttachmentLinkDataObject();
-    Unknown00 = DAT_10e56340;
-    return this;
-}
-
-// FUNCTION: 0x1099F850 ??0Class_10E563C8@@QAE@XZ
-Class_10E563C8::Class_10E563C8()
-{
-}
 
 // FUNCTION: 0x1099F8E0 ??0Class_10E56450@@QAE@XZ
 Class_10E56450::Class_10E56450()

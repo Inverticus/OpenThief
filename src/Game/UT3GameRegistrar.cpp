@@ -12,12 +12,6 @@ inline void* operator new(unsigned int, EInternal* Mem)
     return Mem;
 }
 
-// FUNCTION: 0x10AB3D50 ?InternalConstructor@UT3GameRegistrar@@SAXPAX@Z
-void UT3GameRegistrar::InternalConstructor(void* X)
-{
-    new ((EInternal*)X) UT3GameRegistrar();
-}
-
 // FUNCTION: 0x10ABD7D0 ?Register@UT3GameRegistrar@@UAEXXZ
 void UT3GameRegistrar::Register()
 {

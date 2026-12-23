@@ -1706,7 +1706,7 @@ Game/Class_10E4B0C8.cpp:
 	.text  start:0x109616A0 end:0x109616B1
 	.text  start:0x109616D0 end:0x109616F0
 
-Game/T3GamePhysicsRegistration.cpp:
+Game/Physics/T3GamePhysicsRegistration.cpp:
 	.text  start:0x109616F0 end:0x109617F8
 	.text  start:0x10961960 end:0x10961A24
 	.text  start:0x10E06410 end:0x10E06433  # .text$x: EH handlers and unwind funclets
@@ -1721,121 +1721,68 @@ Game/Class_10E4B180_7.cpp:
 Game/Class_10E4B238_3.cpp:
 	.text  start:0x109618A0 end:0x109618B9
 
-Game/AAIPawnController_4.cpp:
+Game/AI/AICoreRegistration.cpp:
 	.text  start:0x10962730 end:0x109627B3
+	.text  start:0x10962810 end:0x10962BC3
+	.text  start:0x10B93400 end:0x10B937CF
+	.text  start:0x10B938B0 end:0x10B97C13
 	.text  start:0x10E064F0 end:0x10E06510  # .text$x: EH handlers and unwind funclets
+	.text  start:0x10E06530 end:0x10E06562  # .text$x: EH handlers and unwind funclets
+	.text  start:0x10E24C80 end:0x10E24CB2  # .text$x: EH handlers and unwind funclets
+	.text  start:0x10E24CE0 end:0x10E24D32  # .text$x: EH handlers and unwind funclets
+	.text  start:0x10E24D60 end:0x10E24DC2  # .text$x: EH handlers and unwind funclets
 
 Game/AAIPawnController_2.cpp:
 	.text  start:0x109627C0 end:0x1096280D
 	.text  start:0x10E06510 end:0x10E06522  # .text$x: EH handlers and unwind funclets
 
-Game/AAIModel.cpp:
-	.text  start:0x10962810 end:0x1096285F
-	.text  start:0x10962880 end:0x109628A3
-	.text  start:0x10B95280 end:0x10B9528E
-	.text  start:0x10E06530 end:0x10E06542  # .text$x: EH handlers and unwind funclets
-
-Game/Unsorted_10962700.cpp:
-	.text  start:0x10962860 end:0x10962872
-	.text  start:0x10962900 end:0x10962912
-	.text  start:0x10962BD0 end:0x10962BE2
-
-Game/AAIBehaviorModel.cpp:
-	.text  start:0x109628B0 end:0x109628FF
-	.text  start:0x10962920 end:0x10962943
-	.text  start:0x10B95290 end:0x10B9529E
-
-Game/AAICombatModel.cpp:
-	.text  start:0x10962950 end:0x1096299F
-	.text  start:0x109629C0 end:0x109629E3
-	.text  start:0x10E06550 end:0x10E06562  # .text$x: EH handlers and unwind funclets
-
-Game/AAICombatModel_2.cpp:
-	.text  start:0x109629A0 end:0x109629B2
-
-Game/AAIFactionModel.cpp:
-	.text  start:0x109629F0 end:0x10962A3F
-	.text  start:0x10962A60 end:0x10962A83
-
-Game/AAIFactionModel_2.cpp:
-	.text  start:0x10962A40 end:0x10962A52
-
-Game/AAIMovementModel.cpp:
-	.text  start:0x10962A90 end:0x10962ADF
-	.text  start:0x10962B00 end:0x10962B23
-
-Game/AAIMovementModel_2.cpp:
-	.text  start:0x10962AE0 end:0x10962AF2
-
-Game/AAISensoryModel.cpp:
-	.text  start:0x10962B30 end:0x10962B7F
-	.text  start:0x10962BA0 end:0x10962BC3
-
-Game/AAISensoryModel_2.cpp:
-	.text  start:0x10962B80 end:0x10962B92
-
-Game/AT3AIPawnController.cpp:
-	.text  start:0x10962BF0 end:0x10962C6F
-	.text  start:0x109644E0 end:0x109644EE
-	.text  start:0x10E06570 end:0x10E06582  # .text$x: EH handlers and unwind funclets
-
-Game/Unsorted_10962700_3.cpp:
-	.text  start:0x10962C70 end:0x10962C82
-	.text  start:0x10962D10 end:0x10962D22
-	.text  start:0x10962DB0 end:0x10962DC2
-
-Game/AT3BehaviorModel.cpp:
-	.text  start:0x10962C90 end:0x10962D0F
-	.text  start:0x109644F0 end:0x109644FE
-	.text  start:0x10E06590 end:0x10E065A2  # .text$x: EH handlers and unwind funclets
-
-Game/AT3CombatModel.cpp:
-	.text  start:0x10962D30 end:0x10962DAF
-	.text  start:0x10964500 end:0x1096450E
-	.text  start:0x10E065B0 end:0x10E065C2  # .text$x: EH handlers and unwind funclets
-
-Game/AT3FactionModel.cpp:
-	.text  start:0x10962DD0 end:0x10962E4F
-	.text  start:0x10964510 end:0x1096451E
-	.text  start:0x10E065D0 end:0x10E065E2  # .text$x: EH handlers and unwind funclets
+Game/AI/T3AIRegistration.cpp:
+	.text  start:0x10962BD0 end:0x109635E8
+	.text  start:0x109644E0 end:0x10964A13
+	.text  start:0x10E06570 end:0x10E06622  # .text$x: EH handlers and unwind funclets
+	.text  start:0x10E066A0 end:0x10E066C3  # .text$x: EH handlers and unwind funclets
 
 Game/Unsorted_10962DD0.cpp:
-	.text  start:0x10962E50 end:0x10962E62
-	.text  start:0x10962EF0 end:0x10962F02
 	.text  start:0x10963740 end:0x10963759
-
-Game/AT3MovementModel.cpp:
-	.text  start:0x10962E70 end:0x10962EEF
-	.text  start:0x10964520 end:0x1096452E
-	.text  start:0x10E065F0 end:0x10E06602  # .text$x: EH handlers and unwind funclets
-
-Game/AT3SensoryModel.cpp:
-	.text  start:0x10962F10 end:0x10962F8F
-	.text  start:0x10964530 end:0x1096453E
-	.text  start:0x10E06610 end:0x10E06622  # .text$x: EH handlers and unwind funclets
-
-Game/T3AIRegistration.cpp:
-	.text  start:0x10962F90 end:0x109635E8
-	.text  start:0x10964540 end:0x10964A13
-	.text  start:0x10E066A0 end:0x10E066C3  # .text$x: EH handlers and unwind funclets
 
 Game/AT3AIPawnController_5.cpp:
 	.text  start:0x10964A20 end:0x10964A6C
 
-Game/EngineRegistration.cpp:
+Game/World/EngineRegistration.cpp:
 	.text  start:0x109771B0 end:0x10977631
 	.text  start:0x10977930 end:0x109779F1
-	.text  start:0x1098AAE0 end:0x1098ABE8
-	.text  start:0x1098ACB0 end:0x1098AD71
+	.text  start:0x1098AA70 end:0x1098ABE8
+	.text  start:0x1098ACA0 end:0x1098AD71
+	.text  start:0x1098CB80 end:0x1098CB8E
 	.text  start:0x1098CD30 end:0x1098CDF3
 	.text  start:0x1098F540 end:0x109903B3
 	.text  start:0x10995000 end:0x109950C7
+	.text  start:0x1099BA20 end:0x1099BBDF
+	.text  start:0x1099BC10 end:0x1099BC3E
 	.text  start:0x1099BD50 end:0x1099F1A8
+	.text  start:0x1099F2C0 end:0x1099F32F
+	.text  start:0x1099F350 end:0x1099F8DF
+	.text  start:0x1099F900 end:0x1099F96F
+	.text  start:0x1099F990 end:0x1099F9FF
+	.text  start:0x1099FA20 end:0x1099FB1F
+	.text  start:0x1099FBB0 end:0x1099FF0F
+	.text  start:0x109A0030 end:0x109A009F
+	.text  start:0x109A00F0 end:0x109A01AF
+	.text  start:0x109A0200 end:0x109A094F
+	.text  start:0x109A0970 end:0x109A09DF
+	.text  start:0x109A0A00 end:0x109A0A6F
+	.text  start:0x109A0A90 end:0x109A0AFF
+	.text  start:0x109A0B20 end:0x109A0EAA
+	.text  start:0x109A0F30 end:0x109A167E
+	.text  start:0x109A1690 end:0x109A192E
 	.text  start:0x109A19F0 end:0x109A4440
+	.text  start:0x10AB3C50 end:0x10AB3CC0
 	.text  start:0x10E073F0 end:0x10E07413  # .text$x: EH handlers and unwind funclets
-	.text  start:0x10E08340 end:0x10E08363  # .text$x: EH handlers and unwind funclets
+	.text  start:0x10E08320 end:0x10E08363  # .text$x: EH handlers and unwind funclets
 	.text  start:0x10E08A50 end:0x10E08A73  # .text$x: EH handlers and unwind funclets
-	.text  start:0x10E08F80 end:0x10E08FA3  # .text$x: EH handlers and unwind funclets
+	.text  start:0x10E08F60 end:0x10E08FA3  # .text$x: EH handlers and unwind funclets
+	.text  start:0x10E09020 end:0x10E0914D  # .text$x: EH handlers and unwind funclets
+	.text  start:0x10E17F40 end:0x10E17F52  # .text$x: EH handlers and unwind funclets
 
 Game/Core/GamesysPath.cpp:
 	.text  start:0x10978B80 end:0x10978C26
@@ -1874,16 +1821,11 @@ Game/Unsorted_1097D560.cpp:
 Game/Unsorted_10971570.cpp:
 	.text  start:0x1097E230 end:0x1097E235
 
-Game/UCARDEntry.cpp:
-	.text  start:0x1098AA70 end:0x1098AADF
-	.text  start:0x1098ACA0 end:0x1098ACAE
-	.text  start:0x10E08320 end:0x10E08332  # .text$x: EH handlers and unwind funclets
-
 Game/UCARDEntry_3.cpp:
 	.text  start:0x1098ABF0 end:0x1098AC95
 
 Game/Unsorted_1098CB50.cpp:
-	.text  start:0x1098CB80 end:0x1098CBC6
+	.text  start:0x1098CB90 end:0x1098CBC6
 
 Game/Unsorted_1098CBD0.cpp:
 	.text  start:0x1098CCE0 end:0x1098CD24
@@ -1902,31 +1844,17 @@ Game/Unsorted_1098DD30_2.cpp:
 Game/AObjSysTestChild.cpp:
 	.text  start:0x1098DF40 end:0x1098DF66
 
-Game/AStimulusModifierObject.cpp:
-	.text  start:0x1099BA20 end:0x1099BA9F
-	.text  start:0x10E08F60 end:0x10E08F72  # .text$x: EH handlers and unwind funclets
-
-Game/ASwooshEffectObject.cpp:
-	.text  start:0x1099BAA0 end:0x1099BAB2
-
-Game/ASwooshEffectObject_2.cpp:
-	.text  start:0x1099BAC0 end:0x1099BB3F
-
-Game/AVulnerabilityObject.cpp:
-	.text  start:0x1099BB40 end:0x1099BB52
-
-Game/AVulnerabilityObject_2.cpp:
-	.text  start:0x1099BB60 end:0x1099BBDF
-
 Game/Unsorted_1099BA20.cpp:
-	.text  start:0x1099BBE0 end:0x1099BC3E
+	.text  start:0x1099BBE0 end:0x1099BC06
 
 Game/Unsorted_1099BC40.cpp:
 	.text  start:0x1099BC40 end:0x1099BD48
 
-Game/ULinkDataObject.cpp:
+Game/Core/CoreScriptClasses.cpp:
 	.text  start:0x1099F1B0 end:0x1099F219
 	.text  start:0x1099F280 end:0x1099F2A0
+	.text  start:0x10ADD850 end:0x10ADD85E
+	.text  start:0x10AEF9B0 end:0x10AEF9BE
 	.text  start:0x10E08FB0 end:0x10E08FD8  # .text$x: EH handlers and unwind funclets
 
 Game/Class_10E55E78_2.cpp:
@@ -1936,113 +1864,15 @@ Game/Class_10E55E78_2.cpp:
 Game/Unsorted_1099BC40_2.cpp:
 	.text  start:0x1099F2A0 end:0x1099F2B2
 	.text  start:0x1099F330 end:0x1099F342
-	.text  start:0x1099F3C0 end:0x1099F3D2
-
-Game/UAlarmLinkDataObject.cpp:
-	.text  start:0x1099F2C0 end:0x1099F32F
-
-Game/UAmmoLinkDataObject.cpp:
-	.text  start:0x1099F350 end:0x1099F3BF
-
-Game/UAssociationLinkDataObject.cpp:
-	.text  start:0x1099F3E0 end:0x1099F44F
-	.text  start:0x109A15C0 end:0x109A15CE
-
-Game/UAttachmentLinkDataObject.cpp:
-	.text  start:0x1099F450 end:0x1099F4B9
-	.text  start:0x1099F520 end:0x1099F540
-	.text  start:0x10E09020 end:0x10E09048  # .text$x: EH handlers and unwind funclets
-
-Game/UAttachmentLinkDataObject_2.cpp:
-	.text  start:0x1099F4C0 end:0x1099F517
-
-Game/UHingedAttachmentLinkDataObject.cpp:
-	.text  start:0x1099F540 end:0x1099F5DF
-	.text  start:0x10E09050 end:0x10E09062  # .text$x: EH handlers and unwind funclets
 
 Game/Unsorted_1099F560_2.cpp:
-	.text  start:0x1099F5E0 end:0x1099F5F2
-	.text  start:0x1099F680 end:0x1099F692
-	.text  start:0x1099F720 end:0x1099F732
-	.text  start:0x1099F7B0 end:0x1099F7C2
-	.text  start:0x1099F850 end:0x1099F862
 	.text  start:0x1099F8E0 end:0x1099F8F2
 	.text  start:0x1099F970 end:0x1099F982
 	.text  start:0x1099FA00 end:0x1099FA12
 
-Game/UPointAttachmentLinkDataObject.cpp:
-	.text  start:0x1099F600 end:0x1099F67F
-	.text  start:0x109A15F0 end:0x109A15FE
-
-Game/URigidAttachmentLinkDataObject.cpp:
-	.text  start:0x1099F6A0 end:0x1099F71F
-	.text  start:0x109A1600 end:0x109A160E
-
-Game/URuntimeAttachmentLinkDataObject.cpp:
-	.text  start:0x1099F740 end:0x1099F7AF
-	.text  start:0x109A1610 end:0x109A161E
-
-Game/USlidingAttachmentLinkDataObject.cpp:
-	.text  start:0x1099F7D0 end:0x1099F84F
-	.text  start:0x109A1620 end:0x109A162E
-
-Game/UBotDominationLinkDataObject.cpp:
-	.text  start:0x1099F870 end:0x1099F8DF
-	.text  start:0x109A1630 end:0x109A163E
-
-Game/UBreakingBeamLinkDataObject.cpp:
-	.text  start:0x1099F900 end:0x1099F96F
-
-Game/UCinematicLightLinkDataObject.cpp:
-	.text  start:0x1099F990 end:0x1099F9FF
-
-Game/UDestroyOnDeathLinkDataObject.cpp:
-	.text  start:0x1099FA20 end:0x1099FA8F
-
-Game/Unsorted_1099FA20.cpp:
-	.text  start:0x1099FA90 end:0x1099FAA2
-	.text  start:0x1099FBB0 end:0x1099FBC2
-	.text  start:0x1099FC40 end:0x1099FC52
-
-Game/UDoorLinkDataObject.cpp:
-	.text  start:0x1099FAB0 end:0x1099FB1F
-	.text  start:0x109A1670 end:0x109A167E
-
 Game/Class_10E56670.cpp:
 	.text  start:0x1099FB20 end:0x1099FB32
 	.text  start:0x1099FB60 end:0x1099FBAF
-
-Game/UElevatorFloorMarkerLinkDataObject.cpp:
-	.text  start:0x1099FBD0 end:0x1099FC3F
-	.text  start:0x109A1690 end:0x109A169E
-
-Game/UElevatorLinkDataObject.cpp:
-	.text  start:0x1099FC60 end:0x1099FCCF
-	.text  start:0x109A16A0 end:0x109A16AE
-
-Game/UFillLightLinkDataObject.cpp:
-	.text  start:0x1099FCD0 end:0x1099FCE2
-
-Game/UFillLightLinkDataObject_4.cpp:
-	.text  start:0x1099FCF0 end:0x1099FD5F
-
-Game/UFireEffectLinkDataObject.cpp:
-	.text  start:0x1099FD60 end:0x1099FD72
-
-Game/UFireEffectLinkDataObject_4.cpp:
-	.text  start:0x1099FD80 end:0x1099FDEF
-
-Game/UFrobEventLinkDataObject.cpp:
-	.text  start:0x1099FDF0 end:0x1099FE02
-
-Game/UFrobEventLinkDataObject_4.cpp:
-	.text  start:0x1099FE10 end:0x1099FE7F
-
-Game/UFrobLinkDataObject.cpp:
-	.text  start:0x1099FE80 end:0x1099FE92
-
-Game/UFrobLinkDataObject_4.cpp:
-	.text  start:0x1099FEA0 end:0x1099FF0F
 
 Game/Class_10E56A28.cpp:
 	.text  start:0x1099FF70 end:0x1099FFBA
@@ -2051,215 +1881,17 @@ Game/Class_10e56ab0.cpp:
 	.text  start:0x1099FFE0 end:0x109A0030
 	.text  start:0x10E09000 end:0x10E09012  # .text$x: EH handlers and unwind funclets
 
-Game/UCreationSpawnLinkDataObject.cpp:
-	.text  start:0x109A0030 end:0x109A009F
-	.text  start:0x10E09070 end:0x10E09082  # .text$x: EH handlers and unwind funclets
-
 Game/Class_10e56b38.cpp:
 	.text  start:0x109A00A0 end:0x109A00F0
 
-Game/UDeathSpawnLinkDataObject.cpp:
-	.text  start:0x109A00F0 end:0x109A015F
-
-Game/UFlinderizeLinkDataObject.cpp:
-	.text  start:0x109A0160 end:0x109A01AF
-	.text  start:0x109A0200 end:0x109A0220
-
 Game/Class_10e56bc0.cpp:
 	.text  start:0x109A01B0 end:0x109A0200
-
-Game/Unsorted_1099FEA0_2.cpp:
-	.text  start:0x109A0220 end:0x109A0232
-	.text  start:0x109A0470 end:0x109A0482
-	.text  start:0x109A0500 end:0x109A0512
-	.text  start:0x109A0590 end:0x109A05A2
-	.text  start:0x109A0620 end:0x109A0632
-	.text  start:0x109A06B0 end:0x109A06C2
-	.text  start:0x109A0830 end:0x109A0842
-	.text  start:0x109A08C0 end:0x109A08D2
-	.text  start:0x109A0DD0 end:0x109A0DE2
-	.text  start:0x109A0F30 end:0x109A0F42
-	.text  start:0x109A0FC0 end:0x109A0FD2
-	.text  start:0x109A1050 end:0x109A1062
-	.text  start:0x109A10E0 end:0x109A10F2
-	.text  start:0x109A1170 end:0x109A1182
-	.text  start:0x109A12D0 end:0x109A12E2
-	.text  start:0x109A1360 end:0x109A1372
-	.text  start:0x109A13F0 end:0x109A1402
-	.text  start:0x109A1480 end:0x109A1492
-	.text  start:0x109A1510 end:0x109A1522
-	.text  start:0x109A15A0 end:0x109A15BE
-	.text  start:0x109A15D0 end:0x109A15EE
-	.text  start:0x109A1640 end:0x109A166E
-	.text  start:0x109A16F0 end:0x109A171E
-	.text  start:0x109A1750 end:0x109A175E
-	.text  start:0x109A17B0 end:0x109A17BE
-	.text  start:0x109A17E0 end:0x109A181E
-	.text  start:0x109A1870 end:0x109A187E
-	.text  start:0x109A18D0 end:0x109A18DE
-
-Game/UFragRoundLinkDataObject.cpp:
-	.text  start:0x109A0240 end:0x109A02AF
-	.text  start:0x109A1730 end:0x109A173E
-	.text  start:0x10E09090 end:0x10E090A2  # .text$x: EH handlers and unwind funclets
-
-Game/USpawnableHardpointLinkDataObject.cpp:
-	.text  start:0x109A02B0 end:0x109A030C
-	.text  start:0x109A0370 end:0x109A0390
-	.text  start:0x10E090B0 end:0x10E090CD  # .text$x: EH handlers and unwind funclets
-
-Game/USpawnableHardpointLinkDataObject_2.cpp:
-	.text  start:0x109A0310 end:0x109A0370
-	.text  start:0x10E090D0 end:0x10E090EA  # .text$x: EH handlers and unwind funclets
-
-Game/UCollisionSpawnLinkDataObject.cpp:
-	.text  start:0x109A0390 end:0x109A046C
-	.text  start:0x10E090F0 end:0x10E09102  # .text$x: EH handlers and unwind funclets
-	.text  start:0x10E09110 end:0x10E0912D  # .text$x: EH handlers and unwind funclets
-
-Game/UDelaySpawnLinkDataObject.cpp:
-	.text  start:0x109A0490 end:0x109A04FF
-	.text  start:0x109A1760 end:0x109A176E
-
-Game/UHighlightEventLinkDataObject.cpp:
-	.text  start:0x109A0520 end:0x109A058F
-	.text  start:0x109A1770 end:0x109A177E
-
-Game/UHitSpangLinkDataObject.cpp:
-	.text  start:0x109A05B0 end:0x109A061F
-	.text  start:0x109A1780 end:0x109A178E
-
-Game/UInterestLinkDataObject.cpp:
-	.text  start:0x109A0640 end:0x109A06AF
-	.text  start:0x109A1790 end:0x109A179E
-
-Game/ULightLinkDataObject.cpp:
-	.text  start:0x109A06D0 end:0x109A073F
-	.text  start:0x109A17A0 end:0x109A17AE
-
-Game/ULoadoutLinkDataObject_2.cpp:
-	.text  start:0x109A0740 end:0x109A0797
-
-Game/ULoadoutLinkDataObject.cpp:
-	.text  start:0x109A07A0 end:0x109A0829
-
-Game/ULockAssociationLinkDataObject.cpp:
-	.text  start:0x109A0850 end:0x109A08BF
-	.text  start:0x109A17C0 end:0x109A17CE
-
-Game/UMovementModeLinkDataObject.cpp:
-	.text  start:0x109A08E0 end:0x109A094F
-	.text  start:0x109A17D0 end:0x109A17DE
 
 Game/Unsorted_109A08E0_2.cpp:
 	.text  start:0x109A0950 end:0x109A0962
 	.text  start:0x109A09E0 end:0x109A09F2
 	.text  start:0x109A0A70 end:0x109A0A82
 	.text  start:0x109A0B00 end:0x109A0B12
-
-Game/UOwnershipLinkDataObject.cpp:
-	.text  start:0x109A0970 end:0x109A09DF
-
-Game/UPlayerSetupInfoLinkDataObject.cpp:
-	.text  start:0x109A0A00 end:0x109A0A6F
-
-Game/UPowerLinkDataObject.cpp:
-	.text  start:0x109A0A90 end:0x109A0AFF
-
-Game/UProjectileLinkDataObject.cpp:
-	.text  start:0x109A0B20 end:0x109A0B8F
-
-Game/Unsorted_109A0B20.cpp:
-	.text  start:0x109A0B90 end:0x109A0BA2
-	.text  start:0x109A0C20 end:0x109A0C32
-	.text  start:0x109A0CB0 end:0x109A0CC2
-	.text  start:0x109A0D40 end:0x109A0D52
-
-Game/UPuddleConnectorLinkDataObject.cpp:
-	.text  start:0x109A0BB0 end:0x109A0C1F
-	.text  start:0x109A1820 end:0x109A182E
-
-Game/UPuddleMarkLinkDataObject.cpp:
-	.text  start:0x109A0C40 end:0x109A0CAF
-	.text  start:0x109A1830 end:0x109A183E
-
-Game/UReferenceLinkDataObject.cpp:
-	.text  start:0x109A0CD0 end:0x109A0D3F
-	.text  start:0x109A1840 end:0x109A184E
-
-Game/URuntimeFireEffectLinkDataObject.cpp:
-	.text  start:0x109A0D60 end:0x109A0DCF
-	.text  start:0x109A1850 end:0x109A185E
-
-Game/USittingLinkDataObject.cpp:
-	.text  start:0x109A0DF0 end:0x109A0E5F
-	.text  start:0x109A1860 end:0x109A186E
-
-Game/USkeletalFireEffectLinkDataObject.cpp:
-	.text  start:0x109A0E60 end:0x109A0EAA
-
-Game/USleepingLinkDataObject.cpp:
-	.text  start:0x109A0F50 end:0x109A0FBF
-	.text  start:0x109A1880 end:0x109A188E
-
-Game/USpawnLinkDataObject.cpp:
-	.text  start:0x109A0FE0 end:0x109A104F
-	.text  start:0x109A1890 end:0x109A189E
-
-Game/UStimulusModifierLinkDataObject.cpp:
-	.text  start:0x109A1070 end:0x109A10DF
-	.text  start:0x109A18A0 end:0x109A18AE
-
-Game/USwooshLinkDataObject.cpp:
-	.text  start:0x109A1100 end:0x109A116F
-	.text  start:0x109A18B0 end:0x109A18BE
-
-Game/UTargetLinkDataObject.cpp:
-	.text  start:0x109A1190 end:0x109A11FF
-	.text  start:0x109A18C0 end:0x109A18CE
-
-Game/UTriggerScriptLinkDataObject.cpp:
-	.text  start:0x109A1200 end:0x109A124A
-
-Game/UTriggerScriptLinkDataObject_2.cpp:
-	.text  start:0x109A1250 end:0x109A12CC
-	.text  start:0x10E09130 end:0x10E0914D  # .text$x: EH handlers and unwind funclets
-
-Game/UUserArmImplementationLinkDataObject.cpp:
-	.text  start:0x109A12F0 end:0x109A135F
-	.text  start:0x109A18E0 end:0x109A18EE
-
-Game/UUserLinkDataObject.cpp:
-	.text  start:0x109A1380 end:0x109A13EF
-	.text  start:0x109A18F0 end:0x109A18FE
-
-Game/UVulnerabilityLinkDataObject.cpp:
-	.text  start:0x109A1410 end:0x109A147F
-	.text  start:0x109A1900 end:0x109A190E
-
-Game/UWaypointInterpolationLinkDataObject.cpp:
-	.text  start:0x109A14A0 end:0x109A150F
-	.text  start:0x109A1910 end:0x109A191E
-
-Game/UWeaponModLinkDataObject.cpp:
-	.text  start:0x109A1530 end:0x109A159F
-	.text  start:0x109A1920 end:0x109A192E
-
-Game/UFillLightLinkDataObject_3.cpp:
-	.text  start:0x109A16B0 end:0x109A16BE
-
-Game/UFireEffectLinkDataObject_3.cpp:
-	.text  start:0x109A16C0 end:0x109A16CE
-
-Game/UFrobEventLinkDataObject_3.cpp:
-	.text  start:0x109A16D0 end:0x109A16DE
-
-Game/UFrobLinkDataObject_3.cpp:
-	.text  start:0x109A16E0 end:0x109A16EE
-
-Game/Unsorted_109A1720.cpp:
-	.text  start:0x109A1720 end:0x109A172E
-	.text  start:0x109A1740 end:0x109A174E
 
 Game/LoadingScreen.cpp:
 	.text  start:0x109DFBA0 end:0x109DFD37
@@ -5465,77 +5097,17 @@ Game/Unsorted_10AB37D0.cpp:
 Game/Unsorted_10AB3800_2.cpp:
 	.text  start:0x10AB3C20 end:0x10AB3C4F
 
-Game/UTriggerRegistrar.cpp:
-	.text  start:0x10AB3C50 end:0x10AB3CC0
-	.text  start:0x10E17F40 end:0x10E17F52  # .text$x: EH handlers and unwind funclets
-
-Game/Unsorted_10AB3800.cpp:
+Game/World/T3GameRegistration.cpp:
 	.text  start:0x10AB3CC0 end:0x10AB3CD2
-	.text  start:0x10AB3D60 end:0x10AB3D72
-	.text  start:0x10AB3E00 end:0x10AB3E12
-	.text  start:0x10AB4000 end:0x10AB4012
-	.text  start:0x10AB4D40 end:0x10AB4D4E
-	.text  start:0x10AB4D60 end:0x10AB4D72
-	.text  start:0x10AB4DF0 end:0x10AB4E02
-	.text  start:0x10AB4E80 end:0x10AB4E92
-	.text  start:0x10AB4FE0 end:0x10AB4FF2
-	.text  start:0x10AB53E0 end:0x10AB53EE
-
-Game/UT3GameRegistrar.cpp:
-	.text  start:0x10AB3D50 end:0x10AB3D5E
-	.text  start:0x10ABD7D0 end:0x10ABD7E8
-
-Game/AWakeupCameraPoint.cpp:
-	.text  start:0x10AB3D80 end:0x10AB3DFF
-	.text  start:0x10AB4D20 end:0x10AB4D2E
-	.text  start:0x10E17F80 end:0x10E17F92  # .text$x: EH handlers and unwind funclets
-
-Game/ADifficultyInfo.cpp:
-	.text  start:0x10AB3E20 end:0x10AB3E9F
-	.text  start:0x10AB4D30 end:0x10AB4D3E
-	.text  start:0x10E17FA0 end:0x10E17FB2  # .text$x: EH handlers and unwind funclets
-
-Game/AExitMissionInfo.cpp:
-	.text  start:0x10AB3F30 end:0x10AB3FFF
-	.text  start:0x10E18010 end:0x10E18068  # .text$x: EH handlers and unwind funclets
-
-Game/T3GameRegistration.cpp:
-	.text  start:0x10AB4020 end:0x10AB4D18
-	.text  start:0x10AB5070 end:0x10AB53A3
-	.text  start:0x10AB5400 end:0x10AB57C0
-	.text  start:0x10AB59B0 end:0x10AB5A73
-	.text  start:0x10E18070 end:0x10E18082  # .text$x: EH handlers and unwind funclets
+	.text  start:0x10AB3D50 end:0x10AB3E9F
+	.text  start:0x10AB3F30 end:0x10AB57C0
+	.text  start:0x10AB59A0 end:0x10AB5A73
+	.text  start:0x10E17F80 end:0x10E17FB2  # .text$x: EH handlers and unwind funclets
+	.text  start:0x10E18010 end:0x10E180C2  # .text$x: EH handlers and unwind funclets
 	.text  start:0x10E181A0 end:0x10E181C3  # .text$x: EH handlers and unwind funclets
 
-Game/ASpellProjectile.cpp:
-	.text  start:0x10AB4D50 end:0x10AB4D5E
-
-Game/UInventorySwitchLinkDataObject.cpp:
-	.text  start:0x10AB4D80 end:0x10AB4DEF
-	.text  start:0x10AB53B0 end:0x10AB53BE
-	.text  start:0x10E180B0 end:0x10E180C2  # .text$x: EH handlers and unwind funclets
-
-Game/ULockLinkDataObject.cpp:
-	.text  start:0x10AB4E10 end:0x10AB4E7F
-	.text  start:0x10AB53C0 end:0x10AB53CE
-
-Game/ULockTickLinkDataObject.cpp:
-	.text  start:0x10AB4EA0 end:0x10AB4F0F
-	.text  start:0x10AB53D0 end:0x10AB53DE
-
-Game/URopeArrowSpawnLinkDataObject_2.cpp:
-	.text  start:0x10AB4F10 end:0x10AB4F5A
-
-Game/URopeArrowSpawnLinkDataObject.cpp:
-	.text  start:0x10AB4F60 end:0x10AB4FDC
-	.text  start:0x10E18090 end:0x10E180AD  # .text$x: EH handlers and unwind funclets
-
-Game/USpawnPoolLinkDataObject.cpp:
-	.text  start:0x10AB5000 end:0x10AB506F
-	.text  start:0x10AB53F0 end:0x10AB53FE
-
-Game/Unsorted_10AB5830.cpp:
-	.text  start:0x10AB59A0 end:0x10AB59AE
+Game/UT3GameRegistrar.cpp:
+	.text  start:0x10ABD7D0 end:0x10ABD7E8
 
 Game/Options.cpp:
 	.text  start:0x10AB5AB0 end:0x10AB5AE0
@@ -6008,9 +5580,6 @@ Game/Unsorted_10AD0B10.cpp:
 Game/UBitfieldEnum.cpp:
 	.text  start:0x10AD73F0 end:0x10AD7417
 
-Game/Unsorted_10ADD850.cpp:
-	.text  start:0x10ADD850 end:0x10ADD85E
-
 Game/Core/CoreRegistration.cpp:
 	.text  start:0x10ADD960 end:0x10ADDA20
 	.text  start:0x10AF0430 end:0x10AF04F0
@@ -6021,9 +5590,6 @@ Game/Core/CoreRegistration.cpp:
 
 Game/Unsorted_10AEB200.cpp:
 	.text  start:0x10AEB200 end:0x10AEB2D9
-
-Game/Unsorted_10AEF9B0.cpp:
-	.text  start:0x10AEF9B0 end:0x10AEF9BE
 
 Game/Core/UBitfieldProperty.cpp:
 	.text  start:0x10AF01B0 end:0x10AF028F
@@ -6089,51 +5655,28 @@ Game/AT3PlayerController_3.cpp:
 	.text  start:0x10B121C0 end:0x10B1224F
 	.text  start:0x10E1DA10 end:0x10E1DA30  # .text$x: EH handlers and unwind funclets
 
-Game/T3PlayerRegistration.cpp:
-	.text  start:0x10B12250 end:0x10B129B8
-	.text  start:0x10B12C50 end:0x10B12D14
-	.text  start:0x10B12E20 end:0x10B13120
-	.text  start:0x10B13560 end:0x10B13627
-	.text  start:0x10B136F0 end:0x10B137B4
+Game/Player/T3PlayerRegistration.cpp:
+	.text  start:0x10B12250 end:0x10B129CE
+	.text  start:0x10B129F0 end:0x10B12A5F
+	.text  start:0x10B12AB0 end:0x10B12B2C
+	.text  start:0x10B12B50 end:0x10B12D14
+	.text  start:0x10B12DE0 end:0x10B13120
+	.text  start:0x10B13550 end:0x10B13627
+	.text  start:0x10B136E0 end:0x10B137B4
 	.text  start:0x10B13920 end:0x10B13A28
-	.text  start:0x10B15380 end:0x10B15444
-	.text  start:0x10E1DA70 end:0x10E1DA93  # .text$x: EH handlers and unwind funclets
+	.text  start:0x10B15370 end:0x10B15444
+	.text  start:0x10E1DA30 end:0x10E1DA93  # .text$x: EH handlers and unwind funclets
 	.text  start:0x10E1DE20 end:0x10E1DE43  # .text$x: EH handlers and unwind funclets
 
 Game/Unsorted_10B12120_2.cpp:
-	.text  start:0x10B129C0 end:0x10B129E2
+	.text  start:0x10B129D0 end:0x10B129E2
 	.text  start:0x10B12B30 end:0x10B12B42
-
-Game/UAttachment_LinkDataObject.cpp:
-	.text  start:0x10B129F0 end:0x10B12A5F
-	.text  start:0x10E1DA50 end:0x10E1DA62  # .text$x: EH handlers and unwind funclets
 
 Game/Class_10E784F8.cpp:
 	.text  start:0x10B12A60 end:0x10B12AAA
 
-Game/UGarrettEquipLinkDataObject.cpp:
-	.text  start:0x10B12AB0 end:0x10B12B2C
-	.text  start:0x10E1DA30 end:0x10E1DA4D  # .text$x: EH handlers and unwind funclets
-
-Game/UHUDRenderLinkDataObject.cpp:
-	.text  start:0x10B12B50 end:0x10B12BBF
-
-Game/Class_10E78608.cpp:
-	.text  start:0x10B12BC0 end:0x10B12BD2
-
-Game/UInvenBook_LinkDataObject.cpp:
-	.text  start:0x10B12BE0 end:0x10B12C4F
-	.text  start:0x10B12E10 end:0x10B12E1E
-
 Game/Unsorted_10B12D80.cpp:
 	.text  start:0x10B12D80 end:0x10B12DC5
-
-Game/Unsorted_10B12DE0.cpp:
-	.text  start:0x10B12DE0 end:0x10B12E0E
-
-Game/Unsorted_10B13200.cpp:
-	.text  start:0x10B13550 end:0x10B1355E
-	.text  start:0x10B136E0 end:0x10B136EE
 
 Game/UT3GameEngine.cpp:
 	.text  start:0x10B13630 end:0x10B13649
@@ -6164,9 +5707,6 @@ Game/UT3Game.cpp:
 
 Game/Class_10B152C0.cpp:
 	.text  start:0x10B152C0 end:0x10B15367
-
-Game/Unsorted_10B13900.cpp:
-	.text  start:0x10B15370 end:0x10B1537E
 
 Game/UT3Game_6.cpp:
 	.text  start:0x10B15450 end:0x10B154B9
@@ -8189,7 +7729,7 @@ Game/Class_10EC0E20.cpp:
 Game/Class_10EC0E20_2.cpp:
 	.text  start:0x10B7B8D0 end:0x10B7B90B
 
-Game/GamePhysicsRegistration.cpp:
+Game/Physics/GamePhysicsRegistration.cpp:
 	.text  start:0x10B7BEF0 end:0x10B7BFF8
 	.text  start:0x10B7C5A0 end:0x10B7C664
 	.text  start:0x10E23F00 end:0x10E23F23  # .text$x: EH handlers and unwind funclets
@@ -8657,40 +8197,6 @@ Game/Class_10E894C8_14.cpp:
 Game/Class_10E89AA0_3.cpp:
 	.text  start:0x10B932E0 end:0x10B93386
 
-Game/Unsorted_10B92C10_2.cpp:
-	.text  start:0x10B93400 end:0x10B93422
-	.text  start:0x10B934B0 end:0x10B934C2
-	.text  start:0x10B93550 end:0x10B93562
-	.text  start:0x10B935F0 end:0x10B93602
-	.text  start:0x10B93690 end:0x10B936A2
-	.text  start:0x10B93730 end:0x10B93742
-
-Game/AAIContextVolume.cpp:
-	.text  start:0x10B93430 end:0x10B934AF
-	.text  start:0x10B95120 end:0x10B9512E
-	.text  start:0x10E24C80 end:0x10E24C92  # .text$x: EH handlers and unwind funclets
-
-Game/AAITaggedVolume.cpp:
-	.text  start:0x10B934D0 end:0x10B9354F
-	.text  start:0x10B95130 end:0x10B9513E
-
-Game/ANavMeshSubtractionVolume.cpp:
-	.text  start:0x10B93570 end:0x10B935EF
-	.text  start:0x10B95140 end:0x10B9514E
-
-Game/AEnumEvidenceType.cpp:
-	.text  start:0x10B93610 end:0x10B9368F
-	.text  start:0x10B95160 end:0x10B9516E
-	.text  start:0x10E24CA0 end:0x10E24CB2  # .text$x: EH handlers and unwind funclets
-
-Game/AEnumInferenceType.cpp:
-	.text  start:0x10B936B0 end:0x10B9372F
-	.text  start:0x10B95170 end:0x10B9517E
-
-Game/AEnumStateType.cpp:
-	.text  start:0x10B93750 end:0x10B937CF
-	.text  start:0x10B95180 end:0x10B9518E
-
 Game/AAIPathPoint_7.cpp:
 	.text  start:0x10B937D0 end:0x10B93853
 	.text  start:0x10E24CC0 end:0x10E24CE0  # .text$x: EH handlers and unwind funclets
@@ -8699,91 +8205,19 @@ Game/AAIPathPoint.cpp:
 	.text  start:0x10B93860 end:0x10B938AD
 	.text  start:0x10E24D40 end:0x10E24D52  # .text$x: EH handlers and unwind funclets
 
-Game/AAddAIPoint.cpp:
-	.text  start:0x10B938B0 end:0x10B938C2
-
 Game/AChangeDirectionPoint.cpp:
-	.text  start:0x10B93950 end:0x10B93962
 	.text  start:0x10BC2C10 end:0x10BC2C81
 
-Game/AFormationPoint.cpp:
-	.text  start:0x10B939F0 end:0x10B93A02
-
-Game/AFormationPointAbsolute.cpp:
-	.text  start:0x10B93A90 end:0x10B93AA2
-
 Game/AHeadTurnPoint.cpp:
-	.text  start:0x10B93B30 end:0x10B93B42
 	.text  start:0x10BC2D00 end:0x10BC2D82
 
 Game/ALookPoint.cpp:
-	.text  start:0x10B93C50 end:0x10B93C62
 	.text  start:0x10BC2D90 end:0x10BC2E12
 
-Game/APlayAnimPoint.cpp:
-	.text  start:0x10B93C70 end:0x10B93C82
-
-Game/APlayBarkPoint.cpp:
-	.text  start:0x10B93D10 end:0x10B93D22
-
-Game/Unsorted_10B93D30_2.cpp:
-	.text  start:0x10B93E30 end:0x10B93E62
-	.text  start:0x10B93EF0 end:0x10B93F02
-	.text  start:0x10B95150 end:0x10B9515E
-	.text  start:0x10B951A0 end:0x10B9521E
-	.text  start:0x10B952A0 end:0x10B952DE
-	.text  start:0x10B97660 end:0x10B97672
-
-Game/Unsorted_10B93F10.cpp:
-	.text  start:0x10B93F90 end:0x10B93FA2
-	.text  start:0x10B94030 end:0x10B94042
-	.text  start:0x10B940D0 end:0x10B940E2
-
-Game/AICoreRegistration.cpp:
-	.text  start:0x10B938D0 end:0x10B9394F
-	.text  start:0x10B93970 end:0x10B939EF
-	.text  start:0x10B93A10 end:0x10B93A8F
-	.text  start:0x10B93AB0 end:0x10B93B2F
-	.text  start:0x10B93B50 end:0x10B93C43
-	.text  start:0x10B93C90 end:0x10B93D0F
-	.text  start:0x10B93D30 end:0x10B93E23
-	.text  start:0x10B93E70 end:0x10B93EEF
-	.text  start:0x10B93F10 end:0x10B93F8F
-	.text  start:0x10B94170 end:0x10B95118
-	.text  start:0x10B952E0 end:0x10B97658
-	.text  start:0x10B97680 end:0x10B97B38
-	.text  start:0x10B97B50 end:0x10B97C13
-	.text  start:0x10E24CE0 end:0x10E24D32  # .text$x: EH handlers and unwind funclets
-	.text  start:0x10E24D80 end:0x10E24DC2  # .text$x: EH handlers and unwind funclets
-
-Game/AFocusPoint.cpp:
-	.text  start:0x10B93FB0 end:0x10B9402F
-	.text  start:0x10B95250 end:0x10B9525E
-
-Game/ANavMeshInsertionPoint.cpp:
-	.text  start:0x10B94050 end:0x10B940CF
-	.text  start:0x10B95260 end:0x10B9526E
-
-Game/ACitySectionPopulationInfo.cpp:
-	.text  start:0x10B940F0 end:0x10B9416F
-	.text  start:0x10B95270 end:0x10B9527E
-	.text  start:0x10E24D60 end:0x10E24D72  # .text$x: EH handlers and unwind funclets
-
-Game/Unsorted_10B95160.cpp:
-	.text  start:0x10B95190 end:0x10B9519E
-
 Game/APatrolPoint.cpp:
-	.text  start:0x10B95220 end:0x10B9522E
 	.text  start:0x10BC2E50 end:0x10BC2EF7
 
-Game/ACityPopPoint.cpp:
-	.text  start:0x10B95230 end:0x10B9523E
-
-Game/AWanderPoint.cpp:
-	.text  start:0x10B95240 end:0x10B9524E
-
 Game/AAIPawn.cpp:
-	.text  start:0x10B97B40 end:0x10B97B4E
 	.text  start:0x10BC2F50 end:0x10BC2FAA
 
 Game/Unsorted_10B97440.cpp:

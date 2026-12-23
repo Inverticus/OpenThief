@@ -5,11 +5,6 @@
 #include "Engine/EngineClasses.h"
 #include "Game/Struct_10BC2D00_List.h"
 
-// FUNCTION: 0x10B93B30 ??0AHeadTurnPoint@@QAE@XZ
-AHeadTurnPoint::AHeadTurnPoint()
-{
-}
-
 // FUNCTION: 0x10BC2D00 ?Virtual72@AHeadTurnPoint@@UAEXH@Z
 void AHeadTurnPoint::Virtual72(int A)
 {

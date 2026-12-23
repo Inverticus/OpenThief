@@ -1,0 +1,108 @@
+#include <new>
+
+#include "Engine/EngineClasses.h"
+#include "T3Player/T3PlayerClasses.h"
+#include "Game/Core/RegisterClass.h"
+
+// What Unreal's IMPLEMENT_CLASS and an empty class leave of the native script classes of package T3Player.
+
+// FUNCTION: 0x10B12250
+IMPLEMENT_STATIC_CLASS_LINKS(UT3GameEngine)
+
+// FUNCTION: 0x10B12360
+IMPLEMENT_STATIC_CLASS_LINKS(AGarrett)
+
+// FUNCTION: 0x10B12470
+IMPLEMENT_STATIC_CLASS_LINKS(UAttachment_LinkDataObject)
+
+// FUNCTION: 0x10B12580
+IMPLEMENT_STATIC_CLASS_LINKS(UInvenBook_LinkDataObject)
+
+// FUNCTION: 0x10B12690
+IMPLEMENT_STATIC_CLASS_LINKS(UHUDRenderLinkDataObject)
+
+// FUNCTION: 0x10B127A0
+IMPLEMENT_STATIC_CLASS_LINKS(UGarrettEquipLinkDataObject)
+
+// FUNCTION: 0x10B128B0
+IMPLEMENT_STATIC_CLASS_LINKS(AT3PlayerController)
+
+// FUNCTION: 0x10B129C0
+IMPLEMENT_INTERNAL_CONSTRUCTOR(AT3PlayerController)
+
+// FUNCTION: 0x10B129F0 ??_GUAttachment_LinkDataObject@@UAEPAXI@Z
+// FUNCTION: 0x10B12A10
+UAttachment_LinkDataObject::~UAttachment_LinkDataObject()
+{
+    ConditionalDestroy();
+}
+
+// FUNCTION: 0x10B12AB0 ??_GUGarrettEquipLinkDataObject@@UAEPAXI@Z
+// FUNCTION: 0x10B12AD0
+UGarrettEquipLinkDataObject::~UGarrettEquipLinkDataObject()
+{
+    ConditionalDestroy();
+}
+
+// FUNCTION: 0x10B12B50 ??_GUHUDRenderLinkDataObject@@UAEPAXI@Z
+// FUNCTION: 0x10B12B70
+UHUDRenderLinkDataObject::~UHUDRenderLinkDataObject()
+{
+    ConditionalDestroy();
+}
+
+// FUNCTION: 0x10B12BC0 ??0UInvenBook_LinkDataObject@@QAE@XZ
+// FUNCTION: 0x10B12BE0 ??_GUInvenBook_LinkDataObject@@UAEPAXI@Z
+// FUNCTION: 0x10B12C00
+UInvenBook_LinkDataObject::~UInvenBook_LinkDataObject()
+{
+    ConditionalDestroy();
+}
+
+// FUNCTION: 0x10B12C50
+IMPLEMENT_STATIC_CLASS(AT3PlayerController)
+
+// FUNCTION: 0x10B12DE0
+IMPLEMENT_INTERNAL_CONSTRUCTOR(UAttachment_LinkDataObject)
+
+// FUNCTION: 0x10B12DF0
+IMPLEMENT_INTERNAL_CONSTRUCTOR(UGarrettEquipLinkDataObject)
+
+// FUNCTION: 0x10B12E00
+IMPLEMENT_INTERNAL_CONSTRUCTOR(UHUDRenderLinkDataObject)
+
+// FUNCTION: 0x10B12E10
+IMPLEMENT_INTERNAL_CONSTRUCTOR(UInvenBook_LinkDataObject)
+
+// FUNCTION: 0x10B12E20
+IMPLEMENT_STATIC_CLASS(UAttachment_LinkDataObject)
+
+// FUNCTION: 0x10B12EE0
+IMPLEMENT_STATIC_CLASS(UInvenBook_LinkDataObject)
+
+// FUNCTION: 0x10B12FA0
+IMPLEMENT_STATIC_CLASS(UHUDRenderLinkDataObject)
+
+// FUNCTION: 0x10B13060
+IMPLEMENT_STATIC_CLASS(UGarrettEquipLinkDataObject)
+
+// FUNCTION: 0x10B13550
+IMPLEMENT_INTERNAL_CONSTRUCTOR(AGarrett)
+
+// FUNCTION: 0x10B13560
+IMPLEMENT_STATIC_CLASS(AGarrett)
+
+// FUNCTION: 0x10B136E0
+IMPLEMENT_INTERNAL_CONSTRUCTOR(UT3GameEngine)
+
+// FUNCTION: 0x10B136F0
+IMPLEMENT_STATIC_CLASS(UT3GameEngine)
+
+// FUNCTION: 0x10B13920
+IMPLEMENT_STATIC_CLASS_LINKS(UT3Game)
+
+// FUNCTION: 0x10B15370
+IMPLEMENT_INTERNAL_CONSTRUCTOR(UT3Game)
+
+// FUNCTION: 0x10B15380
+IMPLEMENT_STATIC_CLASS(UT3Game)

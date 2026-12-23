@@ -7,11 +7,6 @@
 
 class AAIPathPoint;
 
-// FUNCTION: 0x10B93950 ??0AChangeDirectionPoint@@QAE@XZ
-AChangeDirectionPoint::AChangeDirectionPoint()
-{
-}
-
 // FUNCTION: 0x10BC2C10 ?FUN_10bbeec0@AChangeDirectionPoint@@UAEXH@Z
 void AChangeDirectionPoint::Virtual72(int p1)
 {
