@@ -16,8 +16,9 @@ percentages; no bytes of the game.
 
 Its categories come from config/<version>/categories.txt (tools/classify.py):
 the headline, "main", is Ion Storm's game code, which the decompilation
-covers; Epic's engine, the libraries and unclassified code are reported for
-reference. The .text$x funclets no declared unit takes are left out (the
+covers, and "unknown" is code nobody has placed yet, which may be the game's.
+Epic's engine and the libraries are never decompiled (CONTRIBUTING.md), so
+`write` leaves them out and the totals count neither. The .text$x funclets no declared unit takes are left out (the
 compiler emits them with their parent function), and so is data: nothing is
 split into units yet, so `write` drops the data measures (bytematch.dev then shows
 none) and the data-only __shared_data unit.
@@ -53,6 +54,8 @@ import configure  # noqa: E402
 FORMAT_VERSION = 2
 # Units objdiff adds on its own: the data no unit claims (dropped by `write`).
 EXTRA_UNITS = {"__shared_data"}
+# Categories in the published report: the rest (Epic's engine, the libraries) is never decompiled.
+IN_SCOPE = ("main", "unknown")
 # Measures of data, which no unit has yet (see the module docstring).
 DATA_MEASURES = ("total_data", "matched_data", "matched_data_percent", "complete_data", "complete_data_percent")
 # Compiled with their parent function, and named after it: no `// FUNCTION:` line.
@@ -65,17 +68,22 @@ def report_path(version: str) -> Path:
     return ROOT / "progress" / version / "report.json"
 
 
+def in_scope(categories: List[str]) -> bool:
+    return any(c in IN_SCOPE for c in categories)
+
+
 def planned_units(version: str) -> Dict[str, Set[int]]:
-    """Each unit configure.py plans, with the addresses of its functions."""
+    """Each unit configure.py plans in the report's scope, with the addresses of its functions."""
     config_dir = ROOT / "config" / version
     # Unwind funclets: the report counts them with their function once their handler is named (tools/split.py)
     functions = sorted((s for s in configure.symbolslib.load(config_dir / "symbols.txt")
                         if s.is_function and s.size > 0 and not s.name.startswith(FUNCLETS)),
                        key=lambda s: s.address)
     starts = [f.address for f in functions]
+    index = configure.category_index(config_dir)
     units = {}
     for unit in configure.plan_units(config_dir):
-        if not configure.reported(unit):
+        if not configure.reported(unit) or not in_scope(configure.unit_categories(unit, index)):
             continue
         addresses = set()
         for start, end in unit.text:
@@ -102,15 +110,15 @@ def problems(report: dict, version: str) -> List[str]:
     if report.get("version") != FORMAT_VERSION:
         out.append(f"report format version {report.get('version')}, expected {FORMAT_VERSION}")
     categories = [c.get("id") for c in report.get("categories", [])]
-    if categories != list(configure.CATEGORIES):
-        out.append(f"progress categories {categories}, configure.py has {list(configure.CATEGORIES)}")
+    if categories != list(IN_SCOPE):
+        out.append(f"progress categories {categories}, expected {list(IN_SCOPE)}")
 
     planned = planned_units(version)
     reported = {u["name"]: u for u in report.get("units", [])}
     for name in sorted(set(planned) - set(reported)):
         out.append(f"unit {name} is planned but not in the report")
     for name in sorted(set(reported) - set(planned) - EXTRA_UNITS):
-        out.append(f"unit {name} is in the report but no longer planned")
+        out.append(f"unit {name} is in the report but no longer planned, or out of its scope")
     for name in sorted(set(planned) & set(reported)):
         have = {address_of(f) for f in reported[name].get("functions", []) if not f["name"].startswith(FUNCLETS)}
         if have != planned[name]:
@@ -143,6 +151,35 @@ def without_data(report: dict) -> dict:
     out["units"] = [dict(u, measures=strip(u.get("measures", {}))) for u in report.get("units", [])
                     if u.get("name") not in EXTRA_UNITS]
     return out
+
+
+def total(units: List[dict]) -> dict:
+    """The measures of `units` together, as objdiff adds them up: code sizes are strings in its
+    JSON, a zero is left out, and the fuzzy percentage weighs each unit by its code."""
+    def add(key: str) -> int:
+        return sum(int(u["measures"].get(key, 0)) for u in units)
+
+    code, matched_code = add("total_code"), add("matched_code")
+    functions, matched = add("total_functions"), add("matched_functions")
+    fuzzy = sum(u["measures"].get("fuzzy_match_percent", 0.0) * int(u["measures"].get("total_code", 0)) for u in units)
+    out = {
+        "fuzzy_match_percent": round(fuzzy / code, 6) if code else 0.0,
+        "total_code": str(code),
+        "matched_code": str(matched_code),
+        "matched_code_percent": round(100 * matched_code / code, 6) if code else 0.0,
+        "total_functions": functions,
+        "matched_functions": matched,
+        "matched_functions_percent": round(100 * matched / functions, 6) if functions else 0.0,
+        "total_units": add("total_units"),
+    }
+    return {k: v for k, v in out.items() if v not in (0, 0.0, "0")}
+
+
+def scoped(report: dict) -> dict:
+    """The report without the code that is never decompiled, and totals that count only the rest."""
+    units = [u for u in report.get("units", []) if in_scope(u.get("metadata", {}).get("progress_categories", []))]
+    return dict(report, measures=total(units), units=units,
+                categories=[c for c in report.get("categories", []) if c.get("id") in IN_SCOPE])
 
 
 def load(path: Path) -> dict:
@@ -186,7 +223,7 @@ def write(version: str) -> None:
     if subprocess.run([ninja, str(built.relative_to(ROOT))], cwd=ROOT).returncode != 0:
         sys.exit("the build failed: fix it before writing the report")
 
-    report = without_data(load(built))
+    report = scoped(without_data(load(built)))
     found = problems(report, version)
     if found:
         print("\n".join(found))

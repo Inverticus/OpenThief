@@ -18,8 +18,9 @@ splits `T3Main.exe`, which never enters the repository or CI.
 1. After integrating matched functions ([matching.md](matching.md)), run
    `python tools/progress_report.py write` on a machine with `orig/`. It runs
    ninja, which compiles `src/` and has objdiff compare every unit with the
-   split exe (`build/PC_20040610/report.json`), checks that the report
-   describes the tree, and copies it to `progress/PC_20040610/report.json`,
+   split exe (`build/PC_20040610/report.json`), leaves out the code that is
+   never decompiled (below), checks that the report describes the tree, and
+   copies it to `progress/PC_20040610/report.json`,
    one line per function so that a new match is a small diff.
 2. Commit that file with the source.
 3. On every push and pull request, `.github/workflows/build.yml` (workflow
@@ -29,8 +30,8 @@ splits `T3Main.exe`, which never enters the repository or CI.
 
 `check` needs neither the exe nor the compiler. It fails when `src/`,
 `splits.txt`, `symbols.txt` or `categories.txt` changed without a new report:
-the report's units must be the ones `configure.py` plans, with the same
-functions (by address), and the functions it compiles must be exactly those
+the report's units must be the ones `configure.py` plans, without the
+engine's and the libraries', with the same functions (by address), and the functions it compiles must be exactly those
 with a `// FUNCTION:` line in `src/`. Renaming symbols does not make the report
 stale; adding a function, resizing one or integrating does. It also fails when
 a function in `src/` is not game code by `categories.txt`: only Ion Storm's
@@ -45,20 +46,20 @@ for example [rac1-decomp](https://github.com/Lynder063/rac1-decomp)
 
 ## What the report counts
 
-The decompilation covers Ion Storm's game code only, so that is the headline.
-Each unit's progress category comes from `config/<version>/categories.txt`,
+The decompilation covers Ion Storm's game code only, so that is the headline,
+and code that is never decompiled is not in the report at all. Each unit's progress category comes from `config/<version>/categories.txt`,
 which `tools/classify.py` writes from the exe (see "Whose code it is" below):
 
-| Category | Name | What |
-|---|---|---|
-| **main** | Game | Ion Storm's code: the decompilation's scope, and bytematch.dev's headline |
-| **engine** | Engine (Epic) | Epic's Unreal Engine 2 (Core, Engine, Fire, the drivers, Window): not decompiled |
-| **libs** | Libraries | Havok, qhull, the MSVC runtime, STL, D3DX, libjpeg, LIPSinc: not decompiled |
-| **unknown** | Unclassified | code without evidence yet of whose it is |
+| Category | Name | Reported | What |
+|---|---|---|---|
+| **main** | Game | yes | Ion Storm's code: the decompilation's scope, and bytematch.dev's headline |
+| **unknown** | Unclassified | yes | code without evidence yet of whose it is; some of it may be the game's |
+| **engine** | Engine (Epic) | no | Epic's Unreal Engine 2 (Core, Engine, Fire, the drivers, Window) |
+| **libs** | Libraries | no | Havok, qhull, the MSVC runtime, STL, D3DX, libjpeg, LIPSinc |
 
-Engine, libraries and unclassified code stay in the report for reference, with
-their sizes; only the Game category is progress. Auto units never span two
-categories (`configure.py` breaks them at every boundary). Left out entirely:
+So the report's total is the game plus the unclassified code, not everything
+in the exe. Auto units never span two categories (`configure.py` breaks them
+at every boundary). Also left out:
 
 - the `.text$x` exception-handling funclets no declared unit takes. The
   compiler emits them with their parent function, which is what counts; a
@@ -114,7 +115,7 @@ On bytematch.dev, signed in with GitHub as an admin of the repository:
 
 - add the project (**Manage**, **Add project**), if it is not listed yet;
 - in its settings, set the default category to **main**, so the headline
-  counts Ion Storm's game code rather than everything in the exe;
+  counts Ion Storm's game code without the unclassified code;
 - import the history saved from decomp.dev, so the chart starts where that
   one ended.
 

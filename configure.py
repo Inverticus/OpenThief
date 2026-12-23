@@ -76,7 +76,8 @@ for _start, _end, _source in UNIT_RANGES:
 # objdiff/bytematch.dev progress categories, from config/<version>/categories.txt
 # (tools/classify.py). "main" is the headline (bytematch.dev's default category):
 # Ion Storm's game code, which the decompilation covers. Epic's engine and the
-# third-party libraries stay in the binary; they are reported for reference.
+# third-party libraries are never decompiled: objdiff shows them here, and
+# tools/progress_report.py leaves them out of the published report.
 CATEGORIES = {
     "main": "Game",
     "engine": "Engine (Epic)",

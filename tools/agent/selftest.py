@@ -1349,6 +1349,33 @@ def test_xbox_pairs(base: Path) -> None:
 TESTS.append(test_xbox_pairs)
 
 
+def test_report_scope(base: Path) -> None:
+    """The published report leaves out the code that is never decompiled, in its totals too."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import progress_report
+
+    def unit(name: str, category: str, code: int, functions: int, matched: bool) -> dict:
+        measures = {"total_code": str(code), "total_functions": functions, "total_units": 1}
+        if matched:
+            measures.update(fuzzy_match_percent=100.0, matched_code=str(code), matched_functions=functions)
+        return {"name": name, "measures": measures, "metadata": {"progress_categories": [category]}}
+
+    report = {"version": 2, "measures": {"total_functions": 99},
+              "categories": [{"id": c} for c in ("main", "engine", "libs", "unknown")],
+              "units": [unit("a", "main", 100, 3, True), unit("b", "main", 200, 4, False),
+                        unit("c", "engine", 5000, 50, False), unit("d", "libs", 7000, 60, False),
+                        unit("e", "unknown", 100, 2, False)]}
+    out = progress_report.scoped(report)
+    check([u["name"] for u in out["units"]] == ["a", "b", "e"], f"units {[u['name'] for u in out['units']]}")
+    check([c["id"] for c in out["categories"]] == ["main", "unknown"], f"categories {out['categories']}")
+    want = {"fuzzy_match_percent": 25.0, "total_code": "400", "matched_code": "100", "matched_code_percent": 25.0,
+            "total_functions": 9, "matched_functions": 3, "matched_functions_percent": 33.333333, "total_units": 3}
+    check(out["measures"] == want, f"totals {out['measures']}")
+
+
+TESTS.append(test_report_scope)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("-k", help="run only tests whose name contains this")
