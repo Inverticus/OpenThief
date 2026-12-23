@@ -1,5 +1,6 @@
 // Game/Unsorted_10AAB5D0.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+
 #include "Game/Class_10E6DA64.h"
 #include "Game/cConCameraController.h"
 
@@ -30,19 +31,6 @@ Class_10E6DA40* Class_10E6DA40::FUN_10aab5d0()
     this->cConEvent::cConEvent();
     Unknown00 = DAT_10e6da40;
     Unknown08 = 3;
-    return this;
-}
-
-// FUNCTION: 0x10AAB8B0 ?Init@Class_10E6DA64@@QAEPAV1@XZ
-Class_10E6DA64* Class_10E6DA64::Init()
-{
-    Unknown00 = DAT_10e6da64;
-    m_Count = 0;
-    Unknown08 = 0;
-    m_Elements = 0;
-    Unknown10 = 0;
-    Unknown14 = 0;
-    Unknown18 = 0;
     return this;
 }
 

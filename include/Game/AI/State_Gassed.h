@@ -11,7 +11,7 @@ public:
 
     virtual void Update();
     virtual EStateType GetType();
-    virtual void UnknownVirtual14aab(); // slot 15: returns false here
+    virtual bool CanBeGassed();         // false here
     virtual void NotifyActivated(bool Resumed);
     virtual void NotifyDeactivated();
     virtual void Serialize(FArchive& Ar);

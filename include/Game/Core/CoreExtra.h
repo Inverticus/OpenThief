@@ -12,6 +12,10 @@ enum { RF_Destroyed = 0x00800000 };      // an actor that has been destroyed
 INT appStrlen(const TCHAR* String);
 INT appStrcmp(const TCHAR* A, const TCHAR* B);
 void appSprintf(TCHAR* Buffer, const TCHAR* Format, ...); // up to 1024 characters
+// Finds Match ("Count=") in Stream and reads the number behind it. 0 if it is not there.
+UBOOL Parse(const TCHAR* Stream, const TCHAR* Match, INT& Value);
+UBOOL Parse(const TCHAR* Stream, const TCHAR* Match, FLOAT& Value);
+DOUBLE appSeconds();                    // the computer's clock
 TCHAR* appStrncpy(TCHAR* Dest, const TCHAR* Src, INT MaxLength);    // ends Dest with a 0
 FLOAT appFrand();                       // a random number from 0 to 1
 INT appRand();
@@ -54,7 +58,8 @@ inline UClassExtra* Extra(UClass* Class)
 class FStringExtra : public FString
 {
 public:
-    bool operator==(const FString& Other) const; // ignores case
+    bool operator==(const FString& Other) const; // both ignore case
+    bool operator!=(const FString& Other) const;
 };
 
 inline const FStringExtra& Extra(const FString& String)

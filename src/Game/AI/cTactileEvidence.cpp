@@ -1,6 +1,6 @@
 #include "Game/AI/cTactileEvidence.h"
 
-#include "Game/AI/Class_10E97BEC.h"
+#include "Game/AI/cActorSerializer.h"
 #include "Game/AI/PawnWrapper.h"
 #include "Game/AI/cAIGlobals.h"
 #include "Game/Core/FArchive.h"
@@ -48,7 +48,7 @@ void cTactileEvidence::Serialize(FArchive& Ar)
     cEvidence::Serialize(Ar);
     Ar << m_Location;
     if (Ar.LicenseeVer() >= 0x3F)
-        GAIGlobals->Unknown18->SerializeActor(Ar, &Unknown54);
+        GAIGlobals->m_ActorSerializer->SerializeActor(Ar, &Unknown54);
     else
         Ar << (UObject*&)Unknown54;
 }

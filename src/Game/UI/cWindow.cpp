@@ -560,6 +560,20 @@ cWindow* cWindow::GetChild(int Index)
     return 0;
 }
 
+// FUNCTION: 0x10A52F10
+int cWindow::GetChildIndex(cWindow* Child)
+{
+    int i;
+    for (i = 0; i < m_Children.m_Count; i++)
+    {
+        if (Child == m_Children[i])
+            break;
+    }
+    if (i == m_Children.m_Count)
+        return -1;
+    return i;
+}
+
 // FUNCTION: 0x10A52F40
 void cWindow::SetChildVisibility(int Visibility, bool Recursive)
 {
@@ -664,6 +678,23 @@ void cWindow::Tick(float DeltaTime)
 // FUNCTION: 0x10A53BD0
 cString cWindow::GetExtraStateName(int State)
 {
+    return cString("");
+}
+
+// FUNCTION: 0x10A53C00
+cString cWindow::GetStateName(int State)
+{
+    switch (State)
+    {
+    case WINSTATE_Normal:
+        return cString("Normal");
+    case WINSTATE_Selected:
+        return cString("Selected");
+    case WINSTATE_Pressed:
+        return cString("Pressed");
+    case WINSTATE_Disabled:
+        return cString("Disabled");
+    }
     return cString("");
 }
 

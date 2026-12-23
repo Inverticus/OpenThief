@@ -47,6 +47,12 @@ State_PathTest::State_PathTest(cAIBrain* Brain, cAIStateFactory* Factory)
 {
 }
 
+// FUNCTION: 0x10BD8440
+void State_PathTest::NotifyActivated(bool Resumed)
+{
+    FUN_10bd8300();
+}
+
 // FUNCTION: 0x10BD8450
 void State_PathTest::Unknown04()
 {

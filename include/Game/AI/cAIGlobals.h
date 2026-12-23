@@ -12,6 +12,17 @@ class cAIPathPoints;
 class cContextVolumeList;
 class cAITimers;
 
+// The indices of cAIGlobals::m_DifficultyScales.
+enum EDifficultyScale
+{
+    DIFFICULTY_SCALE_Visual,            // how well AIs see
+    DIFFICULTY_SCALE_Audio,             // hear
+    DIFFICULTY_SCALE_Tactile,           // and feel
+    DIFFICULTY_SCALE_HitPoints,
+    DIFFICULTY_SCALE_CombatSpeed,
+    DIFFICULTY_SCALE_DamageToPlayer
+};
+
 // What all AIs share.
 class cAIGlobals
 {
@@ -31,7 +42,7 @@ public:
     cAIPathPoints* m_PathPoints;        // 0x0C
     class Class_10E97CA8* Unknown10;
     cAIManager* m_Manager;              // 0x14
-    class Class_10E97BEC* Unknown18;    // saves and restores pointers to actors
+    class cActorSerializer* m_ActorSerializer;    // saves and restores pointers to actors
     class cAIDoors* m_Doors;            // 0x1C
     class Class_10E97BC8* Unknown20;
     class cBarkScripts* m_BarkScripts; // 0x24
@@ -57,8 +68,8 @@ public:
     FName m_SitHardpoint;               // 0x8C, HP_SIT
     FName m_SleepHardpoint;             // 0x90, HP_SLEEP
     bool Unknown94;
-    float Unknown98[6];
-    bool UnknownB0;
+    float m_DifficultyScales[6];        // 0x98, factors by EDifficultyScale, from cDifficulty
+    bool m_HitPointsScaled;             // 0xB0, the AIs in the map have had theirs
 };
 
 extern cAIGlobals* GAIGlobals;          // 0x10FF667C

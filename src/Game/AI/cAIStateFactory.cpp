@@ -81,9 +81,9 @@ State* cAIStateFactory::CreateBaseCombat(cAIBrain* Brain)
 }
 
 // FUNCTION: 0x10B98200
-State* cAIStateFactory::CreateEquipWeapon(cAIBrain* Brain, int Weapon, bool Unknown)
+State* cAIStateFactory::CreateEquipWeapon(cAIBrain* Brain, float Distance, bool Unknown)
 {
-    return GAME_NEW cTacticWeaponEquip(Brain, this, Weapon, false, Unknown);
+    return GAME_NEW cTacticWeaponEquip(Brain, this, Distance, false, Unknown);
 }
 
 // FUNCTION: 0x10B98290
@@ -93,21 +93,21 @@ State* cAIStateFactory::CreateHolsterWeapon(cAIBrain* Brain)
 }
 
 // FUNCTION: 0x10B98320
-State* cAIStateFactory::CreateChargeTarget(cAIBrain* Brain, int Unknown4, int Unknown8)
+State* cAIStateFactory::CreateChargeTarget(cAIBrain* Brain, State* Combat, float Distance)
 {
-    return GAME_NEW cTacticChargeTarget(Brain, this, Unknown4, Unknown8);
+    return GAME_NEW cTacticChargeTarget(Brain, this, Combat, Distance);
 }
 
 // FUNCTION: 0x10B98450
-State* cAIStateFactory::CreateMeleeStrafeTarget(cAIBrain* Brain, int Unknown4, int Unknown8)
+State* cAIStateFactory::CreateMeleeStrafeTarget(cAIBrain* Brain, State* Combat, float Distance)
 {
-    return GAME_NEW cMeleeStrafeTarget(Brain, this, Unknown4, Unknown8);
+    return GAME_NEW cMeleeStrafeTarget(Brain, this, Combat, Distance);
 }
 
 // FUNCTION: 0x10B984E0
-State* cAIStateFactory::CreateApproachUntilSeen(cAIBrain* Brain, int Unknown4, int Unknown8)
+State* cAIStateFactory::CreateApproachUntilSeen(cAIBrain* Brain, State* Combat, int MoveFlags)
 {
-    return GAME_NEW cTacticApproachUntilSeen(Brain, this, Unknown4, Unknown8);
+    return GAME_NEW cTacticApproachUntilSeen(Brain, this, Combat, MoveFlags);
 }
 
 // FUNCTION: 0x10B98570

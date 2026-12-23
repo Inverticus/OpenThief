@@ -59,6 +59,7 @@ public:
 
     void Init();
     int IsInDeathWater(AActor* Actor);
+    int IsInWater(AActor* Actor);
     void SpawnSplash(AActor* Actor);
     void HandleNoteTrack(AActor* Actor, cNoteKey* Key, void* Data);
     void HandleFootstep(AActor* Actor, cNoteKey* Key, void* Data);

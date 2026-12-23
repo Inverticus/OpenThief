@@ -33,6 +33,8 @@ int CompareText(const cString& A, const cString& B, bool CaseSensitive);
 template <class KEY, class VALUE, class TRAITS = cHashTraits<KEY> > class cHashTable
 {
 public:
+    typedef VALUE cValue;
+
     struct cNode
     {
         KEY m_Key;
@@ -92,6 +94,7 @@ public:
     }
     void First();
     void Next();
+    typename TABLE::cValue GetValue() { return m_Node->m_Value; }
 
     typename TABLE::cNode* m_Node;      // 0x00, null at the end
     TABLE* m_Table;                     // 0x04

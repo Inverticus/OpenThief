@@ -9,6 +9,7 @@
 #include "Game/Core/cRotatorInterpolator.h"
 #include "Game/Core/cVectorInterpolator.h"
 #include "Game/Core/cStringArray.h"
+#include "Game/Rendering/cScreenEffect.h"
 
 class AActor;
 class Class_10E66530;
@@ -43,11 +44,14 @@ struct cCameraMode
     float m_DollyBackward;              // 0x38
 };
 
+// Where a mode puts the camera.
 class cCameraModeState
 {
 public:
     virtual void Update(float DeltaTime, cGameCamera* Camera);
-    UNKNOWN_VIRTUALS(1, 3);
+    virtual FVector GetLocation();
+    virtual FRotator GetRotation();
+    virtual float Unknown0C();
     virtual cCameraMode* GetMode();
 };
 
@@ -77,17 +81,20 @@ public:
 };
 
 // The picture that an overlay lays over the view, drawn like an object of the scene.
-class Class_10EC1058
+class Class_10EC1058 : public cScreenEffect
 {
 public:
     Class_10EC1058();
     virtual ~Class_10EC1058();
+    virtual void SetDefaults(cOverlayParameters* Parameters);
+    virtual void SetParameters(const cOverlayParameters* Parameters);
+    virtual void BeginFrame(float DeltaTime);
+    virtual void BeginScene();
+    virtual void Draw(cCamera* Camera, int Unknown);
+    virtual void EndDraw();
+    virtual void EndFrame();
 
-    char Unknown04[0x30];
-    float m_FOV;                        // 0x34, 0: the camera's own
-    char Unknown38[4];
-    bool m_IsShown;                     // 0x3C
-    char Unknown40[0x118];
+    float m_CameraFOV;                  // 0x154, to go back to after the scene
 };
 
 // The textures, tints, speeds and noise of an overlay.

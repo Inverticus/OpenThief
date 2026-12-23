@@ -22,7 +22,9 @@ public:
     UNKNOWN_VIRTUALS(7, 1);
     // Adds the links from the object to what is attached to it. Classes are left out.
     virtual void GetAttachments(UObject* Object, cPtrArray<cLink>* Found);
-    UNKNOWN_VIRTUALS(9, 17);
+    UNKNOWN_VIRTUALS(9, 9);
+    virtual void Virtual18(AActor* Child, int Unknown); // after its link's data changed
+    UNKNOWN_VIRTUALS(19, 7);
 };
 
 #endif // GAME_WORLD_CRIGIDATTACHMENTMANAGER_H

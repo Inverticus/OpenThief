@@ -8,6 +8,8 @@
 class FLoadoutItemArray : public FNamedArray
 {
 public:
+    FLoadoutItemArray() : FNamedArray(0x27, "TArray") {}
+
     void Remove(INT Index, INT Count = 1);
 };
 

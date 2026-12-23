@@ -15,7 +15,7 @@ public:
     virtual int Unknown1(AActor* Weapon, int Unknown1, AActor* Attacker);
     virtual float GetRange(AActor* Weapon, int Unknown1, AActor* Attacker);
     virtual float Unknown3(AActor* Weapon, int Unknown1, AActor* Attacker);
-    virtual float Unknown4(AActor* Weapon, int Unknown1, AActor* Attacker, int Unknown2);
+    virtual void AppendContactStimuli(AActor* Weapon, int Unknown1, cArray<FStimulusAmount>* Found, int Unknown2);
     virtual int IsRanged(AActor* Weapon, int Unknown1, AActor* Attacker);
     virtual float GetProjectileSpeed(AActor* Weapon, int Unknown1, AActor* Attacker);
 };

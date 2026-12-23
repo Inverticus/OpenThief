@@ -10,6 +10,7 @@ public:
     cT3LoadSaveButtonWindow();
 
     virtual FBox GetBounds();
+    virtual void DrawText(int State);   // as the base class does
 
     bool Unknown1D0;                    // 0x1D0
     bool Unknown1D1;                    // 0x1D1

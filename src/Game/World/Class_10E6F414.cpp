@@ -1,8 +1,12 @@
 #include "Engine/EngineClasses.h"
+#include "Game/AI/AIEnums.h"
+#include "Game/Core/CoreExtra.h"
 #include "Game/Physics/Class_10DA91B0.h"
 #include "Game/Physics/cCharacterBody.h"
 #include "Game/Physics/cPhysicsWorld.h"
+#include "Game/World/ActorExtra.h"
 #include "Game/World/Class_10E6F414.h"
+#include "Game/World/cCitySectionManager.h"
 #include "Game/World/cSpellWeaponManager.h"
 
 // FUNCTION: 0x10AC0560
@@ -19,6 +23,59 @@ int Class_10E6F414::FireWeapon(AActor* Weapon, int Unknown1, int Unknown2, int U
         }
     }
     return 0;
+}
+
+// In the city sections, where the player comes back again and again, dropped weapons go away later.
+// FUNCTION: 0x10AC05C0
+void Class_10E6F414::DropWeapon(AActor* Weapon, AActor* Holder)
+{
+    int Leaving;
+    if (!Weapon)
+        return;
+    if (!Holder)
+        return;
+    int DontDrop = 0;
+    if (Weapon->GetPropertyValue(PROP_DontDropOnDeath, &DontDrop) && DontDrop)
+        return;
+
+    FUN_10ac0720(Holder, Weapon);
+    if (GetCitySectionManager()->IsCitySection())
+    {
+        unsigned char Stance;
+        if (Extra(Weapon)->GetByteProperty(PROP_WeaponStance, &Stance))
+        {
+            switch (Stance)
+            {
+            case eWS_SWORD:
+            case eWS_BOW:
+            case eWS_HAMMER:
+            case eWS_RIFLE:
+            case eWS_PISTOL:
+            case eWS_GRENADE:
+            case eWS_DAGGER:
+                Leaving = 1;
+                Extra(Weapon)->SetPropertyValue(PROP_Leaving, &Leaving);
+                break;
+            case eWS_BLACKJACK:
+            case eWS_ITEM:
+            case eWS_BOTWEAPON:
+                break;
+            }
+        }
+    }
+
+    cPhysicsObject* HolderBody = GetPhysicsObject(Holder);
+    cPhysicsObject* Body = GetPhysicsObject(Weapon);
+    if (Body && HolderBody)
+        Body->Virtual12(HolderBody->FUN_10da0400());
+    FUN_10a37390(Weapon);
+    FUN_10ac0830(Weapon, Holder);
+
+    FVector Velocity;
+    Velocity.X = (int)(60.0f - appFrand() * 120.0f);
+    Velocity.Y = (int)(60.0f - appFrand() * 120.0f);
+    Velocity.Z = 60.0f;
+    SetVelocity(Weapon, Velocity);
 }
 
 // FUNCTION: 0x10AC0830

@@ -46,12 +46,12 @@ public:
     UNKNOWN_VIRTUALS(31, 3);            // they return 0
     virtual State* CreatePlayAction(cAIBrain* Brain, bool Unknown4, bool Unknown8);
     virtual State* CreateBaseCombat(cAIBrain* Brain);
-    virtual State* CreateEquipWeapon(cAIBrain* Brain, int Weapon, bool Unknown);
+    virtual State* CreateEquipWeapon(cAIBrain* Brain, float Distance, bool Unknown);
     virtual State* CreateHolsterWeapon(cAIBrain* Brain);
-    virtual State* CreateChargeTarget(cAIBrain* Brain, int Unknown4, int Unknown8);
+    virtual State* CreateChargeTarget(cAIBrain* Brain, State* Combat, float Distance);
     virtual State* CreateMeleeAttackTarget(cAIBrain* Brain, int Unknown4, int Unknown8, int UnknownC, bool Unknown10);
-    virtual State* CreateMeleeStrafeTarget(cAIBrain* Brain, int Unknown4, int Unknown8);
-    virtual State* CreateApproachUntilSeen(cAIBrain* Brain, int Unknown4, int Unknown8);
+    virtual State* CreateMeleeStrafeTarget(cAIBrain* Brain, State* Combat, float Distance);
+    virtual State* CreateApproachUntilSeen(cAIBrain* Brain, State* Combat, int MoveFlags);
     virtual State* CreateDormant(cAIBrain* Brain, State* Current);
     virtual State* CreateSit(cAIBrain* Brain, State* Current, AActor* Seat);
     virtual State* CreateSleeping(cAIBrain* Brain, State* Current, AActor* Bed);

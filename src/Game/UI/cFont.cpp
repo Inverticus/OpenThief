@@ -27,11 +27,13 @@ float cFont::GetCharWidth(unsigned char Char, unsigned char Flags)
 }
 
 // FUNCTION: 0x1091B280 ?Insert@?$cHashTable@HUcShownText@@V?$cHashTraits@H@@@@QAEHABHABUcShownText@@@Z
+// FUNCTION: 0x1091B430 ?GetValue@?$cHashIterator@V?$cHashTable@HUcShownText@@V?$cHashTraits@H@@@@@@QAE?AUcShownText@@XZ
 // FUNCTION: 0x1091B480 ?Rehash@?$cHashTable@HUcShownText@@V?$cHashTraits@H@@@@AAEXH@Z
 // FUNCTION: 0x1091C710 ?Remove@?$cHashTable@HUcShownText@@V?$cHashTraits@H@@@@QAE_NABH@Z
 // FUNCTION: 0x1091C850 ?Clear@?$cHashTable@HUcShownText@@V?$cHashTraits@H@@@@QAEXH@Z
 // FUNCTION: 0x1091CC80 ??1?$cHashTable@HUcShownText@@V?$cHashTraits@H@@@@QAE@XZ
 template class cHashTable<int, cShownText>;
+template cShownText cHashIterator<cHashTable<int, cShownText> >::GetValue();
 
 // FUNCTION: 0x1091CA00
 bool cFont::RemoveText(int Handle)

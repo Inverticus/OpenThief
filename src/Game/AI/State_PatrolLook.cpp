@@ -8,9 +8,9 @@
 // FUNCTION: 0x10BED000
 void State_PatrolLook::CheckTransitions()
 {
-    if (!FUN_10bc40e0())
+    if (!ShouldBeAlert())
     {
-        if (FUN_10bc4af0())
+        if (ReturnToPost())
             return;
         if (m_PreviousState == STATE_RETURNING)
             m_Brain->ForgetPost();
@@ -52,7 +52,7 @@ void State_PatrolLook::Update()
         m_Brain->UpdateIdleActionDelay();
         if (m_Brain->IsIdleActionDue())
         {
-            if (FUN_10bcb600())
+            if (StartIdleAction())
                 m_Brain->RollIdleActionDelay();
             return;
         }

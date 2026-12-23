@@ -1,6 +1,6 @@
 #include "Game/AI/cSawBodyEvidence.h"
 
-#include "Game/AI/Class_10E97BEC.h"
+#include "Game/AI/cActorSerializer.h"
 #include "Game/AI/PawnWrapper.h"
 #include "Game/AI/cAIGlobals.h"
 #include "Game/Core/CoreExtra.h"
@@ -65,7 +65,7 @@ void cSawBodyEvidence::Serialize(FArchive& Ar)
 {
     cEvidence::Serialize(Ar);
     Ar << m_Location;
-    GAIGlobals->Unknown18->SerializeActor(Ar, &m_Body);
+    GAIGlobals->m_ActorSerializer->SerializeActor(Ar, &m_Body);
 }
 
 // FUNCTION: 0x10C1BEE0

@@ -16,6 +16,8 @@
 const float GMinCloseness = 0.1f;
 // How far from the sweet spot the pick may be to start turning.
 const float GSweetSpotRadius = 0.2f;
+// The same once it turns.
+const float GTurningSweetSpotRadius = 0.4f;
 
 float GetStickMagnitude(float X, float Y);
 bool IsAlignedXY(FVector* A, FVector* B, float Tolerance);
@@ -69,7 +71,7 @@ bool cLockPickController::IsOnSweetSpot(AGarrett* Garrett)
     float Distance = sqrtf(Z * Z + Y * Y + X * X);
     if (!m_Turning)
         return Distance <= GSweetSpotRadius;
-    return Distance <= 0.4f;
+    return Distance <= GTurningSweetSpotRadius;
 }
 
 // FUNCTION: 0x10B3E620

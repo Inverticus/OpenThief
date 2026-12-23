@@ -6,7 +6,7 @@
 #include "Game/AI/PawnWrapper.h"
 #include "Game/Core/GameTime.h"
 
-int FUN_10c00430(const FVector& Position);  // a number for the part of the map the position is in
+int GetZone(const FVector& Position);  // a number for the part of the map the position is in
 
 // FUNCTION: 0x10C07FD0
 cSharedSearchMap* GetSharedSearchMap()
@@ -30,14 +30,14 @@ void cSharedSearchMap::MarkCellsNear(cAIBrain* Brain, const FVector& Position, i
     int Unknown2)
 {
     float Reach = Radius;
-    int Part = FUN_10c00430(Brain->GetPawn()->GetPawn()->Location);
+    int Part = GetZone(Brain->GetPawn()->GetPawn()->Location);
     for (float Y = Position.Y - Reach; Reach + Position.Y >= Y; Y += GetGridCellSize())
     {
         for (float X = Position.X - Reach; Reach + Position.X >= X; X += GetGridCellSize())
         {
             FVector Point(X, Y, Position.Z);
             cGridCell Cell = m_NavMesh->m_SearchMap->GetCell(Point);
-            if (FUN_10c00430(Point) == Part)
+            if (GetZone(Point) == Part)
             {
                 Cell.SetMark(cGridCell::MARK_Searched);
                 Cell.SetMarkTime((float)GetTimeSeconds());

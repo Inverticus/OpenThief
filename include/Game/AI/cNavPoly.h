@@ -34,6 +34,14 @@ struct cNavEdge
     cNavPoly* m_Polys[2];               // 0x24
 };
 
+// A part of a polygon's side that no edge leads through.
+struct cPolyWall
+{
+    FVector m_Start;                    // 0x00
+    FVector m_End;                      // 0x0C
+    int m_Side;                         // 0x18, it begins at the polygon's corner of that number
+};
+
 // A flat, convex polygon of the navigation mesh that the AIs find their way on.
 class cNavPoly
 {
@@ -50,6 +58,7 @@ public:
     cArray<FVector>& GetVertices();
     cPtrArray<cNavEdge>& GetEdges();
     unsigned char GetFlags();
+    void GetWalls(cArray<cPolyWall>* Walls);
 
     float Unknown04;                    // 0x04
     int m_Index;                        // 0x08, in the mesh

@@ -141,3 +141,9 @@ void TickManagedActorFirstPass(AActor* Actor, float DeltaTime)
 {
     TickManagedActor(Actor, DeltaTime, false);
 }
+
+// FUNCTION: 0x10AD0900
+int cActorManager::Tick(AActor* Actor, void* Data, float DeltaTime)
+{
+    return 1;
+}

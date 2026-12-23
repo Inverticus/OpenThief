@@ -19,6 +19,16 @@ enum ECityGroup
     CITYGROUP_Count = 5
 };
 
+// The same in a CityPopPoint's property CityGroups, which says who may spawn there.
+enum ECityGroupBit
+{
+    CITYGROUPBIT_Victims = 0x1,
+    CITYGROUPBIT_Guards = 0x2,
+    CITYGROUPBIT_Hammers = 0x4,
+    CITYGROUPBIT_Pagans = 0x8,
+    CITYGROUPBIT_Extras = 0x10
+};
+
 // How many of each group a city section asks for.
 struct cCityGroupNumbers
 {
@@ -58,6 +68,8 @@ private:
     cIntArray m_Templates[CITYGROUP_Count];         // 0x68
     unsigned int m_MaxBodies;                       // 0xA4
 };
+
+int CityGroupMask(int Group);           // its ECityGroupBit
 
 // 1 unless the pawn is down.
 int IsPawnUp(AActor* Pawn);

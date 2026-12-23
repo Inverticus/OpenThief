@@ -12,7 +12,7 @@ public:
 
     virtual void HandleEvent(int Message, UObject* Sender, cMessageKey* Key, void* Data);
 
-    enum ETimer { TIMER_Alert = 4 };
+    enum ETimer { TIMER_Alert = 4, TIMER_FleeTaunt = 9 };
     enum { TIMER_COUNT = 12 };
 
     float GetEndTime(int Timer);

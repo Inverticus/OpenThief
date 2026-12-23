@@ -123,7 +123,7 @@ void cScene::ClearVisible(cRenderer* Renderer)
     {
         Renderer->m_VisibleObjects.m_Count = 0;
         Renderer->m_VisibleLights.m_Count = 0;
-        Renderer->m_VisibleKind3.m_Count = 0;
+        Renderer->m_VisibleEmitters.m_Count = 0;
     }
     if (m_BSP)
     {

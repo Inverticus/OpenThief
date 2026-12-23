@@ -12,7 +12,9 @@ enum EMessage
     MSG_HitGround = 0x06,               // "When my object contacts the ground."
     MSG_DoorStateChanged = 0x07,
     MSG_BodyStateChanged = 0x09,        // of a cCharacterBody: it left the ground, landed, climbs
+    MSG_TimerStarted = 0x0A,
     MSG_TimerExpired = 0x0B,
+    MSG_ArrowStuck = 0x0D,              // in what it hit
     MSG_Footstep = 0x0E,
     MSG_PuddleSteppedOn = 0x0F,
     MSG_Frobbed = 0x10,
@@ -36,6 +38,8 @@ enum EMessage
     MSG_Highlighted = 0x33,             // the player looks at it from near
     MSG_Unhighlighted = 0x34,
     MSG_FiredByPlayer = 0x3B,
+    MSG_Thrown = 0x3C,
+    MSG_ScriptedAnimStarted = 0x3D,     // by a trigger action, on the sender
     MSG_PlayerAnimEnded = 0x3E,         // the data is the EPlayerAnim
     MSG_StoreOpened = 0x44,
     MSG_StoreClosed = 0x45,

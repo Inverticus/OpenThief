@@ -7,13 +7,21 @@
 #include "Game/AI/cSawBodyEvidence.h"
 #include "Game/AI/ESensoryProperty.h"
 #include "Game/AI/cStateStack.h"
-#include "Game/AI/Class_10E97BEC.h"
+#include "Game/AI/cActorSerializer.h"
 #include "Game/AI/PawnWrapper.h"
 #include "Game/AI/State.h"
 #include "Game/Core/CoreExtra.h"
 #include "Game/Core/FArchive.h"
 #include "Game/Core/GameTime.h"
 #include "Game/World/ActorExtra.h"
+
+// FUNCTION: 0x10BFBB60
+cEvidence* cEvidenceContainer::GetFirstSearchEvidence()
+{
+    if (!m_FirstSearchEvidence)
+        m_FirstSearchEvidence = m_SearchEvidence;
+    return m_FirstSearchEvidence;
+}
 
 // FUNCTION: 0x10BFBB80
 void cEvidenceContainer::SetMinimumAlertness(float Level)
@@ -27,11 +35,23 @@ void cEvidenceContainer::SetMaximumAlertness(float Level)
     m_MaximumAlertness = Level;
 }
 
+// FUNCTION: 0x10BFBC80
+void cEvidenceContainer::ResetNewEvidence()
+{
+    m_NewEvidenceWeight = 0.0f;
+}
+
+// FUNCTION: 0x10BFBC90
+void cEvidenceContainer::Suspend()
+{
+    m_SuspendTime = (float)GetTimeSeconds();
+}
+
 // FUNCTION: 0x10BFBD00
 void cLastKnownLocation::Serialize(FArchive& Ar)
 {
     Ar << m_Location;
-    GAIGlobals->Unknown18->SerializeActor(Ar, &m_Actor);
+    GAIGlobals->m_ActorSerializer->SerializeActor(Ar, &m_Actor);
 }
 
 // FUNCTION: 0x10BFBD30
@@ -183,7 +203,7 @@ void cEvidenceContainer::Reset()
     cPtrArray<cEvidence>* Items = &m_Items;
     DeleteEvidence(Items);
     m_LatestEvidence = 0;
-    Unknown18 = 0;
+    m_FirstSearchEvidence = 0;
     m_SearchEvidence = 0;
     Items->m_Count = 0;
 }
@@ -266,8 +286,8 @@ __forceinline void cEvidenceContainer::ForgetEvidence(cEvidence* Evidence)
 {
     if (m_LatestEvidence == Evidence)
         m_LatestEvidence = 0;
-    if (Unknown18 == Evidence)
-        Unknown18 = 0;
+    if (m_FirstSearchEvidence == Evidence)
+        m_FirstSearchEvidence = 0;
     if (m_SearchEvidence == Evidence)
         m_SearchEvidence = 0;
 }

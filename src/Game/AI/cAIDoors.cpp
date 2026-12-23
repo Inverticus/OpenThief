@@ -56,6 +56,15 @@ bool cAIDoors::IsShut(AActor* Actor)
     return Door->m_State == cDoorBody::DOOR_Closing || Door->m_State == cDoorBody::DOOR_Closed;
 }
 
+// FUNCTION: 0x10C09A10
+bool cAIDoors::IsDoorOpen(AActor* Actor)
+{
+    cDoorBody* Body = FindDoorBody(Actor);
+    if (!Body)
+        return true;
+    return Body->m_State == cDoorBody::DOOR_Open;
+}
+
 // FUNCTION: 0x10C09A80
 void cAIDoors::CollectDoors(ULevel* Level, cPtrArray<AActor>* Doors)
 {
@@ -135,7 +144,83 @@ bool cAIDoors::CanOpen(cNavPoly* Poly, cMoveParams* Params)
     return false;
 }
 
+// The door is closed for whoever had its turn last: the next one becomes its opener.
+// FUNCTION: 0x10C0A0B0
+void cAIDoors::LeaveQueue(cNavDoor* Door, int Index)
+{
+    if (Index == 0)
+    {
+        int Count = m_Opened.m_Count;
+        for (int i = 0; i < Count; i++)
+        {
+            cOpenedDoor* Opened = &m_Opened[i];
+            if (Opened->m_Door == Door->m_Door)
+                Opened->m_Opener = Door->m_Queue[0];
+        }
+    }
+    Door->m_Queue.Erase(Index);
+    Door->m_QueueTimes.Erase(Index);
+    if (Door->m_Queue.m_Count == 0)
+    {
+        for (int i = 0; i < m_BusyDoors.m_Count; i++)
+        {
+            if (m_BusyDoors[i] == Door)
+            {
+                m_BusyDoors.EraseSwap(i);
+                break;
+            }
+        }
+    }
+}
+
+// FUNCTION: 0x10C0A6B0
+void cAIDoors::LeaveQueue(cNavDoor* Door, AActor* Pawn)
+{
+    for (int i = Door->m_Queue.m_Count - 1; i >= 0; i--)
+    {
+        if (Door->m_Queue[i] == Pawn)
+        {
+            LeaveQueue(Door, i);
+            return;
+        }
+    }
+}
+
+// FUNCTION: 0x10C0A7E0
+cAIDoors::~cAIDoors()
+{
+    GMessageRouter->UnregisterAll(this);
+}
+
+// FUNCTION: 0x10C0A9A0
+void cAIDoors::LeaveQueues(AActor* Pawn)
+{
+    for (int i = m_Doors.m_Count - 1; i >= 0; i--)
+        LeaveQueue(&m_Doors[i], Pawn);
+}
+
+// FUNCTION: 0x10C0AA00
+void cAIDoors::AddDoors(cPtrArray<AActor>* Doors, cPtrArray<cNavPoly>* Polys)
+{
+    for (int i = 0; i < Polys->m_Count; i++)
+    {
+        cNavPoly* Poly = (*Polys)[i];
+        AActor* Door = FindNearestDoor(Poly, Doors);
+        if (Door)
+        {
+            cNavDoor NavDoor;
+            NavDoor.m_Poly = Poly;
+            NavDoor.m_Door = Door;
+            m_Doors.Append(NavDoor);
+        }
+    }
+}
+
 // FUNCTION: 0x10C095F0 ?SetCount@?$cObjectArray@UcOpenedDoor@@@@QAEXH@Z
 // FUNCTION: 0x10C09750 ?MoveRange@?$cObjectArray@UcOpenedDoor@@@@QAEXHHH@Z
 // FUNCTION: 0x10C09A40 ??1?$cObjectArray@UcOpenedDoor@@@@QAE@XZ
 template class cObjectArray<cOpenedDoor>;
+
+// FUNCTION: 0x10C0A320 ?SetCount@?$cObjectArray@UcNavDoor@@@@QAEXH@Z
+// FUNCTION: 0x10C0A6F0 ??1?$cObjectArray@UcNavDoor@@@@QAE@XZ
+template class cObjectArray<cNavDoor>;

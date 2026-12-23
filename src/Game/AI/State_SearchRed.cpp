@@ -139,3 +139,6 @@ void State_SearchRed::Serialize(FArchive& Ar)
 {
     State_Search::Serialize(Ar);
 }
+
+// FUNCTION: 0x10BD78B0 ??1State_SearchRed@@UAE@XZ
+// FUNCTION: 0x10BD7890 ??_GState_SearchRed@@UAEPAXI@Z

@@ -5,7 +5,7 @@
 #include "Game/AI/cAIBrain.h"
 #include "Game/AI/cAIGlobals.h"
 #include "Game/AI/cAIModels.h"
-#include "Game/AI/Class_10E97BEC.h"
+#include "Game/AI/cActorSerializer.h"
 #include "Game/Core/FArchive.h"
 
 // FUNCTION: 0x10BE8F90
@@ -27,17 +27,17 @@ void State_Guard::NotifyActivated(bool Resumed)
 // FUNCTION: 0x10BE90E0
 void State_Guard::Update()
 {
-    FUN_10bc70f0();
+    UpdateWeapon();
 }
 
 // FUNCTION: 0x10BE90F0
-bool State_Guard::FUN_10bc70f0()
+bool State_Guard::UpdateWeapon()
 {
     PawnWrapper* Pawn = m_Brain->m_Pawn;
     float Level = m_Brain->m_Evidence.GetAlertLevel();
     if (Pawn->GetModels()->GetBehaviorFloat(PROP_StateRedAlert_AlertThreshold) < Level)
-        return FUN_10bc45a0(true);
-    return FUN_10bc5c30();
+        return EquipWeapon(true);
+    return HolsterWeapon();
 }
 
 // FUNCTION: 0x10BE9140
@@ -57,7 +57,7 @@ void State_Guard::Serialize(FArchive& Ar)
 {
     State::Serialize(Ar);
     Ar.Serialize(&m_RepathTimer, 4);
-    GAIGlobals->Unknown18->SerializeActor(Ar, &m_Ward);
+    GAIGlobals->m_ActorSerializer->SerializeActor(Ar, &m_Ward);
     Ar.Serialize(&m_MinDistance, 4);
     Ar.Serialize(&m_Distance, 4);
     Ar.Serialize(&m_MaxDistance, 4);

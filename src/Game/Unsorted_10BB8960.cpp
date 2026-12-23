@@ -103,15 +103,3 @@ Struct_10BC3F90 Class_10BC3F90::FUN_10bc3f90()
 {
     return Unknown22C;
 }
-
-// FUNCTION: 0x10BC4010 ?FUN_10bc4010@Class_10BC4010@@QAEXH@Z
-void Class_10BC4010::FUN_10bc4010(int param)
-{
-    Field10 = param;
-}
-
-// FUNCTION: 0x10BC4030 ?FUN_10bc4030@@YGDH@Z
-char __stdcall FUN_10bc4030(int p1)
-{
-    return 0;
-}

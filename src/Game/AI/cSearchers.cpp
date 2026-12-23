@@ -6,7 +6,7 @@
 #include "Game/AI/cAIModels.h"
 #include "Game/AI/cSearchers.h"
 #include "Game/AI/EBehaviorProperty.h"
-#include "Game/AI/Class_10E97BEC.h"
+#include "Game/AI/cActorSerializer.h"
 #include "Game/AI/PawnWrapper.h"
 #include "Game/AI/State_Alert.h"
 #include "Game/Core/FArchive.h"
@@ -55,7 +55,7 @@ void cSearchers::Serialize(FArchive& Ar)
     if (Ar.IsLoading())
         SetCount(Count);
     for (int i = 0; i < m_Count; i++)
-        GAIGlobals->Unknown18->SerializeActor(Ar, &(*this)[i]);
+        GAIGlobals->m_ActorSerializer->SerializeActor(Ar, &(*this)[i]);
 }
 
 // FUNCTION: 0x10C08510

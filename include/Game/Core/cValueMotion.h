@@ -10,12 +10,12 @@ public:
     {
     }
 
-    virtual ~cValueMotion();
-    virtual bool IsFinished();
-    virtual void Finish();
-    virtual T GetValue();
-    virtual float GetTimeLeft();
-    virtual void Advance(float DeltaTime); // after the delay
+    virtual ~cValueMotion() {}
+    virtual bool IsFinished() = 0;
+    virtual void Finish() = 0;
+    virtual T GetValue() = 0;
+    virtual float GetTimeLeft() { return 0.0f; } // 0 for a motion that cannot tell
+    virtual void Advance(float DeltaTime) = 0; // after the delay
 
     void Update(float DeltaTime)
     {

@@ -9,6 +9,10 @@ extern bool GFullBright;                // 0x10F2C730, FULLBRIGHT
 extern bool GFogEnabled;                // 0x10F2C8D6, FOG: the level's own setting until the command
 extern bool DAT_10f2c728;
 
+// RTSCALING: the scene is drawn into a smaller texture while the view turns fast.
+extern bool GRenderTargetScaling;       // 0x10EFEF51
+void UpdateRenderTargetScale();         // chooses the size for this frame, and the target
+
 // The level's fog: where it begins and where it hides everything, and its color from 0 to 255.
 extern unsigned int GFogStart;          // 0x10EFEF9C
 extern unsigned int GFogEnd;            // 0x10EFEFA0

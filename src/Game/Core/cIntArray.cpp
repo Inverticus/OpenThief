@@ -89,6 +89,40 @@ void cIntArray::PushFront(const int* Item)
 
 // FUNCTION: 0x10BFBD70 ?SetCount@cIntArray@@QAEXH@Z
 
+// FUNCTION: 0x10C00A60
+void cIntArray::SetCountZeroed(int Count)
+{
+    int Capacity = !m_Items ? 0 : m_AllocatedBytes / sizeof(int);
+    GetAllocator()->EnterScope(0, 0);
+    if (Count > Capacity)
+    {
+        int NewCapacity = Count;
+        if (Capacity)
+            NewCapacity = (Count & ~15) + 16;
+        int* Items = (int*)GetAllocator()->Reallocate(m_Items, NewCapacity * sizeof(int), 0, 0, 0, 0);
+        m_Items = Items;
+        m_AllocatedBytes = NewCapacity * sizeof(int);
+        memset(Items + Capacity, 0, (NewCapacity - Capacity) * sizeof(int));
+    }
+    else if (Count <= Capacity - 16)
+    {
+        if (Count == 0)
+        {
+            GetAllocator()->Free(m_Items);
+            m_Items = 0;
+            m_AllocatedBytes = 0;
+        }
+        else
+        {
+            int NewCapacity = (Count & ~15) + 16;
+            m_Items = (int*)GetAllocator()->Reallocate(m_Items, NewCapacity * sizeof(int), 0, 0, 0, 0);
+            m_AllocatedBytes = NewCapacity * sizeof(int);
+        }
+    }
+    GetAllocator()->LeaveScope();
+    m_Count = Count;
+}
+
 // FUNCTION: 0x10C25770
 int cIntArray::IndexOf(const int* Item)
 {

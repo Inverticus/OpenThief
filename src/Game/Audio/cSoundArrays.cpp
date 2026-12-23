@@ -19,5 +19,7 @@ cPendingSound::~cPendingSound()
 // FUNCTION: 0x10C56270 ?Append@?$cObjectArray@VcPendingSound@@@@QAEHABVcPendingSound@@@Z
 template class cObjectArray<cPendingSound>;
 
+// FUNCTION: 0x10AB5AE0 ??0?$cRefPtr@VcSoundHandle@@@@QAE@ABV0@@Z
+// FUNCTION: 0x10AB5B00 ??9?$cRefPtr@VcSoundHandle@@@@QBE_NABV0@@Z
 // FUNCTION: 0x10C56E40 ??1?$cRefPtr@VcSoundHandle@@@@QAE@XZ
 template class cRefPtr<cSoundHandle>;

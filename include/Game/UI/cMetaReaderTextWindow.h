@@ -3,6 +3,7 @@
 
 #include "Game/UI/cWindow.h"
 
+class cLineBatch;
 class cMarkupText;
 class cTextBatch;
 
@@ -30,6 +31,8 @@ public:
     void SetTimed(bool Timed);
     void SetTime(float Time);
 
+    void Layout();                      // fills m_Batch when the text, the size or the page changed
+
     bool m_ScalesText;                  // 0x118, ScaleText
     bool m_Timed;                       // 0x119
     float m_Time;                       // 0x11C
@@ -41,7 +44,7 @@ public:
     int m_Page;                         // 0x134
     FVector m_LayoutSize;               // 0x138, the content size of the last layout
     bool m_PrefixesFiles;               // 0x144, UseTextPrefixForFiles
-    void* Unknown148;                   // 0x148, the outlines of the window
+    cLineBatch* m_Outlines;             // 0x148, the outlines of the window
 };
 
 #endif // GAME_UI_CMETAREADERTEXTWINDOW_H

@@ -4,7 +4,7 @@
 #include "Game/AI/cAIBrain.h"
 #include "Game/Animation/USkeletalMeshInstance.h"
 #include "Game/Camera/cT3Camera.h"
-#include "Game/Core/Options.h"
+#include "Game/Core/cOptions.h"
 #include "Game/Core/cGameSystems.h"
 #include "Game/Core/cString.h"
 #include "Game/Input/InputInterface.h"

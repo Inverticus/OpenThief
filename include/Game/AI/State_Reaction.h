@@ -25,9 +25,9 @@ public:
             m_EndTime = GetRandomEndTime(this, MinProperty, MaxProperty);
     }
 
-    virtual void UnknownVirtual14aaa(); // slot 14: returns false here
-    virtual void UnknownVirtual14ba();  // slot 18: returns false here
-    virtual void UnknownVirtual14bb();  // slot 19: returns false here
+    virtual bool CanFlinch();           // false here
+    virtual bool CanFleeFromGrenade();  // false here
+    virtual bool CanNoticeTheft();      // false here
     virtual bool IsReaction();
     virtual void Serialize(FArchive& Ar);
     virtual void NotifyExposureEnded();

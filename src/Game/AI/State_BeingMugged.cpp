@@ -23,7 +23,7 @@ void State_BeingMugged::CheckTransitions()
         PopState();
         return;
     }
-    if (FUN_10bc40e0())
+    if (ShouldBeAlert())
     {
         PopState();
         return;

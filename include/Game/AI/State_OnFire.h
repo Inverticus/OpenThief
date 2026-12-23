@@ -13,9 +13,9 @@ public:
     virtual EStateType GetType();
     virtual void CheckTransitions();
     virtual bool CanConverse(APawn* Other);
-    virtual void UnknownVirtual14aab(); // slot 15: returns false here
-    virtual void UnknownVirtual14aba(); // slot 16: returns false here
-    virtual void UnknownVirtual14ba();  // slot 18: returns false here
+    virtual bool CanBeGassed();         // false here
+    virtual bool UnknownVirtual14aba(); // slot 16: false here
+    virtual bool CanFleeFromGrenade();  // false here
     virtual void NotifyActivated(bool Resumed);
     virtual void NotifyDeactivated();
     virtual void NotifyDamaged(FVector* Location, FVector* Direction, int Unknown, int StimulusType, float Damage);

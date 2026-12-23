@@ -11,7 +11,7 @@ public:
 
     virtual void Update();
     virtual EStateType GetType();
-    virtual void UnknownVirtual6a();    // passes it on to the search
+    virtual void UpdateAim();    // passes it on to the search
     virtual void CheckTransitions();
     virtual bool CanConverse(APawn* Other);
     virtual bool RestartSearch();

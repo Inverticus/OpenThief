@@ -1,4 +1,4 @@
-#include "Game/AI/Class_10E97BEC.h"
+#include "Game/AI/cActorSerializer.h"
 #include "Game/AI/PawnWrapper.h"
 #include "Game/AI/State_Reaction.h"
 #include "Game/AI/cAIBrain.h"
@@ -47,7 +47,7 @@ void State_Reaction::Serialize(FArchive& Ar)
     SerializeMotion(Ar, &m_LoopMotion);
     SerializeMotion(Ar, &m_EndMotion);
     Ar.Serialize(&m_EndTime, 4);
-    GAIGlobals->Unknown18->SerializeActor(Ar, &m_Source);
+    GAIGlobals->m_ActorSerializer->SerializeActor(Ar, &m_Source);
     Ar.Serialize(&m_Ending, 1);
 }
 

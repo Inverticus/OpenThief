@@ -19,7 +19,7 @@ public:
     virtual void NotifyFrobbed(AActor* Other);
     virtual void NotifyActorDestroyed(AActor* Actor);
     virtual void Serialize(FArchive& Ar);
-    virtual bool FUN_10bc70f0();
+    virtual bool UpdateWeapon();
 
     static int GetEnabledProperty();    // the property of the behavior model that allows it
 

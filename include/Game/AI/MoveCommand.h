@@ -31,6 +31,7 @@ public:
 
     PawnWrapper* GetPawnWrapper();
     cMoveParams& GetParams();
+    State* GetOwner();
     void Finish();                      // drops the path
     void RemoveKey(UClass* KeyClass);   // the pawn no longer carries it
 

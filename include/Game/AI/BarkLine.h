@@ -16,6 +16,7 @@ public:
     virtual void Serialize(FArchive& Ar);
     BarkLine& operator=(const BarkLine& Other);
     BarkLine& operator+=(const BarkLine& Other);
+    const cString& GetTags();
 
     cString m_Tags;                     // 0x04
 };

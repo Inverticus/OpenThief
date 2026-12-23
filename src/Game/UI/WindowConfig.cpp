@@ -1,6 +1,7 @@
 #include "Game/UI/WindowConfig.h"
 
 #include "Game/Core/Config.h"
+#include "Game/UI/cWindowManager.h"
 
 // FUNCTION: 0x10A51EA0
 void LoadConfigRotator(FRotator& Rotator, const FString& Prefix, const FString& File, const FString& Section)
@@ -61,4 +62,17 @@ void LoadConfigColor(FColor& Color, const FString& Prefix, const FString& File, 
     KeyA += "A";
     if (Config::Instance()->GetInt(*Section, *KeyA, &Alpha, *File))
         Color.A = (BYTE)Alpha;
+}
+
+// FUNCTION: 0x10A537C0
+void LoadConfigWidth(float* Width, const FString& File, const FString& Section)
+{
+    cString Text;
+    if (Config::Instance()->GetString(*Section, "Width", &Text, *File))
+    {
+        if (appStricmp(*Text, "FULLSCREEN") == 0)
+            *Width = GWindowManager->GetUIScreenSize().m_X;
+        else
+            Config::Instance()->GetFloat(*Section, "Width", Width, *File);
+    }
 }

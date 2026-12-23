@@ -66,13 +66,6 @@ extern const char DAT_10e47660[];
 
 extern Struct_10FF66B0 DAT_10ff66b0[];
 
-// FUNCTION: 0x10BF70E0 ?Reset@Class_10BF70E0@@QAEXXZ
-void Class_10BF70E0::Reset()
-{
-    Unknown58 = 0;
-    Unknown5C = FUN_10bf6d70();
-}
-
 // FUNCTION: 0x10BFBB50 ?FUN_10bfbb50@Class_10E6D8F0@@UAEXH@Z
 void Class_10E6D8F0::FUN_10bfbb50(int param)
 {

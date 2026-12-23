@@ -25,6 +25,7 @@ public:
         SOUND_Throw = 20
     };
 
+    cGameSounds();
     virtual ~cGameSounds();
 
     cRefPtr<cSoundHandle> Play(int Sound, int Unused);

@@ -9,7 +9,7 @@
 #include "Game/AI/cAIModels.h"
 #include "Game/AI/cAIStateFactory.h"
 #include "Game/AI/cMotionInfo.h"
-#include "Game/AI/cSpeechList.h"
+#include "Game/AI/AudioController.h"
 #include "Game/AI/cStateKey.h"
 #include "Game/AI/cStateStack.h"
 #include "Game/Core/CoreExtra.h"
@@ -286,7 +286,7 @@ bool cStateStack::IsSearching()
 }
 
 // FUNCTION: 0x10B9D040
-int cStateStack::Say(const cString& Speech, bool Unknown)
+cBarkHandle* cStateStack::Say(const cString& Speech, bool Unknown)
 {
     if (Top())
         return Top()->Say(Speech, Unknown);

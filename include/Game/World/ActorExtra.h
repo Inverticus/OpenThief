@@ -70,6 +70,7 @@ enum EActorProperty
     PROP_Culprit = 0x2047B,             // who caused the actor to be there
     PROP_IsJunk = 0x8001FA,             // Garrett carries it in his hands when he frobs it
     PROP_Leaving = 0x40800648,          // a pawn's bLeaving
+    PROP_Dormant = 0x40800649,          // a pawn's bDormant
     PROP_IsOnFire = 0x80028B,
     PROP_IsBeingPicked = 0x8007CC,      // a lock's bIsBeingPicked
     PROP_IsFleePointTaken = 0x800709,   // an AAIPathPoint's: an AI is on its way there
@@ -79,7 +80,11 @@ enum EActorProperty
     PROP_VolumeEnabled = 0x800465,      // an AVolume's Enabled
     PROP_MinAILODLevel = 0x42000543,    // a pawn's: an eAILODLevel, the least its AI may run at
     PROP_UseTensePatrol = 0x40800708,   // an AAIPawn's bUseTensePatrol
+    PROP_WeaponAlwaysSelected = 0x4080069F, // an AAIPawn's bWeaponAlwaysSelected
+    PROP_IsTelepathic = 0x800846,       // a pawn's bIsTelepathic: how its voice sounds
     // AAIPawn's, for cAIBrain::PlayFacialExpression
+    PROP_Face_EnragedExpressions = 0x807F7,
+    PROP_Face_CombatExpressions = 0x807F9,
     PROP_Face_YellowSearchExpressions = 0x807FA,
     PROP_Face_RedSearchExpressions = 0x807FB,
     PROP_Face_SlippingExpressions = 0x807FF,
@@ -96,11 +101,44 @@ enum EActorProperty
 
     PROP_WeaponStance = 0x20000BD,  // a weapon's eWeaponStance, a byte
 
+    PROP_IsBomb = 0x8001F3,
+    PROP_BombMode = 0x20001FD,          // an eBombMode, a byte
+    PROP_BombDefaultMode = 0x2000273,   // the mode it takes when it is thrown
+    PROP_BombTimerTime = 0x100201,
+    PROP_BombProxTime = 0x1000C5,       // seconds until its proximity fuse is live
+    PROP_BombProxDist = 0x1000C4,
+    PROP_HasLifetime = 0x800271,
+    PROP_Lifetime = 0x100272,
+    PROP_CanThrow = 0x80026E,
+    PROP_HighlightDist = 0x2000BA,
+    PROP_IsBook = 0x8001FE,
+    PROP_StoreWindowNumber = 0x20076F,
+    PROP_SoundVolumeType = 0x20003C2,
+    PROP_DontDropOnDeath = 0x8001F0,
+
+    // AExitMissionInfo's
+    PROP_EntryMapObjectFlag = 0x80081B,
+    PROP_ExitDestMapName = 0x4081C,
+    PROP_ExitDestTeleportName = 0x4081D,
+    PROP_FirstVisitGlobalVar = 0x4081E,
+
     PROP_ObjectMesh = 0x80038,          // an FRenderObjectMeshStruct
     PROP_ObjectMeshArray = 0x4000687,
     PROP_SkeletalTag = 0x1000029,       // a name
     PROP_MaterialSkin = 0x4067B,        // a string
-    PROP_StaticMesh = 0x4002002B
+    PROP_IsClimbable = 0x80062B,        // a material's
+    PROP_StaticMesh = 0x4002002B,
+
+    PROP_ContactXfrInfo = 0x80375,      // an FContactTransfer
+    PROP_MinThrowRotation = 0x80842,    // vectors, in degrees: how fast a thrown object turns
+    PROP_MaxThrowRotation = 0x80843,
+    PROP_NewGameOptions = 0x8080E,      // Garrett's, an FNewGameOptionsRecord
+
+    // ADifficultyInfo's, an FDifficultyLevel each
+    PROP_EasyDiffSettings = 0x80822,
+    PROP_NormalDiffSettings = 0x80823,
+    PROP_HardDiffSettings = 0x80824,
+    PROP_ExpertDiffSettings = 0x80825
 };
 
 // Engine.Actor: what moves the actor.
@@ -143,6 +181,7 @@ public:
     int GetArrayProperty(int Id, FArray* Value);
     int GetStructProperty(int Id, void* Value);
     int GetCityGroupNumbers(int Id, struct cCityGroupNumbers* Value); // one int per city group
+    int GetDifficultyLevel(int Id, struct FDifficultyLevel* Value);
     template <class T> void SetStructProperty(int Id, const T* Value)
     {
         T* Copy = 0;
@@ -190,7 +229,8 @@ public:
     virtual void PlayAnim(int Channel, FName Name, float Rate, int, int, int, float); // on the actor's mesh
     UNKNOWN_VIRTUALS(78, 7);
     virtual int GetHealthState();       // 1 or 2 when the pawn is down
-    UNKNOWN_VIRTUALS(86, 2);
+    virtual FVector Virtual86();
+    UNKNOWN_VIRTUALS(87, 1);
     virtual FVector Virtual88();        // AActor's returns its Location
     virtual FRotator GetViewRotation();
 };
@@ -216,7 +256,9 @@ class cPawnVirtuals : public cActorVirtuals
 public:
     UNKNOWN_VIRTUALS(90, 3);
     virtual cPawnItems* GetItems();
-    UNKNOWN_VIRTUALS(94, 4);
+    UNKNOWN_VIRTUALS(94, 2);
+    virtual void SetHeldItem(AActor* Item, int Unknown); // 0 to empty its hand
+    UNKNOWN_VIRTUALS(97, 1);
     virtual AActor* GetHeldItem();      // the one in its hand, or 0
     UNKNOWN_VIRTUALS(99, 8);
     virtual void BecomeInvisible(float Seconds); // sets InvisibilityEndTime

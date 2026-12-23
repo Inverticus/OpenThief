@@ -1,5 +1,6 @@
 // Game/Unsorted_10BDB0A0.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+
 #include "Core/VTable.h"
 #include "Game/Class_10AA82D0.h"
 #include "Game/Class_10BB8700.h"
@@ -74,32 +75,6 @@ public:
     bool Unknown60;
     int m_WaitCount;
 };
-
-// FUNCTION: 0x10BDB0A0 ?FUN_10bdb0a0@cMeleeStrafeTarget@@UAEXXZ
-void cMeleeStrafeTarget::FUN_10bdb0a0()
-{
-    Class_10BFF460* Obj = Unknown04->GetCurrent();
-    if (Obj)
-    {
-        if (!Obj->FUN_10bff330())
-        {
-            Obj->FUN_10bff240(1);
-            PopState();
-        }
-        else
-        {
-            ++m_WaitCount;
-            Unknown60 = false;
-        }
-    }
-}
-
-// FUNCTION: 0x10BDB0E0 ?FUN_10bdb0e0@Class_10E948D8@@UAEXXZ
-void Class_10E948D8::FUN_10bdb0e0()
-{
-    if (Unknown40)
-        Unknown40->FUN_10bdb0e0();
-}
 
 // FUNCTION: 0x10BDB110 ?FUN_10bdb110@Class_10E94E00@@UAEXH@Z
 void Class_10E94E00::FUN_10bdb110(int A)

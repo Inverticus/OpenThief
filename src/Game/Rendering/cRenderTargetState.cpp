@@ -5,6 +5,8 @@
 #include "Game/Core/Memory.h"
 #include "Game/Rendering/cD3DStateCache.h"
 
+// FUNCTION: 0x109241E0 ?SetTexture@cD3DStateCache@@QAEXHPAVIDirect3DBaseTexture8@@@Z
+
 // FUNCTION: 0x10924210
 void cRenderTargetState::SetViewport(const D3DVIEWPORT8& Viewport)
 {
@@ -200,3 +202,5 @@ void cRenderTargetState::Refresh()
     m_Device->GetDepthStencilSurface(&m_DepthStencil);
     CreateFirstTarget();
 }
+
+// FUNCTION: 0x109249F0 ??1cRenderTargetStateInstance@@QAE@XZ

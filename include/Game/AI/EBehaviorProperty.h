@@ -19,6 +19,7 @@ enum EBehaviorProperty
     PROP_StateEnabled_Search = 0x100657,
     PROP_StateEnabled_FleeFromGrenade = 0x1006CE,
     PROP_StateEnabled_Approach = 0x1006D0,
+    PROP_StateEnabled_Informing = 0x1007BB,
     PROP_StateEnabled_Choking = 0x10082F,
 
     // How many reprimands of a WarnReason it takes before the AI turns hostile. Whole numbers.
@@ -38,13 +39,19 @@ enum EBehaviorProperty
     PROP_StateYellowAlert_AlertThreshold = 0x40100243,
     PROP_StateRedAlert_AlertThreshold = 0x40100244,
     PROP_AlertState_RampDownThreshold = 0x40100577,
+    // Bytes, an EAlertLevel each: the highest one in which a backstab kills, the lowest one with a weapon.
+    PROP_BackstabKill_AlertMax = 0x2000638,
+    PROP_FirstWeaponSelectionState = 0x4200057F,
 
     PROP_WarnPlayer_MinDelay = 0x10024D,        // seconds between reprimands
     PROP_WarnPlayer_MaxDelay = 0x10024E,
     PROP_WarnPlayer_DecayTime = 0x10024F,       // seconds until it forgets its warnings
     PROP_IdleStateAction_MinDelay = 0x100251,   // seconds between idle actions
     PROP_IdleStateAction_MaxDelay = 0x100252,
+    PROP_IdleStateAction_ChanceToAnimate = 0x100274, // 0 to 1; else it says a line
+    PROP_FatigueChargeIncreaseRate = 0x401004B4, // a second of running
     PROP_FrustrationThreshold = 0x1004B6,
+    PROP_UseCreatureFlee = 0x100647,            // above 0 for an animal
     PROP_MinTimeBetweenFlinches = 0x1006DF,     // seconds
     PROP_MaxTimeBetweenFlinches = 0x1006E0,
     PROP_Reprimand_TimeAfterConversationBeforeBark = 0x10070A,
@@ -77,5 +84,7 @@ enum EBehaviorProperty
     PROP_SearchRedInterpolationRate = 0x401007D6,
     PROP_SearchRedSlowdownDistance = 0x401007D7
 };
+
+int GetInformingProperty();             // PROP_StateEnabled_Informing
 
 #endif // GAME_AI_EBEHAVIORPROPERTY_H

@@ -5,7 +5,7 @@
 #include "Game/AI/PawnWrapper.h"
 #include "Game/AI/cAIBrain.h"
 #include "Game/AI/cAIGlobals.h"
-#include "Game/AI/Class_10E97BEC.h"
+#include "Game/AI/cActorSerializer.h"
 #include "Game/Core/Class_10BEA1A0.h"
 #include "Game/Core/FArchive.h"
 #include "Game/Core/cEngineSystems.h"
@@ -32,7 +32,7 @@ int State_FleeFromGrenade::GetEnabledProperty()
 void State_FleeFromGrenade::Serialize(FArchive& Ar)
 {
     State::Serialize(Ar);
-    GAIGlobals->Unknown18->SerializeActor(Ar, &m_Grenade);
+    GAIGlobals->m_ActorSerializer->SerializeActor(Ar, &m_Grenade);
     Ar.Serialize(&m_Distance, 4);
 }
 

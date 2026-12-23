@@ -1,5 +1,5 @@
 #include "Game/AI/cPlayAction.h"
-#include "Game/AI/Class_10E97BEC.h"
+#include "Game/AI/cActorSerializer.h"
 #include "Game/AI/cAIGlobals.h"
 #include "Game/AI/cMotionController.h"
 #include "Game/Core/FArchive.h"
@@ -33,7 +33,7 @@ void cPlayAction::Serialize(FArchive& Ar)
     SerializeMotion(Ar, &m_Motion);
     m_Speech.Serialize(Ar);
     Ar << m_Location;
-    GAIGlobals->Unknown18->SerializeActor(Ar, &m_Actor);
+    GAIGlobals->m_ActorSerializer->SerializeActor(Ar, &m_Actor);
 
     BYTE Kind = (BYTE)m_Kind;
     Ar.Serialize(&Kind, 1);

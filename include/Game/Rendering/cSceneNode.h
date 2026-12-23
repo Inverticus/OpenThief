@@ -11,7 +11,7 @@ class __declspec(novtable) cSceneNode
 {
 public:
     // m_Kind
-    enum { KIND_Light = 1, KIND_Camera = 2, KIND_Unknown3 = 3, KIND_Object = 4, KIND_Leaf = 5 };
+    enum { KIND_Light = 1, KIND_Camera = 2, KIND_Emitter = 3, KIND_Object = 4, KIND_Leaf = 5 };
     // m_Flags. A node with one of the two Hidden flags is hidden.
     enum { FLAG_Lit = 0x02, FLAG_Hidden08 = 0x08, FLAG_Shadows = 0x10, FLAG_Static = 0x20, FLAG_Hidden40 = 0x40 };
     // m_Changes: what happened since the last update

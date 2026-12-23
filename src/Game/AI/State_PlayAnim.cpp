@@ -2,11 +2,13 @@
 #include "Game/AI/cMotionController.h"
 #include "Game/Core/FArchive.h"
 
+// FUNCTION: 0x10BD0990
 State_PlayAnim::State_PlayAnim(cAIBrain* Brain, cAIStateFactory* Factory, int Anim, bool Unknown)
     : State(Brain, Factory), m_Anim(Anim), m_Mode(0), Unknown54(Unknown), Unknown55(false)
 {
 }
 
+// FUNCTION: 0x10BD09D0
 State_PlayAnim::~State_PlayAnim()
 {
 }

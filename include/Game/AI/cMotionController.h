@@ -80,7 +80,7 @@ public:
     UNKNOWN_VIRTUALS(44, 1);
     virtual bool IsMovingOrTurning();
     virtual bool IsMoving();
-    UNKNOWN_VIRTUALS(47, 1);
+    virtual bool IsChangingStance();    // now or with the next command
     virtual int GetStance();            // an EAIStance
     virtual void SetStance(int Stance);
     virtual FRotator GetFacingRotation();
@@ -102,6 +102,8 @@ public:
     virtual void StartBowReload();
     virtual bool IsBowReloadDone();
     virtual void ClearReferencesTo(AActor* Actor);
+    // Turns the pawn to the place once it faces further away than Tolerance, in degrees.
+    virtual void FaceLocation(const FVector& Location, float Tolerance);
 };
 
 // False when the mesh has no such animation. A negative blend time asks for the default.

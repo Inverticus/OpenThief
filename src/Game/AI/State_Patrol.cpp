@@ -137,7 +137,7 @@ int State_Patrol::FUN_10bed900(const cString* Name)
 // FUNCTION: 0x10BED970
 void State_Patrol::FUN_10bed970(AActor* PathPoint)
 {
-    GAIGlobals->m_PathPoints->AppendSourceArray(PathPoint, &m_LookTargets);
+    GAIGlobals->m_PathPoints->AppendLookPoints(PathPoint, &m_LookTargets);
     for (int Count = m_LookTargets.m_Count; Count > 1; Count = m_LookTargets.m_Count)
         m_LookTargets.Erase(appRand() % Count);
 }

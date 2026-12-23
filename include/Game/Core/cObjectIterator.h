@@ -20,31 +20,50 @@ struct cClassObjects
     cClassObjectNode* m_End;            // 0x1C
 };
 
-// Walks every object of a class and of those derived from it.
+// A place in the list of a class's objects.
+struct cClassObjectPosition
+{
+    cClassObjectPosition() : m_Objects(0), m_Node(0) {}
+
+    cClassObjects* m_Objects;           // 0x00
+    cClassObjectNode* m_Node;           // 0x04
+};
+
+// Walks every object of a class and of those derived from it. The game's unit tests call it FObjectIterator.
 class cObjectIterator
 {
 public:
-    cObjectIterator(UClass* Class);
+    // Where the objects come from.
+    enum EMethod
+    {
+        METHOD_AllObjects = 0,          // GObjObjects, all of it
+        METHOD_ClassTree = 1,           // the lists of the class and of those derived from it
+        METHOD_Best = 2                 // as the class allows
+    };
+
+    cObjectIterator(UClass* Class);     // METHOD_Best
+    cObjectIterator(UClass* Class, int Method);
+
+    void Start(int Method);             // before the first object
 
     void Next();
     UBOOL IsValid()
     {
         if (!m_ByClass)
             return m_Index < UObject::GObjObjects.Num();
-        return !(m_Node == m_Objects->m_End && m_ClassesLeft.size() == 0);
+        return !(m_At.m_Node == m_At.m_Objects->m_End && m_ClassesLeft.size() == 0);
     }
     UObject* GetObject()
     {
         if (!m_ByClass)
             return UObject::GObjObjects(m_Index);
-        return m_Node->m_Object;
+        return m_At.m_Node->m_Object;
     }
 
     UClass* m_Class;                    // 0x00
     int m_ByClass;                      // 0x04, reads the lists of the classes, not all objects
     int m_Index;                        // 0x08, in GObjObjects
-    cClassObjects* m_Objects;           // 0x0C
-    cClassObjectNode* m_Node;           // 0x10
+    cClassObjectPosition m_At;          // 0x0C
     std::deque<UClass*> m_ClassesLeft;  // 0x14
 };
 

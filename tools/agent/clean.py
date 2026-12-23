@@ -568,6 +568,10 @@ def cmd_submit(p: Project, state: State, args) -> int:
     for r in results:
         r["problems"] += [f"{fmt_addr(a)} is also in {there[a].relative_to(p.src_dir).as_posix()}: keep one"
                           for a in r["results"] if a in there]
+    mine: Dict[int, str] = {}
+    for r in results:
+        r["problems"] += [f"{fmt_addr(a)} is also in {mine[a]}: keep one" for a in r["results"] if a in mine]
+        mine.update((a, r["file"].name) for a in r["results"])
     good = report(p, results, quiet=True)
     done = {a for r in results for a, res in r["results"].items() if res.match}
     left = {fmt_addr(p.parse_addr(a)) for a in args.left.split(",") if a.strip()}
@@ -616,8 +620,8 @@ def cmd_submit(p: Project, state: State, args) -> int:
         rel = r["file"].relative_to(p.root).as_posix()
         record["files"][rel] = sorted(fmt_addr(a) for a in r["results"])
         record["placeholders"] += len(placeholders(r["text"]))
-    mine = {h for f in paths for h in includes(p, f) if h.parent.name in SYSTEMS and h.parent.parent.name == "Game"}
-    record["placeholders"] += sum(len(placeholders(h.read_text(encoding="utf-8"))) for h in mine)
+    headers = {h for f in paths for h in includes(p, f, known) if h.parent.name in SYSTEMS and h.parent.parent.name == "Game"}
+    record["placeholders"] += sum(len(placeholders(h.read_text(encoding="utf-8"))) for h in headers)
     (state.dir / "submitted").mkdir(exist_ok=True)
     atomic_write(state.dir / "submitted" / f"{args.id}.json", json.dumps(record, indent=1))
     print(f"handed over: {len(done)} functions in {len(paths)} files, {len(left)} left, "

@@ -1,6 +1,8 @@
 #ifndef GAME_AI_CDYNAMICDAMAGE_H
 #define GAME_AI_CDYNAMICDAMAGE_H
 
+#include "Core/Core.h"
+
 class cAIBrain;
 class cBoneController;
 
@@ -11,6 +13,7 @@ class cDynamicDamage
 public:
     cDynamicDamage(cAIBrain* Brain);
 
+    void Start(FVector* Location, FVector* Direction, float Strength, float Duration);
     void Update();
     void RemoveBoneControllers();       // from the brain, and deletes them
 

@@ -26,7 +26,7 @@ public:
     virtual void UnknownVirtual37aa(cEvidence* Evidence);
     virtual void NotifyFrobbed(AActor* Other);
     virtual void NotifyActorDestroyed(AActor* Actor);
-    virtual bool UnknownVirtual50b();
+    virtual bool CanInform();
     virtual void Serialize(FArchive& Ar);
 
     static int GetEnabledProperty();    // the property of the behavior model that allows it

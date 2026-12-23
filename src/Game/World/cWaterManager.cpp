@@ -32,6 +32,12 @@ void cWaterManager::Init()
     GMessageRouter->Register(this, MSG_MapStarted, ANY_SENDER, ANY_KEY);
 }
 
+// FUNCTION: 0x10AB86C0
+int cWaterManager::IsInWater(AActor* Actor)
+{
+    return FindEntry(Actor) >= 0;
+}
+
 // FUNCTION: 0x10AB86F0
 int cWaterManager::IsInDeathWater(AActor* Actor)
 {

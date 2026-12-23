@@ -4,6 +4,7 @@
 // The keys of Unreal's EInputKey that the game's own code names. The others are Windows' virtual key codes.
 enum EInputKey
 {
+    IK_LeftMouse = 0x01,
     IK_Enter = 0x0D,
     IK_Escape = 0x1B,
     IK_Space = 0x20,

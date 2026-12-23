@@ -5,5 +5,6 @@
 // his states turn it down and back up.
 float GetBaseLookSpeed();
 void SetBaseLookSpeed(float Speed);
+float GetLookSpeed();                   // with the zoom
 
 #endif // GAME_PLAYER_LOOKSPEED_H

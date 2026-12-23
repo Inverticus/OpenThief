@@ -49,9 +49,3 @@ void Class_10E6F388::FUN_10aba190()
 {
     Field00 = (void*)DAT_10e6f388;
 }
-
-// FUNCTION: 0x10AC1830 ?FUN_10ac1830@Class_10AC1830@@QAE?AUStruct_10AC1830@@XZ
-Struct_10AC1830 Class_10AC1830::FUN_10ac1830()
-{
-    return UnknownE0;
-}

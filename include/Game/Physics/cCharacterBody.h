@@ -23,6 +23,7 @@ public:
     bool IsMoveBlocked(FVector* Move, int Unknown1);
     bool Teleport(const FVector& Location, int Unknown1);
     FVector FUN_10b4d620();             // Unknown0EC
+    FVector GetVelocity();
 
     int Unknown004;
     char Unknown008[4];
@@ -34,7 +35,8 @@ public:
     char Unknown038[4];
     float m_Acceleration;               // 0x3C
     FVector m_Gravity;                  // 0x40
-    char Unknown04C[0xA0];
+    char Unknown04C[0x94];
+    FVector m_Velocity;                 // 0xE0
     FVector Unknown0EC;
     FVector m_ImpactVelocity;           // 0xF8, when it last hit the ground
     bool m_Crouched;                    // 0x104

@@ -132,12 +132,6 @@ void Class_10AAE310::FUN_10aae310(int param)
     Field818 = param;
 }
 
-// FUNCTION: 0x10AB0140 ?FUN_10ab0140@Class_10AB0140@@QAEXXZ
-void Class_10AB0140::FUN_10ab0140()
-{
-    Field24->F5();
-}
-
 // FUNCTION: 0x10AB5820 ?FUN_10ab5820@@YAXXZ
 void FUN_10ab5820()
 {

@@ -61,12 +61,6 @@ public:
     char Unknown121;
 };
 
-// FUNCTION: 0x10A46380 ?GetGoalCount@Class_10a46380@@QAEHXZ
-int Class_10a46380::GetGoalCount()
-{
-    return Goals.Num();
-}
-
 // FUNCTION: 0x10A47040 ?FUN_10a47040@@YAXXZ
 void FUN_10a47040()
 {
@@ -79,30 +73,10 @@ void FUN_10a47590()
     FUN_10a47530();
 }
 
-// FUNCTION: 0x10A48B10 ?FUN_10a48b10@@YAHPAVClass_1098E330@@@Z
-int FUN_10a48b10(Class_1098E330* Obj)
-{
-    int Value = 0;
-    Obj->GetPropertyValue(0x4002002b, &Value);
-    return Value;
-}
-
 // FUNCTION: 0x10A4D400 ?FUN_10a4d400@Class_10E679BC@@QAEXXZ
 void Class_10E679BC::FUN_10a4d400()
 {
     Field00 = (void*)DAT_10e679bc;
-}
-
-// FUNCTION: 0x10A4EB40 ?FUN_10a4eb40@Class_10A4EB40@@QAEXXZ
-void Class_10A4EB40::FUN_10a4eb40()
-{
-    Field1c.FUN_10a4e3d0();
-}
-
-// FUNCTION: 0x10A4EB50 ?FUN_10a4eb50@Class_10A4EB50@@QAEXXZ
-void Class_10A4EB50::FUN_10a4eb50()
-{
-    Field1c.FUN_10a4e580();
 }
 
 // FUNCTION: 0x10A51D60 ?FUN_10a51d60@Class_10E67DF0@@QAEXXZ

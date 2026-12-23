@@ -30,6 +30,9 @@ void cNavPoly::Serialize(FArchive& Ar)
     Ar.Serialize(&m_Flags, 1);
 }
 
+// FUNCTION: 0x10C04B70 ?MoveItems@?$cArray@UcPolyWall@@@@QAEXHHH@Z
+template void cArray<cPolyWall>::MoveItems(int From, int To, int Count);
+
 // FUNCTION: 0x10C04C80
 cNavPoly::cNavPoly(FArchive& Ar) : Unknown04(0.0f), m_Index(0), m_Flags(0), m_Normal(0)
 {

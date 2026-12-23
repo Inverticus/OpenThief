@@ -11,7 +11,7 @@ public:
 
     virtual void Update();
     virtual EStateType GetType();
-    virtual void UnknownVirtual6a();
+    virtual void UpdateAim();
     virtual void NotifyActivated(bool Resumed);
     virtual void NotifyActorDestroyed(AActor* Actor);
     virtual void Serialize(FArchive& Ar);

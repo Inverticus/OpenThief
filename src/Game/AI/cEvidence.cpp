@@ -1,6 +1,6 @@
 #include "Game/AI/cEvidence.h"
 
-#include "Game/AI/Class_10E97BEC.h"
+#include "Game/AI/cActorSerializer.h"
 #include "Game/AI/PawnWrapper.h"
 #include "Game/AI/cAIGlobals.h"
 #include "Game/AI/cAIModels.h"
@@ -113,7 +113,7 @@ float cEvidence::Merge(cEvidence* Other)
 // FUNCTION: 0x10C1B1A0
 void cEvidence::Serialize(FArchive& Ar)
 {
-    GAIGlobals->Unknown18->SerializeActor(Ar, &m_Actor);
+    GAIGlobals->m_ActorSerializer->SerializeActor(Ar, &m_Actor);
     Ar << m_ObserverLocation;
     Ar << m_ObserverRotation;
     Ar.Serialize(&m_CreationTime, sizeof(m_CreationTime));

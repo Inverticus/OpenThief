@@ -19,7 +19,7 @@ public:
 // What MSG_PropertyChanged carries.
 struct cPropertyChange
 {
-    int Unknown00;
+    int* m_OldValue;                    // 0x00, null when the actor did not have the property
     int* m_Value;                       // 0x04, of the property; null when it was removed
 };
 

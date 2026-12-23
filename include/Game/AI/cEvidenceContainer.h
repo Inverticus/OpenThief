@@ -76,11 +76,14 @@ public:
     void SetMinimumAlertness(float Level); // 0 for no limit
     void SetMaximumAlertness(float Level);
     cEvidence* GetSearchEvidence();     // the evidence being searched for, or 0
+    cEvidence* GetFirstSearchEvidence(); // what it was when this was first asked, until that is forgotten
+    void ResetNewEvidence();            // a search begins or starts over
 
     void SetAlertLevel(float Level);    // scales each piece's weight to match
     void ClearAlertLevel();
     void LimitWeight(cEvidence* Evidence, float Level); // so that the total does not pass Level
     void RemoveExpired();               // deletes what can be forgotten, now and then
+    void Suspend();                     // no evidence fades until Resume
     void Resume();                      // moves the times on by how long it was suspended
     PawnWrapper* GetPawnWrapper();
 
@@ -102,7 +105,7 @@ public:
     cEvidenceDecayTimer* m_DecayTimer;  // 0x04
     cPtrArray<cEvidence> m_Items;       // 0x08
     cEvidence* m_LatestEvidence;        // 0x14
-    cEvidence* Unknown18;
+    cEvidence* m_FirstSearchEvidence;   // 0x18, see GetFirstSearchEvidence
     cEvidence* m_SearchEvidence;        // 0x1C, what a search is after
     PawnWrapper* m_Pawn;                // 0x20
     char Unknown24[0xC];
@@ -111,7 +114,7 @@ public:
     float m_AlertLevel;                 // 0x38, as of then
     float m_MinimumAlertness;           // 0x3C
     float m_MaximumAlertness;           // 0x40
-    float Unknown44;
+    float m_NewEvidenceWeight;          // 0x44, came in during a search: SearchUpdateAlertnessThreshold restarts it
     float m_PeakAlertLevel;             // 0x48
     float m_SuspendTime;                // 0x4C, 0 while not suspended
     int m_WeighingCount;                // 0x50, pieces that weigh something

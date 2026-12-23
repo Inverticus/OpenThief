@@ -39,6 +39,7 @@ public:
     int GetSensoryInt(int Property);
     float GetBehaviorFloat(int Property);
     bool GetBehaviorBool(int Property);
+    unsigned char GetBehaviorByte(int Property);
     float GetMovementFloat(int Property);
     int GetMovementInt(int Property);
     bool GetMovementBool(int Property);
@@ -63,6 +64,7 @@ public:
     AAIBehaviorModel* GetBehaviorModel();
     AAIFactionModel* GetFactionModel();
     AAIMovementModel* GetMovementModel();
+    AAICombatModel* GetCombatModel();
 
     AAISensoryModel* m_Sensory;         // 0x04
     AAIBehaviorModel* m_Behavior;       // 0x08

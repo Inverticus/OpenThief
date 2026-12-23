@@ -6,7 +6,7 @@
 #include "Game/AI/AIEnums.h"
 #include "Game/AI/cAIGlobals.h"
 #include "Game/AI/cCityPopulation.h"
-#include "Game/AI/Class_10E97BEC.h"
+#include "Game/AI/cActorSerializer.h"
 #include "Game/Core/cPropertyKey.h"
 #include "Game/Core/FArchive.h"
 #include "Game/Player/cT3PlayerListener.h"
@@ -27,6 +27,25 @@ int IsPawnUp(AActor* Pawn)
     if (State == HealthState_Dead || State == HealthState_Disabled)
         return 0;
     return 1;
+}
+
+// FUNCTION: 0x10C06FA0
+int CityGroupMask(int Group)
+{
+    switch (Group)
+    {
+    case CITYGROUP_Victims:
+        return CITYGROUPBIT_Victims;
+    case CITYGROUP_Guards:
+        return CITYGROUPBIT_Guards;
+    case CITYGROUP_Hammers:
+        return CITYGROUPBIT_Hammers;
+    case CITYGROUP_Pagans:
+        return CITYGROUPBIT_Pagans;
+    case CITYGROUP_Extras:
+        return CITYGROUPBIT_Extras;
+    }
+    return 0;
 }
 
 // FUNCTION: 0x10C06FF0
@@ -99,7 +118,7 @@ void cCityPopulation::Serialize(FArchive& Ar)
         if (Ar.IsLoading())
             m_Members[i].SetCount(Count);
         for (int j = 0; j < Count; j++)
-            GAIGlobals->Unknown18->SerializeActor(Ar, &m_Members[i][j]);
+            GAIGlobals->m_ActorSerializer->SerializeActor(Ar, &m_Members[i][j]);
     }
     for (int i = 0; i < CITYGROUP_Count; i++)
         Ar.Serialize(&m_ActiveCounts[i], 2);

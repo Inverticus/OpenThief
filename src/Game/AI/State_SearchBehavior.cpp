@@ -26,9 +26,9 @@ bool State_SearchBehavior::RestartSearch()
 }
 
 // FUNCTION: 0x10BD2FD0
-void State_SearchBehavior::UnknownVirtual6a()
+void State_SearchBehavior::UpdateAim()
 {
-    m_Brain->GetSearchState()->UnknownVirtual6a();
+    m_Brain->GetSearchState()->UpdateAim();
 }
 
 // FUNCTION: 0x10BD2FE0
@@ -125,3 +125,6 @@ void State_SearchLook::NotifyActivated(bool Resumed)
     m_EndTime = (float)(GetTimeSeconds() + Duration);
     FUN_10bd5860();
 }
+
+// FUNCTION: 0x10BD3140 ??1State_SearchBehavior@@UAE@XZ
+// FUNCTION: 0x10BDBCC0 ??_GState_SearchBehavior@@UAEPAXI@Z

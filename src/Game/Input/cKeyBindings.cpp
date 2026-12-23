@@ -124,6 +124,18 @@ void cKeyBindingSet::GetAxisKeys(int Axis, float Scale, cAxisBindingArray* Keys)
     m_Bindings.GetAxisKeys(Axis, Scale, Keys);
 }
 
+// FUNCTION: 0x10A4EB40
+void cKeyBindingSet::SetCommand(int Key, int Command, bool First)
+{
+    m_Bindings.SetCommand(Key, Command, First);
+}
+
+// FUNCTION: 0x10A4EB50
+void cKeyBindingSet::AddAxisKey(int Key, int Axis, float Scale, bool First)
+{
+    m_Bindings.AddAxisKey(Key, Axis, Scale, First);
+}
+
 // FUNCTION: 0x10A4EB60
 void cKeyBindingSet::SetBinding(int Key, const FString& Text)
 {

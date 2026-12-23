@@ -4,6 +4,8 @@
 #include "Game/Core/cEngineSystems.h"
 #include "Game/Core/cRefPtr.h"
 
+class cActorRegistrar;
+class cArrowPhysicsManager;
 class cAxisPresses;
 class cBombManager;
 class cBookManager;
@@ -11,17 +13,24 @@ class cBowManager;
 class cClimbables;
 class cDifficulty;
 class cDoorFrobManager;
+class cDoorListener;
 class cGameSounds;
 class cHeadFader;
 class cHighlightMgr;
+class cLockPlateManager;
 class cLockSystem;
+class cLockTurner;
 class cMechanicalEye;
 class cMeleeWeaponManager;
 class cMissionEntry;
 class cMissionExit;
 class cPickupManager;
 class cPlayerDeathTimer;
+class cRopeArrowManager;
+class cScriptedAnimManager;
+class cSoundVolumeListener;
 class cSpellWeaponManager;
+class cStoreWindows;
 class cThrowManager;
 class cWaterManager;
 
@@ -44,20 +53,20 @@ struct cGameSystems : public cEngineSystems
     cSpellWeaponManager* m_SpellWeapons; // 0xF8
     cLockSystem* m_LockSystem;          // 0xFC
     cWaterManager* m_Water;             // 0x100
-    int Unknown104;
+    cLockTurner* m_LockTurner;          // 0x104
     cClimbables* m_Climbables;          // 0x108
-    int Unknown10C;
-    int Unknown110;
-    int Unknown114;
-    int Unknown118;
-    int Unknown11C;
+    cActorRegistrar* m_ActorRegistrar;  // 0x10C
+    cArrowPhysicsManager* m_ArrowPhysics; // 0x110
+    cSoundVolumeListener* m_SoundVolumes; // 0x114
+    cLockPlateManager* m_LockPlates;    // 0x118
+    cRopeArrowManager* m_RopeArrows;    // 0x11C
     cGameSounds* m_Sounds;              // 0x120
     cPlayerDeathTimer* m_DeathTimer;    // 0x124
     cHeadFader* m_HeadFader;            // 0x128
     int Unknown12C;
     cAxisPresses* m_AxisPresses;        // 0x130
-    class Class_10AC9AE0* Unknown134;
-    int Unknown138;
+    cDoorListener* m_DoorListener;      // 0x134
+    cStoreWindows* m_StoreWindows;      // 0x138
     cMechanicalEye* m_MechanicalEye;    // 0x13C
     class Class_10E6FCBC* Unknown140;   // actors with a time each, kept in the saved game
     int Unknown144;
@@ -65,7 +74,7 @@ struct cGameSystems : public cEngineSystems
     cDifficulty* m_Difficulty;          // 0x14C
     cMissionEntry* m_EnterMission;      // 0x150
     cMissionExit* m_ExitMission;        // 0x154
-    int Unknown158;
+    cScriptedAnimManager* m_ScriptedAnims; // 0x158
     int Unknown15C;
     int Unknown160;
     bool Unknown164;

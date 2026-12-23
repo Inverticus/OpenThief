@@ -22,7 +22,7 @@ public:
 
     virtual void Update();
     virtual EStateType GetType();
-    virtual void UnknownVirtual6a();
+    virtual void UpdateAim();
     virtual void CheckTransitions();
     virtual bool CanConverse(APawn* Other);
     virtual void NotifyActivated(bool Resumed);
@@ -115,5 +115,9 @@ public:
     float Unknown114;                   // 0x114
     int Unknown118;                     // 0x118
 };
+
+// How far to turn from the first direction, in rotation units, when a search looks for a place for the Nth
+// time: to the left and to the right in turn, first far and then close.
+int GetSearchYaw(int Try);
 
 #endif // GAME_AI_STATE_SEARCH_H

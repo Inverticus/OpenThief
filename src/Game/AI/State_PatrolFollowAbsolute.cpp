@@ -1,7 +1,7 @@
 #include "Game/AI/State_PatrolFollowAbsolute.h"
 #include "Game/AI/EBehaviorProperty.h"
 #include "Game/AI/cAIGlobals.h"
-#include "Game/AI/Class_10E97BEC.h"
+#include "Game/AI/cActorSerializer.h"
 #include "Game/Core/FArchive.h"
 
 // FUNCTION: 0x10BED0D0
@@ -23,7 +23,7 @@ void State_PatrolFollowAbsolute::Serialize(FArchive& Ar)
 {
     State::Serialize(Ar);
     Ar.Serialize(&Unknown40, 1);
-    GAIGlobals->Unknown18->SerializeActor(Ar, &m_Leader);
+    GAIGlobals->m_ActorSerializer->SerializeActor(Ar, &m_Leader);
     Ar.Serialize(&Unknown48, 4);
     Ar.Serialize(&Unknown4C, 4);
     Ar.Serialize(&Unknown50, 4);

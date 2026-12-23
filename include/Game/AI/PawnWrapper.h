@@ -4,7 +4,7 @@
 #include "AICore/AICoreClasses.h"
 #include "Game/AI/AIEnums.h"
 #include "Game/AI/cAILOD.h"
-#include "Game/AI/cSpeechList.h"
+#include "Game/AI/AudioController.h"
 #include "Game/Core/cArray.h"
 #include "Game/Core/cIntArray.h"
 
@@ -46,8 +46,8 @@ public:
     bool GetRotation(FRotator* Rotation); // the pawn's; always true
     cAIModels* GetModels();
     cAILOD* GetLOD();
-    cSpeechList* GetSpeech();
-    cSpeechList* GetSoundEffects();     // lines that are sounds, such as "+sfx:move"
+    AudioController* GetSpeech();
+    AudioController* GetSoundEffects(); // lines that are sounds, such as "+sfx:move"
     APlayerPawn* GetPlayer();
     cAIBrain* GetBrain();
     cStateStack* GetStateStack();
@@ -57,6 +57,8 @@ public:
     bool CanSee(AActor* Actor, float Unknown, bool Unknown2); // the visual subsystem sees it now
     cSearchMap* GetSearchMap();
     FVector GetDirection();             // where it faces, on the ground
+    // How far the place is off that direction: 0 ahead, 1 behind, negative on one of the two sides.
+    float GetOffAngle(const FVector& Location);
     FVector GetEyeLocation();
     FRotator GetEyeRotation();
     void SetConversation(cConversation* Conversation); // the one it takes part in, or 0
@@ -126,10 +128,8 @@ public:
     cArray<cPolyPosition> m_KnownPolys; // 0xCC, up to eight, to find a polygon faster
     cPtrArray<AActor> m_Enemies;        // 0xD8
     char UnknownE4[0xC];
-    cSpeechList m_Speech;               // 0xF0
-    char UnknownFC[0x2C];
-    cSpeechList m_SoundEffects;         // 0x128
-    char Unknown134[0x2C];
+    AudioController m_Speech;           // 0xF0
+    AudioController m_SoundEffects;     // 0x128
     cConversation* m_Conversation;      // 0x160
     USkeletalMeshInstance* m_MeshInstance; // 0x164
     int m_NotMoveableRender;            // 0x168, the pawn's property; -1 until it is read

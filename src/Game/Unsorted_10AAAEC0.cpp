@@ -1,5 +1,6 @@
 // Game/Unsorted_10AAAEC0.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+
 #include "Game/Class_1090A780.h"
 #include "Game/Class_10AB3800.h"
 #include "Game/Class_10AAB060.h"
@@ -16,12 +17,6 @@ public:
     char Unknown04[4];
     int Unknown08;
 };
-
-// FUNCTION: 0x10AAB060 ?GetName@Class_10AAB060@@QAE?AVClass_1090A780@@XZ
-Class_1090A780 Class_10AAB060::GetName()
-{
-    return Unknown10.FUN_10ab3800();
-}
 
 // FUNCTION: 0x10AAB540 ?ReadFields@Class_10E6DA40@@UAEXPAXHH@Z
 void Class_10E6DA40::ReadFields(void* Reader, int Version, int Unused)

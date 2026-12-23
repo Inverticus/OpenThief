@@ -28,7 +28,7 @@ public:
     virtual EStateType GetType();
     virtual void CheckTransitions();
     virtual bool CanConverse(APawn* Other);
-    virtual void UnknownVirtual14bb();  // slot 19: returns false here
+    virtual bool CanNoticeTheft();      // false here
     virtual void Serialize(FArchive& Ar);
 
     cObjectArray<cQueuedAnim> m_Animations; // 0x40

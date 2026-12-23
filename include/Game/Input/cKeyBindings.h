@@ -46,6 +46,7 @@ public:
     void GetKeyAxes(int Key, cIntArray* Axes);          // adds the axes the key moves
     void GetAxisKeys(int Axis, float Scale, cAxisBindingArray* Keys); // those that move it Scale's way
     void SetCommand(int Key, int Command, bool First);  // First: as the command's first key
+    void AddAxisKey(int Key, int Axis, float Scale, bool First); // a Scale of 0 counts as 1
     void LoadCommand(int Key, const FString& Text);     // from a line of the .ini file
     void LoadAxes(int Key, const FString& Text);
     void AddBoundKeys(cIntArray* Keys);
@@ -83,6 +84,8 @@ public:
     bool GetAxis(int Axis, cInputDevice* Device, float* Value);
     void GetCommandKeys(int Command, cIntArray* Keys);
     void GetAxisKeys(int Axis, float Scale, cAxisBindingArray* Keys);
+    void SetCommand(int Key, int Command, bool First); // these two in m_Bindings
+    void AddAxisKey(int Key, int Axis, float Scale, bool First);
     void SetBinding(int Key, const FString& Text);  // as a line of the .ini file would
     void ReleaseKeys();                 // of every command held through this set
     bool AddOverride(const cString& Name);    // that set's keys are asked first; false: already added

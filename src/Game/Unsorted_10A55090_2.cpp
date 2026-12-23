@@ -63,66 +63,6 @@ public:
 
 void FUN_10aa7100();
 
-// FUNCTION: 0x10A56170 ?FUN_10a56170@Class_10A56170@@QAEXE@Z
-void Class_10A56170::FUN_10a56170(unsigned char p1)
-{
-    Field1A4 = p1;
-}
-
-// FUNCTION: 0x10A56AA0 ?FUN_10a56aa0@Class_10A56AA0@@QAEMXZ
-float Class_10A56AA0::FUN_10a56aa0()
-{
-    return Field13C;
-}
-
-// FUNCTION: 0x10A56AD0 ?FUN_10a56ad0@Class_10A56AD0@@QAEHXZ
-int Class_10A56AD0::FUN_10a56ad0()
-{
-    return Field17c;
-}
-
-// FUNCTION: 0x10A56B00 ?FUN_10a56b00@Class_10A56B00@@QAEHXZ
-int Class_10A56B00::FUN_10a56b00()
-{
-    return Field180;
-}
-
-// FUNCTION: 0x10A56B70 ?FUN_10a56b70@Class_10A56B70@@QAE?AVClass_10AF8250@@XZ
-Class_10AF8250 Class_10A56B70::FUN_10a56b70()
-{
-    return Class_10AF8250(Unknown158);
-}
-
-// FUNCTION: 0x10A56BC0 ?FUN_10a56bc0@Class_10A56BC0@@QAEHXZ
-int Class_10A56BC0::FUN_10a56bc0()
-{
-    return Unknown154;
-}
-
-// FUNCTION: 0x10A56C30 ?FUN_10a56c30@Class_10A56C30@@QAEHXZ
-int Class_10A56C30::FUN_10a56c30()
-{
-    return Unknown190;
-}
-
-// FUNCTION: 0x10A56C40 ?FUN_10a56c40@Class_10A56C40@@QAEXH@Z
-void Class_10A56C40::FUN_10a56c40(int p1)
-{
-    Field190 = p1;
-}
-
-// FUNCTION: 0x10A57970 ?FUN_10a57970@@YAXXZ
-void FUN_10a57970()
-{
-    FUN_10a58910();
-}
-
-// FUNCTION: 0x10A58320 ?FUN_10a58320@@YAXXZ
-void FUN_10a58320()
-{
-    FUN_10a581b0();
-}
-
 // FUNCTION: 0x10A58470 ?FUN_10a58470@Class_10A58470@@QAEXXZ
 void Class_10A58470::FUN_10a58470() {
     Unknown40 = 1;

@@ -19,7 +19,7 @@ void State_PreBackstab::Serialize(FArchive& Ar)
 // FUNCTION: 0x10BCEA60
 void State_PreBackstab::Update()
 {
-    FUN_10bc4ee0(&m_Location, 0);
+    FaceLocation(m_Location, 0.0f);
 }
 
 // FUNCTION: 0x10BCEA70

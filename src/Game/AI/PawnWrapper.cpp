@@ -18,13 +18,13 @@
 #include "Game/World/cHealthManager.h"
 
 // FUNCTION: 0x10BA9EC0
-cSpeechList* PawnWrapper::GetSpeech()
+AudioController* PawnWrapper::GetSpeech()
 {
     return &m_Speech;
 }
 
 // FUNCTION: 0x10BA9ED0
-cSpeechList* PawnWrapper::GetSoundEffects()
+AudioController* PawnWrapper::GetSoundEffects()
 {
     return &m_SoundEffects;
 }

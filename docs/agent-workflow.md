@@ -755,15 +755,18 @@ again in each. Matching stopped until that is undone, one game system at a time.
   classes every system shares, then Sonnet on one system each, then Opus
   reviewers who try to prove the names wrong.
 
-| | Before | First round | Second round (2026-12-23) |
-|---|---|---|---|
-| Functions in clean files | 12 | 1,879, in 301 files | 4,521, in 747 files |
-| Functions readable (function and class named) | 1,683 of 7,828 (21.5%) | 3,084 of 7,834 (39.4%) | 4,873 of 7,843 (62.1%) |
-| Classes named | 217 | 598 | 1,026 |
-| Files in `src/Game` | 4,247 | 3,412 | 2,717 |
+| | Before | First round | Second round | Third round, stopped early (2026-12-23) |
+|---|---|---|---|---|
+| Functions in clean files | 12 | 1,879, in 301 files | 4,521, in 747 files | 5,026, in 831 files |
+| Functions readable (function and class named) | 1,683 of 7,828 (21.5%) | 3,084 of 7,834 (39.4%) | 4,873 of 7,843 (62.1%) | 5,285 of 7,877 (67.1%) |
+| Classes named | 217 | 598 | 1,026 | 1,097 |
+| Files in `src/Game` | 4,247 | 3,412 | 2,717 | 2,519 |
 
-The 666 functions between the rounds are the script classes' registrations,
-which macros write (`include/Game/Core/RegisterClass.h`).
+666 of the second round's functions are the script classes' registrations,
+which macros write (`include/Game/Core/RegisterClass.h`). The third round ended
+after its first stage (the shared classes): no system agent ran, and no
+reviewer has read its names (`by: R3H1` to `R3H6` in
+`build/agent/clean/names.json`).
 
 What the lead does after a round, beyond `land`:
 
@@ -775,6 +778,9 @@ What the lead does after a round, beyond `land`:
   code (`GWallReach` in `GState.cpp`).
 - A constructor or destructor used for two addresses means that a class
   between the two is missing (`cTriggerScriptPart`).
+- A function the linker merged with an identical one sits where the kept copy
+  is. When that is Epic's code, the method stays in its class without a
+  `// FUNCTION:` line (`cSpawnPoolAction::GetKind`).
 - Run `python tools/classify.py write` and read its diff: the classifier takes
   Ion Storm's systems by name (`ION_SYSTEMS`), so a renamed class has to be in
   that list, or its functions turn "unknown" and leave the report.

@@ -2,7 +2,7 @@
 
 #include "Engine/EngineClasses.h"
 #include "Game/AI/Class_10E97BC8.h"
-#include "Game/AI/Class_10E97BEC.h"
+#include "Game/AI/cActorSerializer.h"
 #include "Game/AI/Class_10E97CA8.h"
 #include "Game/AI/Class_10E97CC0.h"
 #include "Game/AI/PawnWrapper.h"
@@ -29,7 +29,7 @@ inline void SetUpName(FName& Name, const char* Text)
 
 // FUNCTION: 0x10BA0860
 cAIGlobals::cAIGlobals()
-    : Unknown04(0), m_ContextVolumes(0), m_PathPoints(0), Unknown10(0), m_Manager(0), Unknown18(0), m_Doors(0),
+    : Unknown04(0), m_ContextVolumes(0), m_PathPoints(0), Unknown10(0), m_Manager(0), m_ActorSerializer(0), m_Doors(0),
       Unknown20(0), m_BarkScripts(0), m_Timers(0), m_Searchers(0), m_CityPopulation(0),
       m_AimPistol("aim_pistol", FNAME_Intrinsic), m_AimRifle("aim_rifle", FNAME_Intrinsic),
       m_AimBot("aim_bot", FNAME_Intrinsic), m_Death("death", FNAME_Intrinsic), m_Gunfire("gunfire", FNAME_Intrinsic),
@@ -53,9 +53,9 @@ cAIGlobals::cAIGlobals()
     SetUpName(m_SitHardpoint, "HP_SIT");
     SetUpName(m_SleepHardpoint, "HP_SLEEP");
     for (int i = 0; i < 6; i++)
-        Unknown98[i] = 1.0f;
+        m_DifficultyScales[i] = 1.0f;
     Unknown94 = false;
-    UnknownB0 = false;
+    m_HitPointsScaled = false;
 }
 
 // FUNCTION: 0x10BA0DA0
@@ -64,7 +64,7 @@ void cAIGlobals::Serialize(FArchive& Ar)
     if (Ar.LicenseeVer() >= 0x5E)
         m_Searchers->Serialize(Ar);
     if (Ar.LicenseeVer() >= 0x66)
-        Ar.Serialize(&UnknownB0, 1);
+        Ar.Serialize(&m_HitPointsScaled, 1);
     if (Ar.LicenseeVer() >= 0x74)
         m_CityPopulation->Serialize(Ar);
 }
@@ -131,10 +131,10 @@ void cAIGlobals::Destroy()
         delete m_Manager;
         m_Manager = 0;
     }
-    if (Unknown18)
+    if (m_ActorSerializer)
     {
-        delete Unknown18;
-        Unknown18 = 0;
+        delete m_ActorSerializer;
+        m_ActorSerializer = 0;
     }
     if (m_Doors)
     {

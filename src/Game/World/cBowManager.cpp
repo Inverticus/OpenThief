@@ -26,3 +26,9 @@ float cBowManager::GetRefireRate(AActor* Weapon, int Unknown1, AActor* Attacker)
     }
     return -1.0f;
 }
+
+// FUNCTION: 0x10ACE350
+void cBowManager::AppendContactStimuli(AActor* Weapon, int Unknown1, cArray<FStimulusAmount>* Found, int Unknown2)
+{
+    ::AppendContactStimuli(Weapon, Found);
+}

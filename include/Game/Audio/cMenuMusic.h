@@ -17,6 +17,7 @@ public:
 
     void Play(int Track);               // unless something plays already
     void Stop();
+    cRefPtr<cSoundHandle> GetSound() const;
 
     cRefPtr<cSoundHandle> m_Sound;      // 0x00
 };

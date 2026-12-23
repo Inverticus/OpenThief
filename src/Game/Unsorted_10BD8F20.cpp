@@ -201,14 +201,6 @@ extern const char DAT_10e8c03c[];
 
 void FUN_10be7f20();
 
-// FUNCTION: 0x10BD9780 ?Construct@cTacticWeaponHolster@@QAEPAV1@HH@Z
-cTacticWeaponHolster* cTacticWeaponHolster::Construct(int A, int B)
-{
-    this->Class_10E90D70::Class_10E90D70(A, B);
-    Unknown00 = DAT_10e93e48;
-    return this;
-}
-
 // FUNCTION: 0x10BD97A0 ?Serialize@Class_10E928E8@@UAEXAAVFArchive@@@Z
 void Class_10E928E8::Serialize(FArchive& Ar)
 {

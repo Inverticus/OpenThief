@@ -1,7 +1,9 @@
 #include "Game/UI/cMetaReaderTextWindow.h"
 
 #include "Game/Core/Config.h"
+#include "Game/Rendering/cLineBatch.h"
 #include "Game/UI/cMarkupText.h"
+#include "Game/UI/cTextBatch.h"
 
 // FUNCTION: 0x10A54FE0
 void cMetaReaderTextWindow::SetPage(int Page)
@@ -60,7 +62,7 @@ cMetaReaderTextWindow::cMetaReaderTextWindow()
       m_Page(0),
       m_LayoutSize(0.0f, 0.0f, 0.0f),
       m_PrefixesFiles(false),
-      Unknown148(0)
+      m_Outlines(0)
 {
 }
 
@@ -93,6 +95,26 @@ void cMetaReaderTextWindow::LoadConfig(const FString& File, const FString& Secti
     else if (Config::Instance()->GetString(*Section, "Text", &Text, *File))
         SetText(Text);
     Config::Instance()->GetBool(*Section, "ScaleText", &m_ScalesText, *File);
+}
+
+// FUNCTION: 0x10A55DB0
+cMetaReaderTextWindow::~cMetaReaderTextWindow()
+{
+    if (m_Markup)
+    {
+        delete m_Markup;
+        m_Markup = 0;
+    }
+    if (m_Batch)
+    {
+        delete m_Batch;
+        m_Batch = 0;
+    }
+    if (m_Outlines)
+    {
+        delete m_Outlines;
+        m_Outlines = 0;
+    }
 }
 
 // FUNCTION: 0x10A55FF0 ??_GcMetaReaderTextWindow@@UAEPAXI@Z

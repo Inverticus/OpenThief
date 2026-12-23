@@ -1,6 +1,9 @@
 #ifndef GAME_CORE_CSTLALLOCATOR_H
 #define GAME_CORE_CSTLALLOCATOR_H
 
+#include "Game/Core/Memory.h"
+
+#include <new>
 #include <stddef.h>
 
 // Lets the standard library's containers allocate from the game's heap, under a category:
@@ -23,7 +26,7 @@ public:
     {
     }
 
-    T* allocate(size_type Count);
+    T* allocate(size_type Count, const void* Hint = 0);
     void deallocate(T* Block, size_type) { operator delete(Block); }
     void construct(T* Item, const T& Value) { new (Item) T(Value); }
     void destroy(T* Item) { Item->~T(); }
@@ -32,5 +35,15 @@ public:
     int m_Category;                     // 0x00
     int Unknown04;                      // 0x04
 };
+
+template <class T> T* cStlAllocator<T>::allocate(size_type Count, const void*)
+{
+    if (Unknown04)
+        EnterMemoryScope();
+    void* Block = operator new(Count * sizeof(T), 0, 0, 0, 0, 0);
+    if (Unknown04)
+        LeaveMemoryScope();
+    return (T*)Block;
+}
 
 #endif // GAME_CORE_CSTLALLOCATOR_H

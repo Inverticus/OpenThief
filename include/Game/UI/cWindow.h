@@ -186,6 +186,8 @@ public:
     virtual cString GetExtraStateName(int State);        // names of the class's own states
 
     cWindow* GetChild(int Index);      // 0 past the last one
+    int GetChildIndex(cWindow* Child);  // -1 when it is not one of its children
+    cString GetStateName(int State);    // of an EWindowState, as in T3UI.ini; "" for the class's own
 
     bool HasPositionMotionWithChildren();             // whether it or one of its children has a position motion
 

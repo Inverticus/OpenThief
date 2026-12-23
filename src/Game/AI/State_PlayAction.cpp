@@ -5,7 +5,7 @@
 #include "Game/AI/State_Alert.h"
 #include "Game/AI/cAIBrain.h"
 #include "Game/AI/cPlayAction.h"
-#include "Game/AI/cSpeechList.h"
+#include "Game/AI/AudioController.h"
 #include "Game/Core/FArchive.h"
 #include "Game/Core/Memory.h"
 

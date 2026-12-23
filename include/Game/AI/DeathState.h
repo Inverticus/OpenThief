@@ -14,16 +14,16 @@ public:
     virtual void Unknown00();
     virtual void Unknown04();           // deals the hit once the fall has started
     virtual void Update();
-    virtual void UnknownVirtual14aaa(); // slot 14: returns false here
-    virtual void UnknownVirtual14aab(); // slot 15: returns false here
-    virtual void UnknownVirtual14aba(); // slot 16: returns false here
-    virtual void UnknownVirtual14abb(); // slot 17: returns false here
-    virtual void UnknownVirtual14bb();  // slot 19: returns false here
+    virtual bool CanFlinch();           // false here
+    virtual bool CanBeGassed();         // false here
+    virtual bool UnknownVirtual14aba(); // slot 16: false here
+    virtual bool UnknownVirtual14abb(); // slot 17: false here
+    virtual bool CanNoticeTheft();      // false here
     virtual void NotifyActivated(bool Resumed);
     virtual void NotifyDeactivated();
     virtual void NotifyDamaged(FVector* Location, FVector* Direction, int Unknown, int StimulusType, float Damage);
     virtual void Unknown64();
-    virtual int Say(const cString& Speech, bool Unknown);
+    virtual cBarkHandle* Say(const cString& Speech, bool Unknown);
     virtual void NotifyFrobbed(AActor* Other);
     virtual void NotifyActorDestroyed(AActor* Actor);
     virtual bool CanBeTakenDownBy(cHitInfo* Hit);

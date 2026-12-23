@@ -3,6 +3,8 @@
 
 #include "Game/Core/Memory.h"
 
+#include <string.h>
+
 // A growable array of small structures, which it neither constructs nor destroys.
 template <class T> class cArray
 {
@@ -64,8 +66,30 @@ public:
 
     void CopyFrom(const cArray& Other);
 
+    // CopyFrom, compiled into its caller.
+    cArray& operator=(const cArray& Other)
+    {
+        SetCount(Other.m_Count);
+        for (int i = 0; i < m_Count; i++)
+            m_Items[i] = Other.m_Items[i];
+        return *this;
+    }
+
     // Writes the count and the items, and reads them back.
     void Serialize(class FArchive& Ar);
+
+    void MoveItems(int From, int To, int Count)
+    {
+        if (From != To && Count)
+            memmove(m_Items + To, m_Items + From, Count * sizeof(T));
+    }
+
+    void Erase(int Index)
+    {
+        if (Index != m_Count - 1)
+            MoveItems(Index + 1, Index, m_Count - Index - 1);
+        SetCount(m_Count - 1);
+    }
 
     void Swap(int A, int B)
     {

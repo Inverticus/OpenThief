@@ -11,7 +11,7 @@ public:
 
     virtual void Update();
     virtual EStateType GetType();
-    virtual void UnknownVirtual14abb(); // slot 17: returns false here
+    virtual bool UnknownVirtual14abb(); // slot 17: false here
     virtual void NotifyActivated(bool Resumed);
     virtual void NotifyDeactivated();
     virtual void NotifyDamaged(FVector* Location, FVector* Direction, int Unknown, int StimulusType, float Damage);

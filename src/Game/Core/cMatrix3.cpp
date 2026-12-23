@@ -1,5 +1,7 @@
 #include "Game/Core/Matrix.h"
 
+// FUNCTION: 0x1091E1F0 ??0cMatrix3@@QAE@MMMMMMMMM@Z
+
 // FUNCTION: 0x1091E240
 cMatrix3 FMatrix::GetRotation() const
 {

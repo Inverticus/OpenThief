@@ -47,15 +47,3 @@ int Class_10A58B40::FUN_10a58b40()
     }
     return Result;
 }
-
-// FUNCTION: 0x10A58BE0 ?FUN_10a58be0@cSequence@@UAEXXZ
-void cSequence::FUN_10a58be0()
-{
-    m_Items[m_Current]->Virtual2();
-}
-
-// FUNCTION: 0x10A59320 ?GetItem@Class_10E68D80@@UAE?AVClass_1090A780@@H@Z
-Class_1090A780 Class_10E68D80::GetItem(int Index)
-{
-    return m_Items[Index];
-}

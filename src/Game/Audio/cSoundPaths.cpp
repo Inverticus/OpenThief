@@ -31,7 +31,7 @@ void Class_10C60C60::AddDebugLines()
     if (GRenderer)
     {
         for (int i = 0; i < Paths->m_DebugLines.m_Count; i++)
-            GRenderer->FUN_10925db0(Paths->m_DebugLines[i]);
+            GRenderer->AddDebugLines(Paths->m_DebugLines[i]);
     }
 }
 

@@ -3,7 +3,7 @@
 #include "Game/Core/cGameSystems.h"
 #include "Game/Input/InputInterface.h"
 #include "Game/Physics/cCharacterBody.h"
-#include "Game/Player/Class_10AC9AE0.h"
+#include "Game/Player/cDoorListener.h"
 #include "Game/Player/GSLean.h"
 #include "Game/Player/cMechanicalEye.h"
 #include "Game/Player/cPlayerAnimator.h"
@@ -110,7 +110,7 @@ void GSLean::OnExit(AGarrett* Garrett)
     m_FootOffset = GetPlantedFootOffset(Garrett);
     m_Moved = FVector(0.0f, 0.0f, 0.0f);
     GGameSystems->m_MechanicalEye->Disallow();
-    GGameSystems->Unknown134->Release();
+    GGameSystems->m_DoorListener->StopListening();
     m_MotionEnded = false;
 }
 
@@ -127,6 +127,6 @@ int GSLean::OnAnimEnd(AGarrett* Garrett, int Anim)
     PlayLeanMidMotion((AGarrett*)GetPlayerPawnPtr()->Get());
     m_FootOffset = GetPlantedFootOffset(Garrett);
     m_Moved = FVector(0.0f, 0.0f, 0.0f);
-    GGameSystems->Unknown134->FUN_10ac9b40(Garrett);
+    GGameSystems->m_DoorListener->StartListening(Garrett);
     return GetState();
 }

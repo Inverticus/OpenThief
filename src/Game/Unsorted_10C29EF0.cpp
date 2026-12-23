@@ -38,19 +38,3 @@ void LogEvent(FOutputDevice* Out, EName Event, const ANSICHAR* Fmt)
     if (Out)
         Out->Logf(Event, Fmt);
 }
-
-// FUNCTION: 0x10C2E350 ?Construct@Class_10E9AA20@@QAEPAV1@H@Z
-Class_10E9AA20* Class_10E9AA20::Construct(int p1)
-{
-    VTable = DAT_10e9aa20;
-    Unknown04 = p1;
-    return this;
-}
-
-// FUNCTION: 0x10C2E370 ?Construct@Class_10E9AA2C@@QAEPAV1@H@Z
-Class_10E9AA2C* Class_10E9AA2C::Construct(int p1)
-{
-    VTable = DAT_10e9aa2c;
-    Unknown04 = p1;
-    return this;
-}

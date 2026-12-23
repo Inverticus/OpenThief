@@ -18,6 +18,7 @@ public:
     void GiveLoadout();                 // the mission's default inventory, to Garrett
     void EnterMission(bool Unknown1, bool Unknown2);
     void RestartMission();
+    void FindRestartMission();          // m_RestartMission and m_RestartDifficulty, in the level being played
 
     AEnterMissionInfo* m_Mission;       // 0x04
     ADifficultyInfo* m_Difficulty;      // 0x08

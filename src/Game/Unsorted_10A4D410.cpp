@@ -31,20 +31,6 @@ public:
     int m_Count;
 };
 
-// FUNCTION: 0x10A4D4E0 ?GetNextKey@@YGHPAVClass_10A4D4E0@@H@Z
-int __stdcall GetNextKey(Class_10A4D4E0* Obj, int Key)
-{
-    int Result = 0;
-    if (Obj)
-    {
-        int Index = Obj->FindIndex(Key);
-        if (Index < Obj->m_Count - 1)
-            return Obj->m_Keys[Index + 1];
-        Result = Obj->m_Keys[0];
-    }
-    return Result;
-}
-
 // FUNCTION: 0x10A4DDA0 ?Reset@Class_10A4DDA0@@QAEXXZ
 void Class_10A4DDA0::Reset()
 {

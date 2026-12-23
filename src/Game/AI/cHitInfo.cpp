@@ -9,6 +9,6 @@ void InitBackstabHit(cHitInfo* Hit, const FVector& Location)
     Hit->m_Direction = FVector(0.0f, 0.0f, 0.0f);
     Hit->m_Location = Location;
     Hit->m_StimulusType = StimulusType_Backstab;
-    Hit->Unknown1D = 0;
-    Hit->Unknown20 = -1;
+    Hit->m_BodyLocation = 0;
+    Hit->m_BoneNumber = -1;
 }

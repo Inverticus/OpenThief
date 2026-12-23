@@ -1,4 +1,4 @@
-#include "Game/AI/Class_10E97BEC.h"
+#include "Game/AI/cActorSerializer.h"
 #include "Game/AI/DeathState.h"
 #include "Game/AI/MovementController.h"
 #include "Game/AI/PawnWrapper.h"
@@ -15,7 +15,7 @@
 void DeathState::Serialize(FArchive& Ar)
 {
     State::Serialize(Ar);
-    GAIGlobals->Unknown18->SerializeActor(Ar, &m_Killer);
+    GAIGlobals->m_ActorSerializer->SerializeActor(Ar, &m_Killer);
     Ar.Serialize(&Unknown44, 4);
     Ar.Serialize(&m_HitPending, 1);
     Ar.Serialize(&m_Collapsed, 1);
@@ -72,8 +72,8 @@ DeathState::DeathState(cAIBrain* Brain, cAIStateFactory* Factory, int FallMotion
         m_Hit->m_Direction = Hit->m_Direction;
         m_Hit->m_Location = Hit->m_Location;
         m_Hit->m_StimulusType = Hit->m_StimulusType;
-        m_Hit->Unknown1D = Hit->Unknown1D;
-        m_Hit->Unknown20 = Hit->Unknown20;
+        m_Hit->m_BodyLocation = Hit->m_BodyLocation;
+        m_Hit->m_BoneNumber = Hit->m_BoneNumber;
     }
     if (m_Killer && (m_Killer->ObjectFlags & RF_Destroyed))
         m_Killer = 0;

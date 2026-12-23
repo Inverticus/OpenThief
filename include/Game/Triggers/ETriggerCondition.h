@@ -73,12 +73,15 @@ enum ETriggerCondition
     CONDITION_NoteTrack = 0x58,
 
     // Thief 3's own
+    CONDITION_FiredByPlayer = 0x65,
     CONDITION_PlayerLean = 0x66,
     CONDITION_InventoryCount = 0x68,
     CONDITION_NonCitySectionArrival = 0x6A,
     CONDITION_CitySectionArrival = 0x6B,
     CONDITION_SeesWeaponDrawnQuery = 0x6C,
     CONDITION_SeesThreatQuery = 0x6D,
+    CONDITION_HitGround = 0x6E,
+    CONDITION_PuddleSteppedOn = 0x6F,
     CONDITION_PlayerCashQuery = 0x70,
     CONDITION_BodyDropped = 0x71,
     CONDITION_LootSold = 0x72,

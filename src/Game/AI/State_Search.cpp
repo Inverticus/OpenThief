@@ -27,6 +27,37 @@ int State_Search::GetEnabledProperty()
     return PROP_StateEnabled_Search;
 }
 
+// FUNCTION: 0x10BD19B0
+int GetSearchYaw(int Try)
+{
+    switch (Try % 11)
+    {
+    case 0:
+        return 0x3FFF;
+    case 1:
+        return -0x3FFF;
+    case 2:
+        return 0x2FFF;
+    case 3:
+        return -0x2FFF;
+    case 4:
+        return 0x1FFF;
+    case 5:
+        return -0x1FFF;
+    case 6:
+        return 0xFFF;
+    case 7:
+        return -0xFFF;
+    case 9:
+        return 0x7FFF;
+    case 10:
+        return 0x5FFF;
+    case 11:
+        return -0x5FFF;
+    }
+    return 0;
+}
+
 // FUNCTION: 0x10BD1A40
 float State_Search::GetMinMoveDistance()
 {
@@ -34,9 +65,9 @@ float State_Search::GetMinMoveDistance()
 }
 
 // FUNCTION: 0x10BD1A50
-void State_Search::UnknownVirtual6a()
+void State_Search::UpdateAim()
 {
-    State::UnknownVirtual6a();
+    State::UpdateAim();
 }
 
 // FUNCTION: 0x10BD3830

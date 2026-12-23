@@ -53,7 +53,7 @@ public:
     void EndBarkScript();
     void InformArrival();
     void RestartSearch();
-    int Say(const cString& Speech, bool Unknown);
+    cBarkHandle* Say(const cString& Speech, bool Unknown);
     bool GreetCustomer();
     bool SayTransaction(int Amount, bool Unknown);
     bool ShopOwnerNoCash();

@@ -31,18 +31,6 @@ struct Struct_10A4C4A0
     Struct_10A4C4A0_Pair Unknown08;
 };
 
-// FUNCTION: 0x10A4C0D0 ?Allocate@Class_10A4C4A0@@QAEPAUStruct_10A4C4A0@@HH@Z
-Struct_10A4C4A0* Class_10A4C4A0::Allocate(int A, int B)
-{
-    if (Unknown04 != 0)
-        GetAllocator()->Virtual8(0, 0);
-    int Tag = 0;
-    void* Memory = operator new(A * 16, Tag, 0, 0, 0, 0);
-    if (Unknown04 != 0)
-        GetAllocator()->Virtual9();
-    return (Struct_10A4C4A0*)Memory;
-}
-
 // FUNCTION: 0x10A4C4A0 ?FUN_10a4c4a0@Class_10A4C4A0@@QAEXHHPAUStruct_10A4C4A0_Pair@@@Z
 void Class_10A4C4A0::FUN_10a4c4a0(int A, int B, Struct_10A4C4A0_Pair* C)
 {

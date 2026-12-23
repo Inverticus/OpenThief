@@ -3,7 +3,7 @@
 #include "Game/AI/cAIBrain.h"
 
 // FUNCTION: 0x10BC8840
-int State::Say(const cString& Speech, bool Unknown)
+cBarkHandle* State::Say(const cString& Speech, bool Unknown)
 {
     int Flags = Unknown ? 3 : 6;
     cString Text("");

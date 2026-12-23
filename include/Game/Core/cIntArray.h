@@ -145,6 +145,24 @@ public:
         ((T**)m_Items)[Index] = Item;
     }
 
+    // CopyFrom, compiled into its caller.
+    void Assign(const cPtrArray& Other)
+    {
+        SetCount(Other.m_Count);
+        for (int i = 0; i < m_Count; i++)
+            m_Items[i] = Other.m_Items[i];
+    }
+
+    // PushFront, compiled into its caller.
+    void Prepend(T* const& Item)
+    {
+        SetCount(m_Count + 1);
+        int Moved = m_Count - 1;
+        if (Moved)
+            memmove(m_Items + 1, m_Items, Moved * sizeof(int));
+        ((T**)m_Items)[0] = Item;
+    }
+
     // AddUnique, compiled into its caller.
     void AppendUnique(T* const& Item)
     {

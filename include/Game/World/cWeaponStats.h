@@ -2,6 +2,7 @@
 #define GAME_WORLD_CWEAPONSTATS_H
 
 #include "Engine/EngineClasses.h"
+#include "Game/World/FContactTransfer.h"
 
 // What the AI asks about a weapon before it attacks. Each kind of weapon has a manager that answers.
 // -1 stands for no answer.
@@ -12,7 +13,7 @@ public:
     virtual int Unknown1(AActor* Weapon, int Unknown1, AActor* Attacker) = 0;
     virtual float GetRange(AActor* Weapon, int Unknown1, AActor* Attacker) = 0;
     virtual float Unknown3(AActor* Weapon, int Unknown1, AActor* Attacker) = 0;
-    virtual float Unknown4(AActor* Weapon, int Unknown1, AActor* Attacker, int Unknown2) = 0;
+    virtual void AppendContactStimuli(AActor* Weapon, int Unknown1, cArray<FStimulusAmount>* Found, int Unknown2) = 0;
     virtual int IsRanged(AActor* Weapon, int Unknown1, AActor* Attacker) = 0;
     virtual float GetProjectileSpeed(AActor* Weapon, int Unknown1, AActor* Attacker) = 0;
 };

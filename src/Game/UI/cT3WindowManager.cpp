@@ -1,6 +1,6 @@
 #include "Game/UI/cT3WindowManager.h"
 
-#include "Game/Core/Options.h"
+#include "Game/Core/cOptions.h"
 #include "Game/Core/Startup.h"
 #include "Game/Core/TimeManager.h"
 #include "Game/Core/cGlobalDataManager.h"

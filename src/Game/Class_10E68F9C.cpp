@@ -31,17 +31,6 @@ extern void* DAT_10e68f9c[];
 
 extern void* DAT_10e68f94[];
 
-// FUNCTION: 0x10A58420 ?Init@Class_10E68F9C@@QAEPAV1@XZ
-Class_10E68F9C* Class_10E68F9C::Init()
-{
-    Unknown04 = 1.0f;
-    Unknown08 = 0;
-    *(void**)this = DAT_10e68f9c;
-    Unknown0C = DAT_10e68f94;
-    Unknown4C = 32767.0f;
-    return this;
-}
-
 // FUNCTION: 0x10A58450 ?FUN_10a58450@Class_10E68F9C@@UAE?AUStruct_10A58450@@XZ
 Struct_10A58450 Class_10E68F9C::FUN_10a58450()
 {

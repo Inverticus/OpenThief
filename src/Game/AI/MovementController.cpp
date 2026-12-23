@@ -13,3 +13,10 @@ bool MovementController::GetCurrentPoint(FVector* Destination)
     Destination->Z = m_Pawn->GetPawn()->Location.Z;
     return Result;
 }
+
+// FUNCTION: 0x10BF8C90
+void MovementController::HandleEvent(int Message, UObject* Sender, cMessageKey* Key, void* Data)
+{
+    if (Message == MSG_LinkRemoved)
+        HandleLinkRemoved(Sender, Key, Data);
+}

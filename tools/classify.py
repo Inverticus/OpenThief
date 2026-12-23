@@ -87,7 +87,8 @@ ION_CLASSES = {
 }
 # Ion Storm's own systems that symbols.txt names (docs/engine.md: the INI layer, options, the
 # loading screen, UI windows, the clock). A class renamed in a clean file keeps its place here.
-ION_SYSTEMS = r"(?:Window|WindowManager|cWindow|cWindowManager|cT3WindowManager|Options|Config|LoadingScreen|TimeManager)"
+ION_SYSTEMS = (r"(?:Window|WindowManager|cWindow|cWindowManager|cT3WindowManager|Options|cOptions|Config|LoadingScreen"
+               r"|TimeManager)")
 ION_NAMED = re.compile(rf"^(?:\?[^@]+@|\?\?[0-9A-Z_])(?:{ION_SYSTEMS}|T3[A-Za-z]\w*)@@|^{ION_SYSTEMS}::")
 # C++ classes of Epic's Core and Engine that symbols.txt names (not UObject classes).
 EPIC_NAMED = re.compile(r"^(?:\?[^@]+@|\?\?[0-9A-Z_])(U|A|F)(Object|Name|String|Array|Frame|OutputDevice\w*|Archive"

@@ -93,6 +93,7 @@ public:
     void SetDefaultStates();
     void SetPassStates(int Pass);
     void SetPassStates(const cRenderPass* Pass); // and the depth test
+    void ResetPassStates(int Pass);     // after the pass: what SetPassStates() changed
     // The states of each pass, by its number.
     void FUN_10938230();                // 1
     void FUN_10938330();                // 2

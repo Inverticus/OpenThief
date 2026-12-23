@@ -20,7 +20,10 @@ public:
 
     // Puts a new AI on the path that is meant for it.
     bool StartPath(PawnWrapper* Pawn, cStateStack* States);
-    void AppendSourceArray(AActor* Source, cPtrArray<AActor>* Actors); // adds what Source lists
+    // Adds what an AI at the path point may look at.
+    void AppendLookPoints(AActor* PathPoint, cPtrArray<AActor>* LookPoints);
+    // The pawn that stands where the AddAIPoint of the start point is, or 0.
+    AActor* FindPawnToAdd(AAIPathPoint* StartPoint);
     // The path point nearest to Location; Known, if given, is taken to be it.
     AAIPathPoint* FindNearest(AAIPathPoint* Known, const FVector& Location);
     bool HasNearest(AAIPathPoint* Known, const FVector& Location);

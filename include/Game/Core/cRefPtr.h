@@ -40,6 +40,7 @@ public:
 
     bool IsValid() const { return m_Object != 0; }
     bool operator==(const cRefPtr& Other) const { return m_Object == Other.m_Object; }
+    bool operator!=(const cRefPtr& Other) const { return m_Object != Other.m_Object; }
     T* Get() const { return m_Object; }
     T* operator->() const { return m_Object; }
 

@@ -60,29 +60,6 @@ public:
     Class_10BBA020* Unknown04;
 };
 
-// FUNCTION: 0x10BC5B50 ?PopState@Class_10E8BE68@@QAEXXZ
-void cTacticMoveToPoint::PopState()
-{
-    GetAllocator()->Virtual8(0, 0);
-    Class_10E90C5C* Result = new(0, 0, 0, 0, 0) Class_10E90C5C;
-    if (Unknown1C)
-        delete Unknown1C;
-    Unknown1C = Result;
-    GetAllocator()->Virtual9();
-}
-
-// FUNCTION: 0x10BC5BC0 ?FUN_10bc5bc0@Class_10E8BE68@@UAEDXZ
-char Class_10E8BE68::FUN_10bc5bc0()
-{
-    if (Unknown04->FUN_10bba020())
-        return true;
-    int Value = 0;
-    Class_10C7D570* Props = Unknown04->Unknown08;
-    if (!((Class_1098E330*)Props->FUN_10c7d570())->GetPropertyValue(0x4080069f, &Value) || !Value)
-        return Unknown04->Unknown08->FUN_10dbd510(0x4200057f)->FUN_10bbdb80() == 0;
-    return true;
-}
-
 // FUNCTION: 0x10BC6A30 ??0Class_10E90914@@QAE@ABVcString@@@Z
 Class_10E90914::Class_10E90914(const cString& A) : Unknown04(A)
 {

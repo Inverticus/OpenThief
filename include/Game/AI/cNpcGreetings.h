@@ -19,5 +19,8 @@ public:
 };
 
 cNpcGreetings* GetNpcGreetings();
+// Each state holds the one object: the first makes it, the last deletes it.
+void AcquireNpcGreetings();
+void ReleaseNpcGreetings();
 
 #endif // GAME_AI_CNPCGREETINGS_H

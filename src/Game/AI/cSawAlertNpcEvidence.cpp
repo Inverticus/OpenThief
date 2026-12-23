@@ -1,6 +1,6 @@
 #include "Game/AI/cSawAlertNpcEvidence.h"
 
-#include "Game/AI/Class_10E97BEC.h"
+#include "Game/AI/cActorSerializer.h"
 #include "Game/AI/PawnWrapper.h"
 #include "Game/AI/cAIGlobals.h"
 #include "Game/Core/FArchive.h"
@@ -41,7 +41,7 @@ void cSawAlertNpcEvidence::Serialize(FArchive& Ar)
     cEvidence::Serialize(Ar);
     Ar.Serialize(&Unknown48, sizeof(Unknown48));
     if (Ar.LicenseeVer() >= 0x6A)
-        GAIGlobals->Unknown18->SerializeActor(Ar, &Unknown4C);
+        GAIGlobals->m_ActorSerializer->SerializeActor(Ar, &Unknown4C);
 }
 
 // FUNCTION: 0x10C1BFB0

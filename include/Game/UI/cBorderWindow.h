@@ -11,18 +11,26 @@ public:
     virtual ~cBorderWindow();
 
     virtual void LoadConfig(const FString& File, const FString& Section);
-    virtual FVector GetContentPosition();
+    virtual FVector GetContentPosition()
+    {
+        FVector Border(m_BorderWidth, m_BorderWidth, 0.0f);
+        return Border + GetPlacedPosition();
+    }
     virtual void Refresh(bool Recursive);
     virtual FVector GetContentSize();
     virtual void Draw();
-    virtual void GetFlesh(cPtrArray<cSceneObject>* Objects, cPtrArray<cSceneLight>* Lights);
+    virtual void GetFlesh(cPtrArray<cSceneObject>* Objects, cPtrArray<cSceneLight>* Lights)
+    {
+        if (Objects && m_SceneObject)
+            Objects->Append(m_SceneObject);
+    }
     virtual void OnVisibilityChanged(bool Visible);
-    virtual void FUN_10aa6dd0();                    // slot 109
+    virtual void UpdateBatch();                     // slot 109: draws the border into it again if it has to
     virtual void SetBorderWidth(float Width);
-    virtual float GetBorderWidth();
-    virtual void FUN_10a665e0();                    // after LoadConfig
+    virtual float GetBorderWidth() { return m_BorderWidth; }
+    virtual void MakeBorder();                      // the rectangles, after LoadConfig and when the size changed
 
-    int Unknown118;                     // 0x118
+    cSceneObject* m_SceneObject;        // 0x118, or 0
     bool Unknown11C;                    // 0x11C
     class cTextBatch* Unknown120;       // 0x120: what it draws, made again when it is dropped
     char Unknown124[0xC];               // 0x124

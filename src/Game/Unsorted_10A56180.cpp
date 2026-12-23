@@ -57,14 +57,6 @@ public:
     virtual void Virtual118(int A);
 };
 
-// FUNCTION: 0x10A56180 ?FUN_10a56180@Class_10E69080@@UAEX_N@Z
-void Class_10E69080::FUN_10a56180(bool Param)
-{
-    if (Virtual54())
-        Virtual118(Virtual71());
-    Class_10A52BE0::FUN_10a52be0(Param);
-}
-
 // FUNCTION: 0x10A56620 ??0cRadioWindow@@QAE@XZ
 cRadioWindow::cRadioWindow() : Unknown118(0), Unknown134(false)
 {

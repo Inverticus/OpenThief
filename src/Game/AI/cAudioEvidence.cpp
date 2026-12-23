@@ -1,6 +1,6 @@
 #include "Game/AI/cAudioEvidence.h"
 
-#include "Game/AI/Class_10E97BEC.h"
+#include "Game/AI/cActorSerializer.h"
 #include "Game/AI/PawnWrapper.h"
 #include "Game/AI/SumSegments.h"
 #include "Game/AI/cAIGlobals.h"
@@ -57,7 +57,7 @@ void cAudioEvidence::Serialize(FArchive& Ar)
     Ar.SerializeName(m_SoundName);
     Ar.Serialize(&m_AlwaysRelevant, sizeof(m_AlwaysRelevant));
     if (Ar.LicenseeVer() >= 0x6A)
-        GAIGlobals->Unknown18->SerializeActor(Ar, &Unknown60);
+        GAIGlobals->m_ActorSerializer->SerializeActor(Ar, &Unknown60);
 }
 
 // FUNCTION: 0x10C1BB10

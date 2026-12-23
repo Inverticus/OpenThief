@@ -2,7 +2,7 @@
 
 #include "Game/AI/cAIGlobals.h"
 #include "Game/AI/cBarkScript.h"
-#include "Game/AI/Class_10E97BEC.h"
+#include "Game/AI/cActorSerializer.h"
 #include "Game/AI/cMotionController.h"
 #include "Game/AI/cStateStack.h"
 #include "Game/AI/PawnWrapper.h"
@@ -14,8 +14,8 @@ void cBarkLine::Serialize(FArchive& Ar)
     m_Speech.Serialize(Ar);
     SerializeMotion(Ar, &m_Motion);
     Ar << m_Location;
-    GAIGlobals->Unknown18->SerializeActor(Ar, &m_Speaker);
-    GAIGlobals->Unknown18->SerializeActor(Ar, &m_Listener);
+    GAIGlobals->m_ActorSerializer->SerializeActor(Ar, &m_Speaker);
+    GAIGlobals->m_ActorSerializer->SerializeActor(Ar, &m_Listener);
 }
 
 // FUNCTION: 0x10C088B0
@@ -135,7 +135,7 @@ void cBarkScript::Serialize(FArchive& Ar)
     if (Ar.IsLoading())
         m_Speakers.SetCount(SpeakerCount);
     for (int j = 0; j < SpeakerCount; j++)
-        GAIGlobals->Unknown18->SerializeActor(Ar, &m_Speakers[j]);
+        GAIGlobals->m_ActorSerializer->SerializeActor(Ar, &m_Speakers[j]);
 }
 
 // FUNCTION: 0x10C09090

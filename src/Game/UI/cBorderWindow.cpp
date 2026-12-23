@@ -11,7 +11,7 @@ void cBorderWindow::OnVisibilityChanged(bool Visible)
         {
             delete Unknown120;
             Unknown120 = 0;
-            FUN_10aa6dd0();
+            UpdateBatch();
         }
     }
 }
@@ -23,7 +23,7 @@ void cBorderWindow::Refresh(bool Recursive)
     {
         delete Unknown120;
         Unknown120 = 0;
-        FUN_10aa6dd0();
+        UpdateBatch();
     }
     cWindow::Refresh(Recursive);
 }

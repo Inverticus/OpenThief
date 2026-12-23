@@ -75,6 +75,7 @@ public:
     virtual void StartBowReload();
     virtual bool IsBowReloadDone();
     virtual void ClearReferencesTo(AActor* Actor);
+    virtual void FaceLocation(const FVector& Location, float Tolerance);
 
     // cAnimListener
     virtual void OnAnimEnd(int Channel);

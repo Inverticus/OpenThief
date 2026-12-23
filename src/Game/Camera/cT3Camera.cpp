@@ -3,7 +3,7 @@
 #include "Game/Camera/Class_10E66530.h"
 #include "Game/Camera/GarrettOnCamera.h"
 #include "Game/Core/Messages.h"
-#include "Game/Core/Options.h"
+#include "Game/Core/cOptions.h"
 #include "Game/Core/cGameSystems.h"
 #include "Game/Rendering/UClient.h"
 #include "Game/World/ActorExtra.h"
@@ -63,7 +63,7 @@ float cT3Camera::GetGamma()
     float Gamma = GEngine->Client->Gamma;
     float Brightness = GEngine->Client->Brightness;
     float Contrast = GEngine->Client->Contrast;
-    GetOptions()->FUN_10ab5c60(8);
+    GetOptions()->Apply(8);
     float Result = GEngine->Client->Gamma;
     GEngine->Client->Gamma = Gamma;
     GEngine->Client->Brightness = Brightness;
