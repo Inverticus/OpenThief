@@ -8494,44 +8494,23 @@ Game/Unsorted_10B3E240_2.cpp:
 Game/cGarrettLockPickController.cpp:
 	.text  start:0x10B3E260 end:0x10B3E2B8
 
-Game/Unsorted_10B3E2C0.cpp:
-	.text  start:0x10B3E2C0 end:0x10B3E334
-
-Game/Class_10B3E340.cpp:
-	.text  start:0x10B3E340 end:0x10B3E37C
+Game/Player/cLockPickController.cpp:
+	.text  start:0x10B3E2C0 end:0x10B3E37C
+	.text  start:0x10B3E5C0 end:0x10B3E8DA
+	.text  start:0x10B3EA80 end:0x10B3EAF1
+	.text  start:0x10B3EBD0 end:0x10B3ED2D
+	.text  start:0x10B3F830 end:0x10B3F907
+	.text  start:0x10B3FAC0 end:0x10B3FC19
+	.text  start:0x10E20290 end:0x10E202AA  # .text$x: EH handlers and unwind funclets
 
 Game/cGarrettLockPickController_2.cpp:
 	.text  start:0x10B3E380 end:0x10B3E3BF
-
-Game/Unsorted_10B3E3C0_2.cpp:
-	.text  start:0x10B3E5C0 end:0x10B3E613
-	.text  start:0x10B3E7A0 end:0x10B3E817
-
-Game/Unsorted_10B3E620.cpp:
-	.text  start:0x10B3E620 end:0x10B3E797
-
-Game/cLockPickController.cpp:
-	.text  start:0x10B3E820 end:0x10B3E8DA
-	.text  start:0x10B3ED20 end:0x10B3ED2D
-	.text  start:0x10E20290 end:0x10E202AA  # .text$x: EH handlers and unwind funclets
-
-Game/cLockPickController_2.cpp:
-	.text  start:0x10B3EA80 end:0x10B3EAF1
-
-Game/cLockPickController_4.cpp:
-	.text  start:0x10B3EBD0 end:0x10B3ED1E
 
 Game/cGarrettLockPickController_3.cpp:
 	.text  start:0x10B3EFE0 end:0x10B3EFF3
 
 Game/cGarrettLockPickController_4.cpp:
 	.text  start:0x10B3F000 end:0x10B3F06E
-
-Game/cLockPickController_3.cpp:
-	.text  start:0x10B3F830 end:0x10B3F907
-
-Game/cLockPickController_5.cpp:
-	.text  start:0x10B3FAC0 end:0x10B3FC19
 
 Game/Class_10E7EDC0.cpp:
 	.text  start:0x10B3FD90 end:0x10B3FDBA

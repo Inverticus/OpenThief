@@ -1190,7 +1190,7 @@ class Class_10E9BB4C cCadenceFactory Xbox source CadenceFactory.cpp and CADENCE 
 class Class_10E6D600 SwooshPointTracker Xbox twin names SwooshPointTracker; a ring buffer of points, with 'Out of bounds' in its vtable.
 class Class_10E6F6A8 cCameraModeHandler Xbox twin names cCameraModeHandler in T3Camera.cpp; its state is serialized and applied to an object.
 function 0x10A35940 Reset Resets fields to defaults; sets Unknown84/88 from DAT_10f2c928 or null, Unknown38/3C from FUN_10a358b0 or 1; called by FUN_10a2a490, FUN_10a35ee0.
-function 0x10A3C2E0 Reset Clears Unknown20, 24, 28 and 30 and calls FUN_10a18fc0()->Virtual6(0, 0); FUN_10a3c300(false) repeats it.
+function 0x10A3C2E0 cForceFeedback::Reset clears the running effect and sets both motors to 0
 function 0x10A3C640 Insert Hashes Key to a bucket, pushes a new node at the bucket head, returns the index.
 function 0x10A3C7D0 Rehash Reallocates Size buckets, reinserts every node through Insert, frees the old buckets.
 function 0x10A492B0 Insert Same code as Class_10A3C640 Insert: hashes Key to a bucket, pushes the node, returns the index.
@@ -1489,7 +1489,7 @@ function 0x10956E10 GetEntry Returns Unknown29C[A] when Virtual10() holds, else 
 function 0x10956F20 FreeEntry If Unknown29C[Index] is set, frees it through FUN_1092bdb0 and clears the slot.
 function 0x10957000 IsBitSet Returns whether bit Bit is set in Unknown298 (m_Flags).
 function 0x10A3AB10 SetItems Grows m_Items to Count entries, then fills each from Items via Virtual1.
-function 0x10B3E820 ClearSlots Index 4 clears all four Unknown5C slots, else only Index; each item's Unknown08 gets Virtual10, then Virtual2.
+function 0x10B3E820 cLockPickController::StopSound stops one of the four sound handles, or all at index 4, and releases it
 function 0x10B3EA80 Reset Clears Unknown4C, then calls FUN_10b3e820(4), which clears all four slots.
 function 0x10B3ED20 ResetIfPending Calls FUN_10b3ea80 (Reset) only while Unknown4C is set.
 function 0x10B3F830 OnLockPicked Increments the stats 'sta_lockspicked' and 'sta_lockspickedtotal'; also uses 'LPOpenLock'.
@@ -2627,7 +2627,7 @@ class Class_10A67000 cVolume cVolumeManager::ContainsPoint takes this class as i
 function 0x10A3C600 Compare Returns -1, 0 or 1 from the sign of FUN_1090ecc0(A, B, 1).
 function 0x10A3DA80 RunTest Passes 'No test defined, obj system test failed' to FUN_10af37a0 with p1, then returns 0.
 function 0x10A3C8B0 Clear Frees every node and bucket and zeroes the counts; Rehash(Size) runs only when not m_FixedSize.
-function 0x10A3C550 Start Looks up Name, resets Unknown24 to 0 and dispatches the entry's first item to Virtual6.
+function 0x10A3C550 cForceFeedback::Start looks an effect up by name ('LPOpenLock') and starts it
 function 0x10A46300 CopyFrom Copies the eight members of Other into this, FString assignment included, and returns this.
 function 0x10A50750 Init Zeroes every field, sets Unknown20 to -1.0f and returns this, as Class_10E6798C::Init does.
 function 0x10A48F20 GetBoneCoords Fills bone B's FCoords from the mesh's bone transform; 9999 falls back to the actor frame.
@@ -3070,7 +3070,7 @@ function 0x10AA4790 GetSuiteLabel Its only string is the literal 'suite ' follow
 function 0x10AA5110 CreateSwooshGeometryTriStrip Returns a new SwooshGeometryTriStrip, built between GetAllocator Virtual8 and Virtual9 calls; FUN_10a3aa20 calls it.
 function 0x10AB37C0 GetName RemoveByName compares this result with the search name through strcmp.
 function 0x10AAF570 GetLinkType Detach compares this result with 0x281B9D0, the constant Attach and GetAttachedObject pass to the link manager.
-function 0x10AA82D0 GetLinkedObject GetAttachedObject returns this getter's result, cast to Class_10B39870*, as the attached object.
+function 0x10AA82D0 cPlayerModeController::GetAnimator returns the object whose Play(motion, ...) every player mode calls
 function 0x10AB86F0 FindValue Loops over Unknown0C (Unknown04 entries) for key A; returns the matched entry's Unknown04, else 0.
 function 0x10AB8D30 Init Sets fields from A, B and C, zeroes Unknown08 and Unknown10, seeds both cIntArrays with one entry each.
 function 0x10AB8E30 RemoveItem FindIndex(Item) in Unknown18, RemoveAt in both lists, then Unknown0C takes the last value left, if any.
@@ -3155,7 +3155,7 @@ class Class_10B215D0 cVector Three float fields, a three-float constructor and t
 class Class_10E6DC54 XBInputInterface Xbox twin's debug string names XBInputInterface; config keys InputSystem and DeadZonePercent match.
 class Class_10AF9A90 FNameEntry String 'FNameEntry::m_Concretes' is the debug name of the field its only method initialises.
 function 0x10AD0490 Lock Writes 1 to property 0x800182; FUN_10acffa0 writes 0 to it, and FUN_10ad04c0 calls both.
-function 0x10ACFFA0 Unlock Writes 0 to property 0x800182 (FUN_10ad0490 writes 1); OnLockPicked calls it after a lock is picked.
+function 0x10ACFFA0 cLockSystem::Unlock writes 0 to a lock's locked property (0x800182), called when the lock is picked
 function 0x10A18230 GetStats Returns the table OnLockPicked counts sta_lockspicked in (Virtual0 reads it, Virtual1 writes it).
 function 0x10AD0210 CreateItem Same body as Class_10A73EF0::CreateItem at 0x10A73EF0, a matched method already named CreateItem.
 function 0x10B120F0 Init Sets Unknown00 to 1, clears the 7-word Unknown04 table and returns this.
@@ -3207,7 +3207,7 @@ function 0x10B3C050 GetClosestAIInRange Returns AGarrett::closestAIInRange cast 
 function 0x10B3B220 GrabItem Called by GSMantle::TryGrab; takes the item from P->Unknown0B0, calls its Virtual19(1), sets flag 0x2 in P->Unknown450.
 function 0x10B546F0 GetLockPickWindowManager Xbox twin (~88%) cites 'cT3LockPickWindowManager' in T3LockpickWindow.cpp; creates and returns the singleton in DAT_10ff6580.
 function 0x10B54790 DestroyLockPickWindowManager Deletes and nulls DAT_10ff6580, the singleton FUN_10b546f0 creates; called by Class_10E7ED00::FUN_10b3f000.
-function 0x10B54760 AdvanceToNext After Virtual70(2) on Unknown10[Unknown00], increments Unknown00 and calls UpdatePosition (FUN_10b53fd0); called by OnLockPicked.
+function 0x10B54760 cT3LockPickWindowManager::AdvanceToNext marks the current element, increments the index and moves the window
 function 0x10B53FD0 UpdatePosition Reads Unknown18's location via Virtual8, moves X by 10 - Unknown00*6, writes it back via Virtual5.
 function 0x10AAE2A0 EnumJoysticksCallback EnumDevices callback passed by InitJoystick; creates the device whose product name matches DAT_10f3a250.
 function 0x10AAE320 IsAxis Same axis-code test as GetNormalizedAxis (200-215, 240-243); called by FUN_10aaede0.
@@ -3410,8 +3410,8 @@ function 0x10B36870 Create Allocates a Class_10E7C404 with operator new, runs it
 function 0x10B368C0 Create Allocates a Class_10E7C410 with operator new, calls its Construct, returns it.
 function 0x10B36910 Create Allocates a Class_10E7C41C with operator new, calls its Construct, returns it.
 function 0x10B36960 Create Allocates a Class_10E7C428 with operator new, runs its init call, returns it.
-function 0x10B39530 Play Forwards ID A and its other arguments to handler FUN_10b481c0; called by PlayBowToArrowAttach.
-function 0x10B396B0 ResetHandler Calls Reset() on the handler that GetEntry(A) selects through m_Index.
+function 0x10B39530 cPlayerAnimator::Play plays motion A through the handler of that motion's entry
+function 0x10B396B0 cPlayerAnimator::ResetHandler calls Reset() on the handler that GetEntry(A) selects
 function 0x10B396E0 ResetAll Loops over all 8 handlers calling Reset().
 function 0x10B3A460 GetEntry Returns this + p1: the entry for ID p1 in the table from GetEntries().
 function 0x10B3ABF0 GetEntries Returns the entry table that every caller indexes with GetEntry(ID).
@@ -3419,7 +3419,7 @@ function 0x10B39890 GetEntryData Returns the address of GetEntry(A)'s Unknown0C 
 function 0x10B39B30 GetRotatedZ Returns the Z of B's FUN_109b2d20 vector rotated by A's FRotator at 0x38.
 function 0x10B3D2A0 Construct Calls base FUN_10b3acb0, stores vtable DAT_10e7e8e0 in Unknown00, returns this.
 function 0x10B3D430 Construct Calls base FUN_10b3acb0, stores vtable DAT_10e7eb68 in Unknown00, returns this.
-function 0x10B3E5C0 IsNear Distance of two points (Unknown1C..30) compared with 0.2, or 0.4 when Unknown4E is set.
+function 0x10B3E5C0 cLockPickController::IsOnSweetSpot distance of the pick position from the target within 0.2, or 0.4 while turning
 function 0x10B3FD90 Construct Calls base constructor ??0Class_10E69080, sets Unknown1D0 and Unknown1D1, stores vtables, returns this.
 function 0x10B3FDC0 Construct Calls base constructor ??0Class_10E67FD0, stores vtable DAT_10e7efa0 in Unknown00, returns this.
 function 0x10B3FDE0 Construct Calls base constructor ??0Class_10E67FD0, stores vtable DAT_10e7f158 in Unknown00, returns this.
@@ -4723,3 +4723,43 @@ field Class_1091B3F0::Unknown04 m_Capacity Free frees Items only while it is set
 function 0x10AB70B0 LoadDifficultyMultipliers Reads the gamesys values dif_AISenses and dif_AICombat, maps each to Easy/Normal/Hard/Expert and reads Difficulty_AIVisual_Mult_<level>, _AIAudio_, _AITactile_, _AIHitPoints_, _AICombatSpeed_ ... from [Difficulty] into the object at DAT_10ff667c + 0x98 onward.
 function 0x1098E330 GetPropertyValue Looks a gamesys ID up with 0x10AD3DF0 (low 16 bits index the property table at DAT_10f3eda4 + 8) and copies its value into the out argument through the table entry's vtable +0xB4; bit 0x800000 clears the out value first; callers pass gamesys IDs such as 0x8004EF and 0x800864.
 function 0x10D64D80 FormatHexId Writes the 20 bytes at this as uppercase hex with sprintf("%02X"), a dash after every 4 bytes, into the cString argument; the result names save folders (XXXXXXXX-XXXXXXXX-...).
+class Class_10A174E0 cStats GetStats() returns it; slot 0 reads and slot 1 writes a statistic by FName
+class Class_10A3C2E0 cForceFeedback named rumble effects and motor speeds
+class Class_10A3C3B0 cForceFeedback same fields and callers as Class_10A3C2E0
+class Class_10A3C550 cForceFeedback same fields and callers as Class_10A3C2E0
+class Class_10ACF3A0 cLockSystem member 0xFC of the game systems; locks, unlocks and sets tumblers
+class Class_10B39530 cPlayerAnimator plays the player's motions by number
+class Class_10B39610 cPlayerAnimator same object as Class_10B39530, cast from GetLinkedObject()
+class Class_10B396B0 cPlayerAnimator same object as Class_10B39530, cast from GetLinkedObject()
+class Class_10B39870 cPlayerAnimator what GetLinkedObject() returns, cast to Class_10B39530 to play motions
+class Class_10B3E2C0 cLockPickController fields 0x3C and 0x40 are the controller's pick motions
+class Class_10B3E340 cLockPickController fields 0x38 to 0x40 are the controller's; called from UpdateProbing
+class Class_10B3E5C0 cLockPickController fields 0x1C, 0x28 and 0x4E are the controller's target, position and turning flag
+class Class_10B3E7A0 cLockPickController fields 0x3C and 0x40 are the controller's; called from UpdateProbing
+class Class_10B54050 cT3LockPickWindowManager same singleton, fields m_CurrentIndex and m_Elements
+class Class_10B542D0 cT3LockPickWindowManager Xbox T3LockpickWindow.cpp cites cT3LockPickWindowManager in its getter
+class Class_10B54760 cT3LockPickWindowManager same singleton, fields m_CurrentIndex and m_Elements
+class Class_10E7E538 cPlayerModeController base of the lock-pick controller; slots for animation ends, velocity and exit
+class Class_10F3A3D8 cGameSystems type of the global at 0x10F3A3D8, one pointer per Thief 3 manager
+class Object_10A18FC0 InputInterface axes, buttons and motors of the input device; XBInputInterface is its Xbox class
+class Struct_10AA3520 cEngineSystems type of the global at 0x10F35DEC, one pointer per shared manager
+function 0x10A18E80 InputInterface::GetAxis indexed float array; axes 0/1 are the movement stick, 6/7 the triggers read while a lock turns
+function 0x10A18FC0 GetInputInterface returns the input object whose axes, buttons and rumble motors callers use; XBInputInterface is its Xbox class
+function 0x10A3C340 cForceFeedback::SetMotors takes a duration (-1: no end) and two motor speeds up to 60000
+function 0x10AD02C0 cLockSystem::IsLastTumbler returns whether the lock's current tumbler index is its count minus one
+function 0x10B1E2E0 GetStickMagnitude takes the pick position's X and Y, 0 means the stick is at rest
+function 0x10B39610 cPlayerAnimator::SetRate PlayProbeMotion passes the closeness-dependent rate after starting the motions
+function 0x10B3E2C0 cLockPickController::PlayTurnMotion plays the turn motions 186/187 on both picks while the lock turns
+function 0x10B3E340 cLockPickController::StopSecondPick plays the second pick's idle motion 188 and clears its state
+function 0x10B3E620 cLockPickController::GetDirection turns a stick vector's angle into up, down, left, right or none
+function 0x10B3E6B0 cLockPickController::PlayProbeMotion plays the probe motions 184/185, resting the pick the stick points to
+function 0x10B3E7A0 cLockPickController::PlayIdleMotion plays the idle motions 188/189 on both picks
+function 0x10B3E8E0 cLockPickController::PlaySound called with sound 1 when probing starts, the index StopSound stops
+function 0x10B3EBD0 cLockPickController::UpdateProbing rumble grows as the pick nears the target; sets the probing state
+function 0x10B3F120 cLockPickController::UpdatePickPosition called each tick with the player and a rate while turning
+function 0x10B3F280 cLockPickController::EndLockPicking last call of OnLockPicked once the lock is open
+function 0x10B3F670 cLockPickController::OnTumblerSet called when a tumbler gives but the lock has more
+function 0x10B3FAC0 cLockPickController::UpdateTurning full rumble, counts LastTickTime down until the tumbler gives
+function 0x10B54050 cT3LockPickWindowManager::MarkCurrentTumbler puts the current tumbler's element in state 2, as AdvanceToNext does before moving on
+function 0x10F35DEC GEngineSystems one pointer per shared manager (force feedback at 0x94); read by 130 units
+function 0x10F3A3D8 GGameSystems one pointer per Thief 3 manager (locks at 0xFC); its classes sit in the Thief-only code

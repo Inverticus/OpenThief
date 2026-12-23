@@ -1212,6 +1212,45 @@ def test_names(base: Path) -> None:
 TESTS.append(test_names)
 
 
+def test_virtuals(base: Path) -> None:
+    """virtuals.py folds the slots nobody names into one gap line, and the class parsers read it as the slots."""
+    import classdecl
+    import virtuals
+    rows = "".join(f"    virtual void Virtual{i}();\n" for i in range(6))
+    text = f"class A\n{{\npublic:\n{rows}    virtual int Virtual6(int A);\n}};\n\nint F(A* P)\n{{\n    return P->Virtual6(1);\n}}\n"
+    folded, removed = virtuals.strip_text(text, set())
+    check(removed == 5 and "    UNKNOWN_VIRTUALS(0, 6);\n    virtual int Virtual6(int A);" in folded, "the unnamed run folds")
+    check(folded.startswith('#include "Core/VTable.h"\n'), "the header comes with it")
+    check(virtuals.strip_text(text, {"2"})[1] == 2, "a slot another file names stays")
+    decl = classdecl.parse(folded[folded.index("class A"):folded.index("int F")].strip() + "\n")
+    check(decl is not None and len(decl.virtuals()) == 7, "a parsed gap is its slots")
+    lines = [ln for ln in virtuals.header_text().splitlines() if ln.startswith("#define UNKNOWN_VIRTUALS_")]
+    check(len(lines) == virtuals.MAX, "one macro per count")
+
+
+TESTS.append(test_virtuals)
+
+
+def test_clean(base: Path) -> None:
+    """clean.py reads a clean file's functions, refuses what a clean file may not hold, counts placeholders."""
+    import clean
+    text = ("// FUNCTION: 0x10B3E820\n// Stops it.\nvoid cFoo::Stop(int A)\n{\n}\n\n"
+            "// FUNCTION: 0x10B3E900\nstatic bool IsNear(FVector* A)\n{\n}\n\n"
+            "// FUNCTION: 0x10B3EA00 ??_GcFoo@@UAEPAXI@Z\n")
+    check(clean.definitions(text) == {0x10B3E820: ("", "cFoo::Stop"), 0x10B3E900: ("", "IsNear"),
+                                      0x10B3EA00: ("??_GcFoo@@UAEPAXI@Z", "")}, "markers and what they define")
+    check(len(clean.lint("__asm nop\n")) == 1 and len(clean.lint("    virtual void Virtual0();\n    virtual void "
+          "Virtual1();\n    virtual void Virtual2();\n")) == 1 and not clean.lint(text), "the lint")
+    check(clean.placeholders("Class_10E7E538* P = FUN_10b3e620(DAT_10eafbdc); // FUN_10b3e621\nchar Unknown14[8];\n"
+                             "int Unknown1C; m_Unknown; cUnknownThing\n")
+          == ["Class_10E7E538", "FUN_10b3e620", "DAT_10eafbdc", "Unknown1C"], "placeholders, without padding")
+    splits = "Game/A.cpp:\n\t.text  start:0x1 end:0x2\n\nGame/B.cpp:\n\t.text  start:0x2 end:0x3\n"
+    check(clean.remove_unit(splits, "Game/A.cpp") == "Game/B.cpp:\n\t.text  start:0x2 end:0x3\n", "a unit goes")
+
+
+TESTS.append(test_clean)
+
+
 def test_xbox_pairs(base: Path) -> None:
     """xbox.py pairs two programs' functions through a string only one function of each uses, then the rest
     of a vtable whose own slot is paired, and votes the table's class name from its twin's strings."""

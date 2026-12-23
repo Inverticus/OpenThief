@@ -734,6 +734,31 @@ eleven copies and gave three up with the reason (546K tokens). Lessons:
   mechanical passes, and 1,973 moves waited on them: the remaining work is the
   class workers', then `regroup.py` again.
 
+## Clean files
+
+A match proves bytes, a name pass adds names, and neither gives anyone a file
+to read: in December 2026 `src/` was 62,825 lines of `virtual void Virtual12();`
+around functions spread over a file per few of them, with their classes declared
+again in each. Matching stopped until that is undone, one game system at a time.
+
+- `tools/agent/virtuals.py strip` replaced 63,862 filler lines by one
+  `UNKNOWN_VIRTUALS(first, count);` each run (`include/Core/VTable.h`).
+- `tools/agent/clean.py` and [cleaner.md](../tools/agent/cleaner.md): an agent
+  takes a system and rewrites it as the game's source had it,
+  `src/Game/<System>/<Class>.cpp` and `include/Game/<System>/<Class>.h`.
+  `check` compares every function with the exe and every name it uses with the
+  address it stands for; a new name needs evidence, and an address has one name
+  in all clean files. Old units keep the old names as aliases, so nobody waits
+  for anybody. The lead runs `land`, `configure.py`, `ninja`, and compares the
+  report.
+- The [t3-clean](../.claude/workflows/t3-clean.js) workflow runs it: Opus on the
+  classes every system shares, then Sonnet on one system each, then Opus
+  reviewers who try to prove the names wrong.
+
+The example is `src/Game/Player/cLockPickController.cpp`: nine files and six
+conflicting copies of one class became one file, and an unknown argument turned
+out to be `AGarrett`, whose script variables name its fields.
+
 ## Readable code
 
 A match proves that a function compiles to the game's code, not that anyone
