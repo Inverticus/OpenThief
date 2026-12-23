@@ -2,6 +2,8 @@
 """Lead only: run a swarm of opencode workers (any model opencode serves), lanes refilled until dry.
 
     python tools/agent/swarm.py run --prefix m1 --lanes match=44,class=20 [--model opencode/minimax-m3.1-flash-free]
+    python tools/agent/swarm.py run --prefix n1 --lanes name=64 --name-tasks <tasks.json> --name-repeat 2
+    python tools/agent/swarm.py agree --prefix n1        # the names every worker of a task gave alike
     python tools/agent/swarm.py status                   # build/agent/swarm/status.json, summed
     touch build/agent/swarm/pause-<kind>                 # start no more workers of a kind (a checkpoint)
     touch build/agent/drain                              # matching: the queue closes (next.py), lanes end
@@ -12,7 +14,10 @@ each a worker with the same one-file protocols:
   match   tools/agent/worker.md over the matching queue, a band at a time: the queue first (FILTERS of
           the first band), then the functions earlier workers deferred (`--only-deferred`), then stop.
   class   tools/agent/classer.md: classes the units still declare themselves (classwork.py next).
-  name    tools/agent/namer.md over a task list (--name-tasks, a JSON list of class lists).
+  name    tools/agent/namer.md over a task list (--name-tasks: a JSON list of tasks, each a list of
+          classes, or of units like `Game/Foo.cpp`, from build/agent/lead-tools/name_tasks.py and
+          name_unit_tasks.py). --name-repeat N gives each task to N workers; `agree` then keeps only
+          the names they all gave alike, for a model whose names need a second opinion.
 
 A worker ends with a JSON line (the protocols say which); a worker that handled nothing counts as dry,
 and three dry workers in a row end that band. Each worker's whole output is kept in
@@ -34,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[2]
 STATE = ROOT / "build" / "agent" / "swarm"
 PY = ".venv/Scripts/python"
 DRY_LIMIT = 3
-LIMITED = re.compile(r"Rate limit exceeded|rate.?limit|429|Too Many Requests", re.I)
+LIMITED = re.compile(r"Rate limit exceeded|rate.?limit|429|Too Many Requests|usage limit reached", re.I)
 BLOCKED = re.compile(r"abusive traffic|aren.t available from your current network", re.I)
 BACKOFF = STATE / "backoff.json"   # shared by every swarm on the machine: one provider, one limit
 
@@ -105,7 +110,9 @@ class Swarm:
         self.done = {"match": False, "class": False, "name": False}
         self.tally = {"workers": 0, "failed": 0, "matched": 0, "deferred": 0, "classes": 0, "givenup": 0,
                       "named": 0, "running": 0}
-        self.tasks = json.loads(Path(args.name_tasks).read_text(encoding="utf-8")) if args.name_tasks else []
+        tasks = json.loads(Path(args.name_tasks).read_text(encoding="utf-8")) if args.name_tasks else []
+        # Each task with its number, once per repeat, the copies of a task next to each other.
+        self.tasks = [(k, items) for k, items in enumerate(tasks, 1) for _ in range(max(1, args.name_repeat))]
         self.load = 0.0                     # the CPU load, averaged over the last minute
         if args.max_cpu:
             threading.Thread(target=self.watch_cpu, daemon=True).start()
@@ -136,8 +143,11 @@ class Swarm:
                 if not self.tasks:
                     self.done[kind] = True
                     return None
-                task = self.tasks.pop(0)
-                text = (f"Read tools/agent/namer.md and follow it exactly. ID={wid} CLASSES={','.join(task)}\n\n"
+                number, items = self.tasks.pop(0)
+                kind_of = "UNITS" if items[0].endswith(".cpp") else "CLASSES"
+                with open(self.dir / "tasks.jsonl", "a", encoding="utf-8") as f:
+                    f.write(json.dumps({"id": wid, "task": number, "items": items}) + "\n")
+                text = (f"Read tools/agent/namer.md and follow it exactly. ID={wid} {kind_of}={','.join(items)}\n\n"
                         f"Write only build/scratch/names/{wid}.json; do not edit any other file.")
             text += ("\n\nWork from the repository root (the current directory); run the tools with the shell. "
                      "Never search or list the repository at large (no `grep -r`, `find`, `ls` of build/, src/ or "
@@ -276,6 +286,55 @@ def last_json(text: str):
     return None
 
 
+def agree(prefix: str) -> None:
+    """For each naming task of a run given to two workers or more, writes
+    build/scratch/names/<prefix>-agreed-<task>.json: the classes, functions and fields every worker that left a
+    plan for it named alike. Prints the counts."""
+    names_dir = ROOT / "build" / "scratch" / "names"
+    tasks = {}
+    for line in (STATE / prefix / "tasks.jsonl").read_text(encoding="utf-8").splitlines():
+        entry = json.loads(line)
+        tasks.setdefault(entry["task"], []).append(entry["id"])
+    totals = {"tasks": 0, "single": 0, "proposed": 0, "agreed": 0}
+
+    def same(entries):
+        given = {e.get("name") if isinstance(e, dict) else None for e in entries}
+        return len(given) == 1 and None not in given
+
+    for number, ids in sorted(tasks.items()):
+        plans = []
+        for wid in ids:
+            try:
+                plans.append(json.loads((names_dir / f"{wid}.json").read_text(encoding="utf-8")))
+            except (OSError, ValueError):
+                continue
+        if len(plans) < 2:
+            totals["single"] += 1
+            continue
+        totals["tasks"] += 1
+        merged = {"classes": {}, "functions": {}, "fields": {}}
+        for part in ("classes", "functions"):
+            keys = set().union(*(p.get(part) or {} for p in plans))
+            totals["proposed"] += len(keys)
+            for key in keys:
+                entries = [(p.get(part) or {}).get(key) for p in plans]
+                if same(entries):
+                    merged[part][key] = entries[0]
+        for cls in set().union(*(p.get("fields") or {} for p in plans)):
+            fields = set().union(*((p.get("fields") or {}).get(cls) or {} for p in plans))
+            totals["proposed"] += len(fields)
+            for field in fields:
+                entries = [((p.get("fields") or {}).get(cls) or {}).get(field) for p in plans]
+                if same(entries):
+                    merged["fields"].setdefault(cls, {})[field] = entries[0]
+        agreed = len(merged["classes"]) + len(merged["functions"]) + sum(map(len, merged["fields"].values()))
+        totals["agreed"] += agreed
+        if agreed:
+            out = names_dir / f"{prefix}-agreed-{number:04d}.json"
+            out.write_text(json.dumps(merged, indent=1), encoding="utf-8")
+    print(json.dumps(totals))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="command", required=True)
@@ -286,11 +345,17 @@ def main() -> None:
     s.add_argument("--timeout", type=int, default=5400, help="seconds a worker may run")
     s.add_argument("--max-units", type=int, default=16)
     s.add_argument("--name-tasks")
+    s.add_argument("--name-repeat", type=int, default=1, help="workers per naming task (see `agree`)")
     s.add_argument("--band", default="q", help="the matching band to start on: q (the queue) or d (deferred)")
     s.add_argument("--max-cpu", type=float, default=0, help="start no worker while the CPU load is above this")
     s.add_argument("--stagger", type=float, default=2.0, help="seconds between starting lanes")
     sub.add_parser("status")
+    a = sub.add_parser("agree")
+    a.add_argument("--prefix", required=True)
     args = ap.parse_args()
+    if args.command == "agree":
+        agree(args.prefix)
+        return
     if args.command == "status":
         for path in sorted(STATE.glob("*/status.json")):
             print(path.parent.name, path.read_text(encoding="utf-8"))
