@@ -32,10 +32,10 @@ VERSIONS = {
 DEFAULT_VERSION = "PC_20040610"
 
 TOOL_TAGS = {
-    "objdiff-cli": "v3.8.1",
-    "delink": "v0.16.2",
+    "objdiff-cli": "v3.8.3",
+    "delink": "v0.16.5",
     "compilers": "20260903",
-    "wibo": "1.2.0",
+    "wibo": "1.3.0",
 }
 
 # Automatic units cover unclaimed functions in chunks of about this many bytes.

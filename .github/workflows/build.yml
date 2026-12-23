@@ -39,8 +39,8 @@ jobs:
       - name: Validate the report with objdiff
         run: |
           curl --fail --location --retry 3 -o "$RUNNER_TEMP/objdiff-cli" \
-            https://github.com/encounter/objdiff/releases/download/v3.8.1/objdiff-cli-linux-x86_64
-          echo "c8290281e82114bcc1a06ff73061110d3902a177822e750337de2537188e358f  $RUNNER_TEMP/objdiff-cli" \
+            https://github.com/encounter/objdiff/releases/download/v3.8.3/objdiff-cli-linux-x86_64
+          echo "e823ae932a56c68dcd86b68d12f2268c953e0c027402162c8a6dfa6a00d65008  $RUNNER_TEMP/objdiff-cli" \
             | sha256sum --check
           chmod +x "$RUNNER_TEMP/objdiff-cli"
           report=progress/${{ matrix.version }}/report.json
