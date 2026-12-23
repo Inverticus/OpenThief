@@ -20,10 +20,11 @@ include. It was nine files with six conflicting copies of one class.
 | `clean task <ID>` | your functions, their old units, and the command that prints them with strings, callers and callees |
 | `clean asm <addr>` | any function of the game, matched or not, with calls, globals and strings named |
 | `clean field <offset>` | script classes with a member at that offset |
+| `tools/assets/t3props.py table` | the names of the game's properties, for calls that read one by number: the low 16 bits, in decimal (`0x100500` is 1280, HoldArrowTime) |
 | `clean find <addr or name> ...` | what an address, class or name is called now, and in which header |
 | `clean name <plan.json> --task <ID>` | register names with their evidence |
 | `clean check <file.cpp> ...` | compile, and compare every function with the game |
-| `clean submit <ID> <file.cpp> ... [--partial]` | hand over; give all your files each time. It can wait minutes for other agents' edits: run it with a timeout of 600000 |
+| `clean submit <ID> <file.cpp> ... [--partial]` | hand over; give all your files each time. It checks other tasks' files that use your headers, one agent at a time, so it can wait: run it with a timeout of 600000. It says `handed over` when it did |
 | `clean rename <Class::Old> <Class::New> --why "..."` | a better name for a member, in its class, the derived ones and their users; it lists the uses it could not decide. `clean rename <cOld> <cNew>` renames a class and its files |
 | `clean unname <addr> [<name>]` | take back an entry that is on the wrong address |
 

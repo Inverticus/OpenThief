@@ -139,14 +139,15 @@ def atomic_write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f".{path.name}.{uuid.uuid4().hex[:8]}.tmp")
     tmp.write_text(text, encoding="utf-8", newline="\n")
-    for attempt in range(20):
+    for attempt in range(60):
         try:
             os.replace(tmp, path)
             return
-        except PermissionError:  # Windows: a reader has the file open for a moment
-            if attempt == 19:
+        except PermissionError:  # Windows: a reader has the file open for a moment, or many compilers in turn
+            if attempt == 59:
+                tmp.unlink(missing_ok=True)
                 raise
-            time.sleep(0.05)
+            time.sleep(0.05 if attempt < 20 else 0.25)
 
 
 def unlink(path: Path) -> None:

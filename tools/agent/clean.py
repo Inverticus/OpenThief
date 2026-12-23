@@ -28,7 +28,9 @@ to config/<version>/names.txt.
 """
 import argparse
 import collections
+import contextlib
 import hashlib
+import io
 import json
 import os
 import re
@@ -253,6 +255,7 @@ def verifier(p: Project, state: State) -> verify.Verifier:
 
 
 JOBS = int(os.environ.get("T3_JOBS", 4))
+OTHERS_JOBS = max(JOBS, min(16, (os.cpu_count() or 8) // 2))  # for the check only one hand-over runs at a time
 
 
 PART = 30  # functions: more are shared out over processes, since comparing is Python and holds one core
@@ -263,7 +266,7 @@ def check_files(p: Project, v: verify.Verifier, parts: List[Tuple[Path, Tuple[in
     p.by_name, p.by_addr  # noqa: B018 - filled before the threads start
     work = Path(tempfile.mkdtemp(prefix="clean-", dir=p.state_dir("tmp")))
     with ThreadPoolExecutor(min(4, max(1, len(parts)))) as ex:
-        return list(ex.map(lambda x: check_file(p, v, x[0], work / f"{x[0].stem}-{x[1][0]}", x[1]), parts))
+        return list(ex.map(lambda x: check_file(p, v, x[1][0], work / f"{x[0]}-{x[1][0].stem}", x[1][1]), enumerate(parts)))
 
 
 def check_part(job: Tuple[str, List[Tuple[Path, Tuple[int, int]]]]) -> Tuple[List[dict], Dict[int, str]]:
@@ -289,6 +292,7 @@ class Holds:
 
     def __init__(self, p: Project, state: State):
         self.p, self.dir, self.sums = p, state.dir / "holds", {}
+        self.known: Dict[Path, List[Path]] = {}  # what includes() has read: files as they were when this was made
 
     def sum(self, f: Path) -> str:
         if f not in self.sums:
@@ -299,7 +303,7 @@ class Holds:
         return self.dir / (f.resolve().relative_to(self.p.src_dir).as_posix().replace("/", "~") + ".json")
 
     def now(self, f: Path) -> Dict[str, str]:
-        return {x.relative_to(self.p.root).as_posix(): self.sum(x) for x in {f.resolve()} | includes(self.p, f)
+        return {x.relative_to(self.p.root).as_posix(): self.sum(x) for x in {f.resolve()} | includes(self.p, f.resolve(), self.known)
                 if self.p.root in x.parents}
 
     def changed(self, f: Path) -> List[str]:
@@ -309,18 +313,34 @@ class Holds:
     def record(self, f: Path, now: Dict[str, str]) -> None:
         self.dir.mkdir(exist_ok=True)
         atomic_write(self.record_path(f), json.dumps(now, indent=0, sort_keys=True))
+        self.record_path(f).with_suffix(".bad").unlink(missing_ok=True)
+
+    def record_bad(self, f: Path, log: str, registry: dict) -> None:
+        """Why the file does not hold, which stands until it, a header, or the name of an address in `log` changes."""
+        self.dir.mkdir(exist_ok=True)
+        names = {a: registry.get(a, {}).get("names") for a in sorted(set(re.findall(r"0x[0-9A-F]{8}", log)))}
+        atomic_write(self.record_path(f).with_suffix(".bad"),
+                     json.dumps({"files": self.now(f), "names": names, "log": log}, indent=0, sort_keys=True))
+
+    def bad(self, f: Path, registry: dict) -> str:
+        """The log of the file's last check, if that failed and nothing it depends on has changed since."""
+        was = read_json(self.record_path(f).with_suffix(".bad"), None)
+        if not was or was["files"] != self.now(f) or \
+                any(registry.get(a, {}).get("names") != n for a, n in was["names"].items()):
+            return ""
+        return was["log"]
 
 
 def holds(r: dict) -> bool:
     return not r["log"] and not r["problems"] and all(x.match for x in r["results"].values())
 
 
-def run_checks(p: Project, state: State, paths: List[Path]) -> List[dict]:
+def run_checks(p: Project, state: State, paths: List[Path], jobs: int = JOBS) -> List[dict]:
     seen = Holds(p, state)
-    before = {f: seen.now(f) for f in paths if f.is_file()}
+    before = {f: seen.now(f) for f in paths if f.is_file() and p.src_dir in f.resolve().parents}
     size = {f: len(FUNCTION_MARKER.findall(f.read_text(encoding="utf-8"))) if f.is_file() else 0 for f in paths}
     shares = [(f, (i, n)) for f in paths for n in [max(1, -(-size[f] // PART))] for i in range(n)]
-    jobs = min(JOBS, sum(size.values()) // PART)
+    jobs = min(jobs, sum(size.values()) // PART)
     if jobs > 1:
         with ProcessPoolExecutor(jobs) as ex:
             parts = list(ex.map(check_part, [(p.version, shares[i::jobs]) for i in range(jobs)]))
@@ -340,10 +360,11 @@ def run_checks(p: Project, state: State, paths: List[Path]) -> List[dict]:
     results = [whole[f] for f in paths]
     for r, problem in two_places(results):
         r["problems"].append(problem)
-    if not CleanCheck.unregistered:
-        for r in results:
-            if holds(r) and r["file"] in before:
-                seen.record(r["file"], before[r["file"]])
+    unnamed = CleanCheck.unregistered
+    for r in results:
+        if holds(r) and r["file"] in before and not any(
+                a in unnamed or any(b.addr in unnamed for b in res.bindings) for a, res in r["results"].items()):
+            seen.record(r["file"], before[r["file"]])
     return results
 
 
@@ -427,8 +448,18 @@ def cmd_find(p: Project, state: State, args) -> int:
     return 0
 
 
+def said_by_symbols(p: Project, v: verify.Verifier, address: int) -> List[str]:
+    """The names an address has in symbols.txt, without placeholders and what the compiler writes itself."""
+    names = [n for n in v.names_at(address) if not SPECIAL.match(n)]
+    dem = demangle(p, names)
+    got = {qualified_name(n, dem.get(n, "")) for n in names}
+    return sorted(n for n in got if n and not re.search(r"_10[0-9A-Fa-f]{6}\b|\bVirtual\d+$", n)
+                  and not is_placeholder(n.split("::")[-1]))
+
+
 def cmd_name(p: Project, state: State, args) -> int:
     plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
+    v = verifier(p, state)
     said = 0
     with state.lock():
         names = state.names()
@@ -450,7 +481,14 @@ def cmd_name(p: Project, state: State, args) -> int:
                 elif e and norm(name) not in map(norm, e["names"]) and also != "folded":
                     print(f"{key}: already registered as {e['names'][0]} by {e['by']} ({e['why']}); use it, or "
                           f"`clean.py rename` with a better reason")
+                elif e and norm(name) in map(norm, e["names"]):
+                    print(f"{key}: {name} was registered by {e['by']} already, with its evidence ({e['why']}): not changed")
                 else:
+                    if not e:
+                        have = [n for n in said_by_symbols(p, v, int(a, 16)) if norm(n) != norm(name)]
+                        if have:
+                            print(f"{key}: symbols.txt calls it {' / '.join(have)}: clean files that use that name stop "
+                                  f"matching unless you register it too (third item \"folded\")")
                     e = names["symbols"].setdefault(a, {"names": [], "why": why, "by": args.task})
                     if norm(name) not in map(norm, e["names"]):
                         e["names"].append(name)
@@ -458,12 +496,13 @@ def cmd_name(p: Project, state: State, args) -> int:
                     said += 1
             else:
                 e = names["classes"].get(key)
-                if e and e["name"] != name:
-                    print(f"{key}: already named {e['name']} by {e['by']} ({e['why']}); use it")
+                if e:
+                    print(f"{key}: already named {e['name']} by {e['by']} ({e['why']}); " + (
+                        "not changed" if e["name"] == name else "use it"))
                 else:
                     if name in classes and classes[name] != key:
                         print(f"{key}: {name} is also {classes[name]} (recorded: one class with two placeholders)")
-                    names["classes"][key] = e or {"name": name, "why": why, "by": args.task}
+                    names["classes"][key] = {"name": name, "why": why, "by": args.task}
                     classes.setdefault(name, key)
                     said += 1
         state.save(names)
@@ -472,26 +511,53 @@ def cmd_name(p: Project, state: State, args) -> int:
 
 
 def cmd_check(p: Project, state: State, args) -> int:
-    return 0 if report(p, run_checks(p, state, [Path(f) for f in args.files])) else 1
+    return 0 if report(p, run_checks(p, state, list(dict.fromkeys(Path(f).resolve() for f in args.files)))) else 1
 
 
-def includes(p: Project, path: Path, seen: Optional[Set[Path]] = None) -> Set[Path]:
-    seen = set() if seen is None else seen
-    for i in re.findall(r'^\s*#\s*include\s+"([^"]+)"', path.read_text(encoding="utf-8", errors="replace"), re.M):
-        for base in (p.include_dir, path.parent):
-            h = (base / i).resolve()
-            if h.is_file() and h not in seen:
-                seen.add(h)
-                includes(p, h, seen)
-                break
+def includes(p: Project, path: Path, known: Optional[Dict[Path, List[Path]]] = None) -> Set[Path]:
+    """The headers a file includes, and theirs. `known` keeps what each file says for the next call: hundreds of
+    files share the same headers."""
+    known = {} if known is None else known
+    seen: Set[Path] = set()
+    todo = [path]
+    while todo:
+        f = todo.pop()
+        if f not in known:
+            known[f] = []
+            for i in re.findall(r'^\s*#\s*include\s+"([^"]+)"', f.read_text(encoding="utf-8", errors="replace"), re.M):
+                h = next((x for x in ((base / i).resolve() for base in (p.include_dir, f.parent)) if x.is_file()), None)
+                if h is not None:
+                    known[f].append(h)
+        new = [h for h in known[f] if h not in seen]
+        seen.update(new)
+        todo += new
     return seen
+
+
+def broken_now(p: Project, state: State, others: List[Path]) -> Dict[Path, str]:
+    """Those of the files that do not hold, with the log of their check. What failed before, and nobody has touched
+    since, is not compiled again."""
+    seen, registry = Holds(p, state), state.names()["symbols"]
+    changed = [f for f in others if f.is_file() and seen.changed(f)]
+    broken = {f: log for f in changed for log in [seen.bad(f, registry)] if log}
+    todo = [f for f in changed if f not in broken]
+    for r in run_checks(p, state, todo, OTHERS_JOBS) if todo else []:
+        if not holds(r):
+            out = io.StringIO()
+            unnamed, CleanCheck.unregistered = CleanCheck.unregistered, {}
+            with contextlib.redirect_stdout(out):
+                report(p, [r])
+            CleanCheck.unregistered = unnamed
+            broken[r["file"]] = out.getvalue()
+            seen.record_bad(r["file"], out.getvalue(), registry)
+    return broken
 
 
 def cmd_submit(p: Project, state: State, args) -> int:
     task = state.tasks().get(args.id)
     if not task:
         sys.exit(f"no task {args.id}")
-    paths = [Path(f).resolve() for f in args.files]
+    paths = list(dict.fromkeys(Path(f).resolve() for f in args.files))
     for f in paths:
         rel = f.relative_to(p.src_dir).parts
         if len(rel) < 3 or rel[0] != "Game" or rel[1] not in SYSTEMS:
@@ -513,27 +579,37 @@ def cmd_submit(p: Project, state: State, args) -> int:
               + ", ".join(missing[:20]))
         good = False
     if not good:
+        print("NOT handed over: fix the above first")
         return 1
     # the clean files handed over before that use a header of this task's: do they still hold? Another agent may be in
-    # the middle of an edit, so what does not is tried again
-    used = {h for f in paths for h in includes(p, f)}
-    others = [f for f in handed_over(p, state) if f not in paths and used & includes(p, f)]
-    broken: List[dict] = []
-    for wait in (0, 30, 60):
-        time.sleep(wait if broken else 0)
-        seen = Holds(p, state)
-        others = [f for f in others if f.is_file() and seen.changed(f)]
-        why = {f: seen.changed(f) for f in others}
-        broken = [r for r in run_checks(p, state, others) if not holds(r)] if others else []
-        if not broken:
+    # the middle of an edit, so what does not is tried again once it changed
+    known: Dict[Path, List[Path]] = {}
+    used = {h for f in paths for h in includes(p, f, known)}
+    others = [f for f in handed_over(p, state) if f not in paths and used & includes(p, f, known)]
+    broken: Dict[Path, str] = {}
+    for wait in (0, 20, 40):
+        time.sleep(wait)
+        # one hand-over at a time, with more processes: the next one finds these files checked
+        with Lock(state.dir / "others.lock", stale=1200, wait=1500):
+            before, broken = broken, broken_now(p, state, others)
+        if not broken or args.not_mine or broken == before:  # the last: nobody is working on it
             break
     if broken:
+        registry, seen = state.names()["symbols"], Holds(p, state)
         print(f"{len(broken)} files handed over before do not hold any more:")
-        report(p, broken)
-        for r in broken:
-            print(f"{r['file'].name}: changed since it last did: {', '.join(why[r['file']])}")
+        yours: Set[str] = set()
+        for f, log in broken.items():
+            print(log.rstrip())
+            print(f"{f.name}: changed since it last did: {', '.join(seen.changed(f)) or 'only registered names'}")
+            yours |= {a for x in re.findall(r"0x[0-9A-F]{8} is registered as .*|is registered for .*", log)
+                      for a in re.findall(r"0x[0-9A-F]{8}", x) if registry.get(a, {}).get("by") == args.id}
+        if yours:
+            print(f"NOT handed over: your names for {', '.join(sorted(yours))} caused this. Take them back "
+                  f"(`clean.py unname`), or add the name those files use as \"folded\" if both are right.")
+            return 1
         if not args.not_mine:
-            print("Fix what your edits caused. If none of these changes is yours, run this again with --not-mine.")
+            print("NOT handed over: fix what your edits caused. If none of these changes is yours, run this again with "
+                  "--not-mine.")
             return 1
     record = {"task": args.id, "at": time.time(), "left": sorted(left), "files": {}, "placeholders": 0}
     for r in results:
@@ -711,7 +787,8 @@ def cmd_rename(p: Project, state: State, args) -> int:
             print(f"the registered name moved to {to}: move its declaration and its uses yourself")
             out = texts
         elif owner:
-            out, unsure = rename_member(texts, owner, old, new, lambda f: includes(p, f))
+            known: Dict[Path, List[Path]] = {}
+            out, unsure = rename_member(texts, owner, old, new, lambda f: includes(p, f, known))
         else:
             guard = (f"_{old.upper()}_H", f"_{new.upper()}_H")
             out = {f: re.sub(rf"\b{re.escape(old)}\b", new, t).replace(*guard) for f, t in texts.items()}
@@ -957,7 +1034,7 @@ def new_symbols(p: Project, state: State, results: List[dict]) -> str:
         if "type:alias" not in m.group(4):
             primary.setdefault(a, i)
     for a, i in primary.items():  # an exception handler goes by its function's name, once that is known
-        handler = next((n for n in sorted(have[a]) if n.startswith("__ehhandler$")), None)
+        handler = next((n for n in sorted(have[a] | set(more.get(a, {}))) if n.startswith("__ehhandler$")), None)
         if handler and lines[i].startswith("FUN_"):
             own.setdefault(a, handler)
     inserts: Dict[int, List[str]] = collections.defaultdict(list)
