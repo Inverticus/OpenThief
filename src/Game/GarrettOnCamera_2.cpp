@@ -1,6 +1,7 @@
 // Game/GarrettOnCamera_2.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Engine/EngineClasses.h"
 #include "Game/Class_10991FF0.h"
@@ -13,19 +14,9 @@ class Class_10970890;
 class Class_1098E330 : public AActor
 {
 public:
-    virtual void Virtual93();
-    virtual void Virtual94();
-    virtual void Virtual95();
-    virtual void Virtual96();
-    virtual void Virtual97();
-    virtual void Virtual98();
-    virtual void Virtual99();
-    virtual void Virtual100();
+    UNKNOWN_VIRTUALS(93, 8);
     virtual bool Virtual101();
-    virtual void Virtual102();
-    virtual void Virtual103();
-    virtual void Virtual104();
-    virtual int Virtual105();
+    UNKNOWN_VIRTUALS(102, 4);
 
     int GetPropertyValue(int Id, int* Out);
     Class_10970890* FUN_10991eb0();

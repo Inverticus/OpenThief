@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E6CE78_H
 #define GAME_CLASS_10E6CE78_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10EB766C.h"
 
 // The vtable this class's constructor installs.
@@ -11,12 +12,7 @@ extern void* DAT_10e6ce78[];
 class Class_10E6CE78 : public Class_10EB766C
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(0, 6);
     virtual bool IsTimePaused(int p1, int p2);
 
     // Stores this class's vtable pointer in the first word.

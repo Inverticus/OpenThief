@@ -2,6 +2,8 @@
 // Declarations above the functions belong in include/ once they settle.
 
 // Ion Storm's placement new and its delete (0x10905C10; the delete folded into ::operator delete).
+#include "Core/VTable.h"
+
 void* operator new(unsigned int Size, const int& Tag, int A, int B, int C, int D);
 
 void operator delete(void* Ptr, const int& Tag, int A, int B, int C, int D);
@@ -19,15 +21,7 @@ public:
 class Class_10E4CCD0
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
+    UNKNOWN_VIRTUALS(0, 9);
     virtual Class_10BCEC00* FUN_10b97ce0(Struct_10B98E00* A, int B, int C, void* D, int E, int F);
 };
 

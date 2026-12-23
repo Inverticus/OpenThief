@@ -1,6 +1,7 @@
 // Game/Class_10E4A668_5.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/IDirect3DDevice8.h"
 #include "Game/Class_10936A40.h"
 #include "Game/Info_10952690.h"
@@ -14,19 +15,10 @@ extern cD3DStateCache* DAT_10f31be0;
 class Class_10E4A668
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
+    UNKNOWN_VIRTUALS(0, 8);
     virtual void Virtual8();
     virtual void Virtual9(int A, int B);
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
+    UNKNOWN_VIRTUALS(10, 3);
     virtual void FUN_109427a0(float A, float B, float C, int D, bool Flag);
 
     char Unknown04[0xEC];

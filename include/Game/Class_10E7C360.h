@@ -3,15 +3,13 @@
 #ifndef GAME_CLASS_10E7C360_H
 #define GAME_CLASS_10E7C360_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10978090.h"
 
 class Class_10E7C360 : public Class_10978090
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
+    UNKNOWN_VIRTUALS(0, 4);
     virtual bool FUN_10b35630(int p1);
     virtual int FUN_10b35640(int A, int B);
     Class_10E7C360();

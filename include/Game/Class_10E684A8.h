@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E684A8_H
 #define GAME_CLASS_10E684A8_H
 
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Game/cString.h"
 #include "Game/Class_1090C880.h"
@@ -12,43 +13,9 @@ class Class_10E684A8 : public Class_10A52BE0
 {
 public:
     virtual void FUN_10a55020(bool Param);
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
+    UNKNOWN_VIRTUALS(18, 4);
     virtual void SetLocation(FVector* A);
-    virtual void Virtual23();
-    virtual void Virtual24();
-    virtual void Virtual25();
-    virtual void Virtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
-    virtual void Virtual29();
-    virtual void Virtual30();
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
-    virtual void Virtual34();
-    virtual void Virtual35();
-    virtual void Virtual36();
-    virtual void Virtual37();
-    virtual void Virtual38();
-    virtual void Virtual39();
-    virtual void Virtual40();
-    virtual void Virtual41();
-    virtual void Virtual42();
-    virtual void Virtual43();
-    virtual void Virtual44();
-    virtual void Virtual45();
-    virtual void Virtual46();
-    virtual void Virtual47();
-    virtual void Virtual48();
-    virtual void Virtual49();
-    virtual void Virtual50();
-    virtual void Virtual51();
-    virtual void Virtual52();
-    virtual void Virtual53();
-    virtual bool Virtual54();
+    UNKNOWN_VIRTUALS(23, 32);
 
     void SetNameByIndex(int A);
     Class_10E684A8();

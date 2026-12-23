@@ -1,6 +1,8 @@
 // Game/Class_10E5B2C0_34.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
+
 struct Struct_10A52490
 {
     float Unknown00;
@@ -20,39 +22,11 @@ extern WindowManager* GWindowManager;
 class Class_10E5B2C0
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(0, 6);
     virtual void Virtual6(Struct_10A52490* Out);
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
+    UNKNOWN_VIRTUALS(7, 4);
     virtual Struct_10A52490* FUN_10a52490(Struct_10A52490* Out);
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-    virtual void Virtual25();
-    virtual void Virtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
-    virtual void Virtual29();
-    virtual void Virtual30();
-    virtual void Virtual31();
-    virtual void Virtual32();
+    UNKNOWN_VIRTUALS(12, 21);
     virtual Struct_10A52490* Virtual33();
 };
 

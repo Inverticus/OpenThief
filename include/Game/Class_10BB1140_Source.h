@@ -3,14 +3,14 @@
 #ifndef GAME_CLASS_10BB1140_SOURCE_H
 #define GAME_CLASS_10BB1140_SOURCE_H
 
+#include "Core/VTable.h"
+
 class Class_10C3D3B0;
 
 class Class_10BB1140_Source
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual int Virtual3();
     virtual Class_10C3D3B0* Virtual4(int A);
 };

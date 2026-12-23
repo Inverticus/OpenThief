@@ -2,6 +2,7 @@
 // Declarations above the functions belong in include/ once they settle.
 
 // Declarations first
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Game/cActorManager.h"
 #include "Game/Class_10971570.h"
@@ -31,19 +32,9 @@ class Class_10E6BA00 : public cActorManager
 {
 public:
     virtual void HandleEvent(int Type, int A, int B, int C);
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
+    UNKNOWN_VIRTUALS(2, 6);
     virtual void FUN_10a6fc90(AActor* A, Object_10A6FC90_B* B, Object_10A6FC90_C* C);
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
+    UNKNOWN_VIRTUALS(9, 6);
     virtual void Virtual15(int A, int B, int C);
 
     void FUN_10a6e760(int A);

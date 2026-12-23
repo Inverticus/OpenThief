@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E81668_H
 #define GAME_CLASS_10E81668_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10E7E4E0.h"
 
 struct Struct_10B53A00;
@@ -12,9 +13,7 @@ extern void* DAT_10e81668[];
 class Class_10E81668 : public Class_10E7E4E0
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void FUN_10b4fa70(Struct_10B53A00* A);
 
     void ReleaseItem(Struct_10B53A00* P);

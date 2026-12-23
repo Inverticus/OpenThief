@@ -1,6 +1,7 @@
 // Game/cTriggerSoundSchemaParam_3.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/Class_10905A90_Member.h"
 #include "Game/Class_10E6BF84.h"
 #include "Game/Class_1090A780.h"
@@ -18,11 +19,7 @@ class Class_10A8AEE0_Unknown00
 public:
     virtual void Virtual0();
     virtual void Virtual1(Class_10A036A0* A);
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(2, 5);
     virtual bool Virtual7(Class_10A036A0* A);
 };
 

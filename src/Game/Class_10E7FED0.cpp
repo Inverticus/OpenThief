@@ -1,6 +1,7 @@
 // Game/Class_10E7FED0.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/Config.h"
 
 class Class_10AF7F80
@@ -13,9 +14,7 @@ class Window
 {
 public:
     virtual ~Window();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
+    UNKNOWN_VIRTUALS(1, 3);
     virtual void LoadConfig(Class_10AF7F80* File, Class_10AF7F80* Section);
 
     char Unknown04[0x114];

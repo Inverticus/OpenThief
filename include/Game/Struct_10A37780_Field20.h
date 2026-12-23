@@ -3,14 +3,14 @@
 #ifndef GAME_STRUCT_10A37780_FIELD20_H
 #define GAME_STRUCT_10A37780_FIELD20_H
 
+#include "Core/VTable.h"
+
 class FArchive;
 
 struct Struct_10A37780_Field20
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void Virtual3();
     virtual void Virtual4();
     virtual void Virtual5(FArchive& Ar);

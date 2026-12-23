@@ -1,5 +1,6 @@
 // Game/State_PlayingPossum_3.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/TimeManager.h"
 
 class Class_10BC4BF0
@@ -20,27 +21,7 @@ class State_PlayingPossum : public cTacticMoveToPoint
 {
 public:
     virtual void FUN_10bce970();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
+    UNKNOWN_VIRTUALS(2, 21);
     virtual void FUN_10bcecd0(int A, int B, int C, int D, int E);
 
     char Unknown04[0x3C];

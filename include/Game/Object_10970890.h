@@ -3,6 +3,8 @@
 #ifndef GAME_OBJECT_10970890_H
 #define GAME_OBJECT_10970890_H
 
+#include "Core/VTable.h"
+
 class cString;
 
 class Object_10970890
@@ -17,41 +19,13 @@ public:
     virtual void Virtual6();
     virtual void Virtual7();
     virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
+    UNKNOWN_VIRTUALS(9, 12);
     virtual int Virtual21();
     virtual cString& Virtual22(int Index);
     virtual int Virtual23(int Param);
-    virtual void Virtual24();
-    virtual void Virtual25();
-    virtual void Virtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
-    virtual void Virtual29();
-    virtual void Virtual30();
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
-    virtual void Virtual34();
-    virtual void Virtual35();
-    virtual void Virtual36();
-    virtual void Virtual37();
+    UNKNOWN_VIRTUALS(24, 14);
     virtual void Virtual38();
-    virtual void Virtual39();
-    virtual void Virtual40();
-    virtual void Virtual41();
-    virtual void Virtual42();
-    virtual void Virtual43();
+    UNKNOWN_VIRTUALS(39, 5);
     virtual bool Virtual44(int A);
 };
 

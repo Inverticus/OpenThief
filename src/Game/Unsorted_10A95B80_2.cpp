@@ -1,17 +1,13 @@
 // Game/Unsorted_10A95B80_2.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/TimeManager.h"
 
 class Class_10A95B80_C
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(0, 6);
     virtual int Virtual6(int A);
 };
 

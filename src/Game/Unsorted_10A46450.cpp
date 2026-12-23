@@ -1,6 +1,7 @@
 // Game/Unsorted_10A46450.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 #include <math.h>
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Game/Class_10905A90_Member.h"
 #include "Game/Class_10A46450.h"
@@ -32,12 +33,7 @@ struct Struct_10A46450
 class Class_10A46450_Member
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(0, 6);
     virtual Struct_10A46450* Virtual6();
 };
 

@@ -1,5 +1,6 @@
 // Game/Unsorted_10C62D30_2.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_10C639E0.h"
 #include "Game/Class_10C639E0_Member.h"
 #include "Game/Class_10C63A00.h"
@@ -10,9 +11,7 @@ extern int DAT_10ff711c;
 
 class cTagVocabulary {
 public:
-    virtual void Virtual0() = 0;
-    virtual void Virtual1() = 0;
-    virtual void Virtual2() = 0;
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void Virtual3(int p1) = 0;
     virtual void FlushPending();
 };

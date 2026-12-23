@@ -1,6 +1,7 @@
 // Game/Unsorted_10AAE8B0.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/Class_10E6C470.h"
 
 extern "C" void* memset(void* Dst, int Val, unsigned Count);
@@ -8,11 +9,7 @@ extern "C" void* memset(void* Dst, int Val, unsigned Count);
 class Class_10AAE8B0_Unknown820
 {
 public:
-    virtual int __stdcall Virtual0();
-    virtual int __stdcall Virtual1();
-    virtual int __stdcall Virtual2();
-    virtual int __stdcall Virtual3();
-    virtual int __stdcall Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
     virtual int __stdcall Virtual5(void* Buf, int Size);
     virtual int __stdcall Virtual6(void* Buf, int Size);
     virtual int __stdcall Virtual7(int A, int B);
@@ -23,11 +20,7 @@ public:
 class Class_10AAE8B0_Unknown824
 {
 public:
-    virtual int __stdcall Virtual0();
-    virtual int __stdcall Virtual1();
-    virtual int __stdcall Virtual2();
-    virtual int __stdcall Virtual3();
-    virtual int __stdcall Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
     virtual int __stdcall Virtual5(void* Buf, int Size);
     virtual int __stdcall Virtual6(void* Buf, int Size);
     virtual int __stdcall Virtual7(int A, int B);

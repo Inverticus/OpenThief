@@ -2,6 +2,7 @@
 // Declarations above the functions belong in include/ once they settle.
 
 #include <string.h>
+#include "Core/VTable.h"
 #include "Game/cString.h"
 #include "Game/Class_10AB37C0.h"
 
@@ -21,9 +22,7 @@ public:
 class Class_10BB3730_Param2
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual int Virtual3();
     virtual Class_10AB37C0* Virtual4(int A);
 };

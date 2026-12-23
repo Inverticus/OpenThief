@@ -1,6 +1,7 @@
 // Game/Class_10E4AB88_8.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/IDirect3DDevice8.h"
 #include "Game/Class_10936A40.h"
 #include "Game/Info_10952690.h"
@@ -32,10 +33,7 @@ class Class_10E4AB88
 public:
     virtual void Virtual0();
     virtual void FUN_1094dff0(int A);
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(2, 4);
     virtual int GetCount();
     virtual int GetItem(int Index);
     virtual void FUN_1094e050();
@@ -44,19 +42,7 @@ public:
     virtual void FUN_1094e9f0(int p1, int p2);
     virtual void FUN_1094eab0();
     virtual void FUN_1094ea10(float A, float B, float C, int D, bool Flag);
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-    virtual void Virtual25();
-    virtual void Virtual26();
+    UNKNOWN_VIRTUALS(14, 13);
     virtual void CollectValues(cIntArray* Out, int Param);
     virtual void FUN_1094eea0(int Param);
 

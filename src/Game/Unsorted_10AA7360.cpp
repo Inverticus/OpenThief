@@ -1,5 +1,6 @@
 // Game/Unsorted_10AA7360.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/cString.h"
 #include "Game/Class_10B1D660.h"
 #include "Game/Class_10AA7530.h"
@@ -45,9 +46,7 @@ class Struct_10AA3520_Unknown78;
 struct Struct_10AA3520
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual cString Virtual3(const cString& Key);
 
     Class_10B1D660* GetUnknown0C() { return Unknown0C; }

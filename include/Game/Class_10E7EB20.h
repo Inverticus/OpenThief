@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E7EB20_H
 #define GAME_CLASS_10E7EB20_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10B3AE70.h"
 
 class AGarrett;
@@ -11,10 +12,7 @@ class Class_10E7EB20 : public Class_10B3AE70
 {
 public:
     virtual void Enter(AGarrett* Garrett);
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual int Virtual4();
+    UNKNOWN_VIRTUALS(1, 4);
     virtual void Virtual5();
     virtual void Virtual6();
     virtual void Virtual7();

@@ -1,6 +1,7 @@
 // Game/Class_10E98F48_4.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "AICore/AICoreClasses.h"
 #include "Game/FArchive.h"
 #include "Game/Object_10BFBD00.h"
@@ -14,9 +15,7 @@ class Class_10E98F48 : public Class_10E98D08
 {
 public:
     virtual void FUN_10c1b640(FArchive& Ar);
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
+    UNKNOWN_VIRTUALS(11, 3);
     virtual bool FUN_10c1b600();
 
     APawn* FUN_10c1b580();

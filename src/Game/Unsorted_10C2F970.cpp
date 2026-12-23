@@ -1,6 +1,7 @@
 // Game/Unsorted_10C2F970.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Game/Class_10C2F970.h"
 #include "Game/Class_10C30640.h"
@@ -16,14 +17,7 @@ struct Struct_10C30640;
 class Class_10C7D570_Member
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
+    UNKNOWN_VIRTUALS(0, 8);
     virtual Struct_10C30640* Virtual8();
 };
 
@@ -46,14 +40,7 @@ extern float DAT_10eafbdc;
 class cMotionControllerAnim
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
+    UNKNOWN_VIRTUALS(0, 8);
     virtual bool LocomotionCommandQueue(void* A);
 
     void FUN_10c32970(void* A, int B);

@@ -3,24 +3,18 @@
 #ifndef GAME_CLASS_10E70020_H
 #define GAME_CLASS_10E70020_H
 
+#include "Core/VTable.h"
 #include "Game/cActorManager.h"
 
 class Class_10E70020 : public cActorManager
 {
 public:
     virtual void HandleEvent(int Code, int A, int B, int C);
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(1, 4);
     virtual void Virtual5(int A, int B, int C, int D);
     virtual void Virtual6();
     virtual void Virtual7(int A);
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
+    UNKNOWN_VIRTUALS(8, 5);
     virtual int FUN_10acc350(int A, int B, float C);
 
     ~Class_10E70020();

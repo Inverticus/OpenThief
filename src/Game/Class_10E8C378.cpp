@@ -1,5 +1,6 @@
 // Game/Class_10E8C378.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_10905A90_Member.h"
 #include "Game/Class_1090A780.h"
 #include "Game/cString.h"
@@ -18,17 +19,9 @@ public:
     virtual void Virtual0();
     virtual void Virtual1();
     virtual int FUN_10c12df0(int A, Class_10E8C378* B);
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(3, 4);
     virtual int FUN_10c130b0();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
+    UNKNOWN_VIRTUALS(8, 6);
     virtual int Virtual14();
 
     cString Unknown04;

@@ -1,14 +1,12 @@
 // Game/MC_Follow.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
+
 class MC_Follow
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
     virtual int GetStateFromFlags();
 
     char Unknown04[0x14];

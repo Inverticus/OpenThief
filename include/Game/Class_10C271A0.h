@@ -3,6 +3,8 @@
 #ifndef GAME_CLASS_10C271A0_H
 #define GAME_CLASS_10C271A0_H
 
+#include "Core/VTable.h"
+
 class FArchive;
 
 class Class_10C271A0
@@ -15,9 +17,7 @@ public:
     virtual void Virtual4();
     virtual void Virtual5();
     virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
+    UNKNOWN_VIRTUALS(7, 3);
 
     void FUN_10c271a0(FArchive& Ar);
 };

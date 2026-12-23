@@ -3,6 +3,8 @@
 #ifndef GAME_CLASS_10B3B220_UNKNOWN0B0_H
 #define GAME_CLASS_10B3B220_UNKNOWN0B0_H
 
+#include "Core/VTable.h"
+
 class Class_10B3B220_Item;
 
 class Class_10B3B220_Unknown0B0
@@ -11,9 +13,7 @@ public:
     virtual void Virtual0();
     virtual void Virtual1();
     virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(3, 3);
     virtual Class_10B3B220_Item* Virtual6();
 };
 

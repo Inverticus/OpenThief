@@ -3,6 +3,8 @@
 #ifndef GAME_CLASS_10E9BB8C_H
 #define GAME_CLASS_10E9BB8C_H
 
+#include "Core/VTable.h"
+
 typedef struct _iobuf FILE;
 
 class Class_10E9BB8C
@@ -15,9 +17,7 @@ public:
     virtual int FUN_10c49030();
     virtual int Virtual5();
     virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
+    UNKNOWN_VIRTUALS(7, 3);
     virtual Class_10E9BB8C* FUN_10c48f00(char* Buffer, size_t Size);
     virtual void Virtual11();
     virtual void FUN_10c49f50(int A);

@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E6BA00_H
 #define GAME_CLASS_10E6BA00_H
 
+#include "Core/VTable.h"
 #include "Game/cActorManager.h"
 
 class Class_10E6BA00 : public cActorManager
@@ -17,11 +18,7 @@ public:
     virtual void Virtual7();
     virtual void Virtual8();
     virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
+    UNKNOWN_VIRTUALS(10, 5);
     virtual void Virtual15(int A, int B, int C);
 };
 

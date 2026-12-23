@@ -3,17 +3,15 @@
 #ifndef GAME_CD3DDYNAMICVERTEXBUFFER_H
 #define GAME_CD3DDYNAMICVERTEXBUFFER_H
 
+#include "Core/VTable.h"
+
 class cD3DDynamicVertexBuffer
 {
 public:
     virtual void Virtual0();
     virtual void Virtual1();
     virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
+    UNKNOWN_VIRTUALS(3, 5);
     virtual int SetStreamSource(int A);
     cD3DDynamicVertexBuffer(int Owner, int A, int B);
 

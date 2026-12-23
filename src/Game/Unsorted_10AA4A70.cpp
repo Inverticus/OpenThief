@@ -1,6 +1,7 @@
 // Game/Unsorted_10AA4A70.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Game/Class_10B0D530.h"
 #include "Game/Class_10970890.h"
@@ -76,37 +77,14 @@ public:
 class Class_10AA4AF0_UnknownB4
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
+    UNKNOWN_VIRTUALS(0, 12);
     virtual void Virtual12();
 };
 
 class Class_1098E330 : public AActor
 {
 public:
-    virtual void Virtual93();
-    virtual void Virtual94();
-    virtual void Virtual95();
-    virtual void Virtual96();
-    virtual void Virtual97();
-    virtual void Virtual98();
-    virtual void Virtual99();
-    virtual void Virtual100();
-    virtual void Virtual101();
-    virtual void Virtual102();
-    virtual void Virtual103();
-    virtual void Virtual104();
-    virtual int Virtual105();
+    UNKNOWN_VIRTUALS(93, 13);
 
     int GetPropertyValue(int Id, int* Out);
     Class_10970890* FUN_10991eb0();
@@ -133,44 +111,9 @@ public:
 class Object_10970890
 {
 public:
-    virtual int Virtual0();
-    virtual int Virtual1();
-    virtual int Virtual2();
-    virtual int Virtual3();
-    virtual int Virtual4();
-    virtual int Virtual5();
-    virtual int Virtual6();
-    virtual int Virtual7();
-    virtual int Virtual8();
-    virtual int Virtual9();
-    virtual int Virtual10();
-    virtual int Virtual11();
+    UNKNOWN_VIRTUALS(0, 12);
     virtual int Virtual12();
-    virtual int Virtual13();
-    virtual int Virtual14();
-    virtual int Virtual15();
-    virtual int Virtual16();
-    virtual int Virtual17();
-    virtual int Virtual18();
-    virtual int Virtual19();
-    virtual int Virtual20();
-    virtual int Virtual21();
-    virtual int Virtual22();
-    virtual int Virtual23();
-    virtual int Virtual24();
-    virtual int Virtual25();
-    virtual int Virtual26();
-    virtual int Virtual27();
-    virtual int Virtual28();
-    virtual int Virtual29();
-    virtual int Virtual30();
-    virtual int Virtual31();
-    virtual int Virtual32();
-    virtual int Virtual33();
-    virtual int Virtual34();
-    virtual int Virtual35();
-    virtual int Virtual36();
-    virtual int Virtual37();
+    UNKNOWN_VIRTUALS(13, 25);
     virtual int Virtual38(int A);
 };
 
@@ -178,56 +121,11 @@ public:
 class IDirect3DDevice8
 {
 public:
-    virtual int __stdcall Virtual0();
-    virtual int __stdcall Virtual1();
-    virtual int __stdcall Virtual2();
-    virtual int __stdcall Virtual3();
-    virtual int __stdcall Virtual4();
-    virtual int __stdcall Virtual5();
-    virtual int __stdcall Virtual6();
-    virtual int __stdcall Virtual7();
-    virtual int __stdcall Virtual8();
-    virtual int __stdcall Virtual9();
-    virtual int __stdcall Virtual10();
-    virtual int __stdcall Virtual11();
+    UNKNOWN_VIRTUALS(0, 12);
     virtual int __stdcall Virtual12();
-    virtual int __stdcall Virtual13();
-    virtual int __stdcall Virtual14();
-    virtual int __stdcall Virtual15();
-    virtual int __stdcall Virtual16();
-    virtual int __stdcall Virtual17();
-    virtual int __stdcall Virtual18();
-    virtual int __stdcall Virtual19();
-    virtual int __stdcall Virtual20();
-    virtual int __stdcall Virtual21();
-    virtual int __stdcall Virtual22();
-    virtual int __stdcall Virtual23();
-    virtual int __stdcall Virtual24();
-    virtual int __stdcall Virtual25();
-    virtual int __stdcall Virtual26();
-    virtual int __stdcall Virtual27();
-    virtual int __stdcall Virtual28();
-    virtual int __stdcall Virtual29();
-    virtual int __stdcall Virtual30();
-    virtual int __stdcall Virtual31();
-    virtual int __stdcall Virtual32();
-    virtual int __stdcall Virtual33();
-    virtual int __stdcall Virtual34();
-    virtual int __stdcall Virtual35();
-    virtual int __stdcall Virtual36();
-    virtual int __stdcall Virtual37();
+    UNKNOWN_VIRTUALS(13, 25);
     virtual int __stdcall Virtual38();
-    virtual int __stdcall Virtual39();
-    virtual int __stdcall Virtual40();
-    virtual int __stdcall Virtual41();
-    virtual int __stdcall Virtual42();
-    virtual int __stdcall Virtual43();
-    virtual int __stdcall Virtual44();
-    virtual int __stdcall Virtual45();
-    virtual int __stdcall Virtual46();
-    virtual int __stdcall Virtual47();
-    virtual int __stdcall Virtual48();
-    virtual int __stdcall Virtual49();
+    UNKNOWN_VIRTUALS(39, 11);
     virtual int __stdcall Virtual50(int A, int B);
 };
 
@@ -238,9 +136,7 @@ extern cD3DStateCache* DAT_10f31be0;
 class Class_10E6D52C
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void FUN_10aa4af0();
 
     char Pad04[0x4];

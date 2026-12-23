@@ -1,6 +1,7 @@
 // Game/Unsorted_10925130.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/cRenderTargetState.h"
 #include "Game/Class_109251C0.h"
 #include "Game/Class_109242E0.h"
@@ -18,9 +19,7 @@ extern Class_109242E0* DAT_10f319a0;
 class Class_109251C0_Item
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void Virtual3(int Value);
 
     char Unknown04[0x38];

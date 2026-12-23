@@ -3,6 +3,8 @@
 #ifndef GAME_CLASS_10E8984C_H
 #define GAME_CLASS_10E8984C_H
 
+#include "Core/VTable.h"
+
 class Class_10B90750_Arg1;
 
 class Class_10E8984C
@@ -10,12 +12,7 @@ class Class_10E8984C
 public:
     Class_10E8984C();
 
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(0, 6);
     virtual void FUN_10b925e0(Class_10B90750_Arg1* A, int B, int C);
 
     void FUN_10b90580(Class_10B90750_Arg1* A, int B, int C);

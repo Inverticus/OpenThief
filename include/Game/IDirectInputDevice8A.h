@@ -3,6 +3,8 @@
 #ifndef GAME_IDIRECTINPUTDEVICE8A_H
 #define GAME_IDIRECTINPUTDEVICE8A_H
 
+#include "Core/VTable.h"
+
 struct DIDEVCAPS;
 struct DIDEVICEOBJECTINSTANCEA;
 class Window;
@@ -15,9 +17,7 @@ public:
     virtual int __stdcall Virtual2();
     virtual int __stdcall GetCapabilities(DIDEVCAPS* Caps);
     virtual int __stdcall EnumObjects(int (__stdcall* Callback)(const DIDEVICEOBJECTINSTANCEA*, void*), void* Ref, unsigned long Flags);
-    virtual int __stdcall Virtual5();
-    virtual int __stdcall Virtual6();
-    virtual int __stdcall Virtual7();
+    UNKNOWN_VIRTUALS(5, 3);
     virtual int __stdcall Virtual8();
     virtual int __stdcall Virtual9();
     virtual int __stdcall Virtual10();

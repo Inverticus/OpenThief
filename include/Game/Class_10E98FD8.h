@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E98FD8_H
 #define GAME_CLASS_10E98FD8_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10E98D08.h"
 
 class FArchive;
@@ -15,15 +16,7 @@ public:
     virtual bool FUN_10c1ade0(FVector* Out, int Unused);
     virtual void Virtual2();
     virtual bool FUN_10c1b750(Class_10E98FD8* A);
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
+    UNKNOWN_VIRTUALS(4, 9);
     virtual void FUN_10c1adc0(void* p1);
     Class_10E98FD8* FUN_10c1bfb0(int A, int B, int C, int D, float E, float F, float G);
 

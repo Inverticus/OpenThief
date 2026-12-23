@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E888E4_H
 #define GAME_CLASS_10E888E4_H
 
+#include "Core/VTable.h"
 #include "Core/Core.h"
 
 // The vptr at +0x00 is the class's own vtable (set by Init).
@@ -11,9 +12,7 @@ class Class_10E888E4
 public:
     virtual void Virtual0();
     virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(2, 3);
     virtual void FUN_10b7a320(int A);
 
     Class_10E888E4* Init();

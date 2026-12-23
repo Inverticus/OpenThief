@@ -1,6 +1,7 @@
 // Game/Unsorted_10B8D030.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Core/Core.h"
 
 // The greater of the two, as a reference to the one that is greater.
@@ -13,10 +14,7 @@ inline const float& GreaterOf(const float& A, const float& B)
 class Class_10B8D030_Unknown20
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
+    UNKNOWN_VIRTUALS(0, 4);
     virtual void Virtual4(FVector* Min, FVector* Max);
 
     char Unknown04[0x4];

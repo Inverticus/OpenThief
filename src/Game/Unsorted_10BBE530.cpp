@@ -1,6 +1,7 @@
 // Game/Unsorted_10BBE530.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Engine/EngineClasses.h"
 #include "Game/Struct_10AA3520.h"
 
@@ -9,9 +10,7 @@ extern Struct_10AA3520* DAT_10f35dec;
 class Class_10B21560 : public UObject
 {
 public:
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
+    UNKNOWN_VIRTUALS(31, 3);
     virtual int Virtual34();
 };
 

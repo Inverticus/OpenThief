@@ -1,6 +1,7 @@
 // Game/Unsorted_10A7EAD0.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/Class_10AAF570.h"
 
 // Core.h's FArray and FString, copied whole so that FString can carry the
@@ -99,40 +100,11 @@ class Class_10A7EC70_Script;
 class Class_10A7EC70_Self
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
+    UNKNOWN_VIRTUALS(0, 16);
     virtual void Virtual16();
     virtual void Virtual17();
     virtual Class_10A7EC70_Script* Virtual18(Class_10B88900_Arg1* A);
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-    virtual void Virtual25();
-    virtual void Virtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
-    virtual void Virtual29();
-    virtual void Virtual30();
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
+    UNKNOWN_VIRTUALS(19, 15);
     virtual int Virtual34();
 };
 
@@ -140,22 +112,7 @@ public:
 class Class_10A7EC70_Script
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
+    UNKNOWN_VIRTUALS(0, 16);
     virtual void Virtual16(int A, void* B);
 };
 

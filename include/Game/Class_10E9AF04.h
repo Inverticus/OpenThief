@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E9AF04_H
 #define GAME_CLASS_10E9AF04_H
 
+#include "Core/VTable.h"
 #include "Game/MC_Follow.h"
 
 class Object_10BCE8D0;
@@ -12,14 +13,7 @@ class Class_10E9AF04 : public MC_Follow
 public:
     virtual void Virtual0();
     virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
+    UNKNOWN_VIRTUALS(2, 8);
     virtual void Serialize(Object_10BCE8D0* A);
 
     void FUN_10c372e0(Object_10BCE8D0* A);

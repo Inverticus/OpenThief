@@ -3,6 +3,8 @@
 #ifndef GAME_CTAGVOCABULARY_H
 #define GAME_CTAGVOCABULARY_H
 
+#include "Core/VTable.h"
+
 #include <string>
 
 struct Struct_10C62D90;
@@ -10,9 +12,7 @@ struct Struct_10C62D90;
 class cTagVocabulary
 {
 public:
-    virtual void Virtual0() = 0;
-    virtual void Virtual1() = 0;
-    virtual void Virtual2() = 0;
+    UNKNOWN_VIRTUALS(0, 3);
     virtual int* GetSlot(int Index);
     virtual void FlushPending();
     virtual void Virtual5();

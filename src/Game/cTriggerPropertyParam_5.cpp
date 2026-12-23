@@ -1,6 +1,7 @@
 // Game/cTriggerPropertyParam_5.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Game/Class_10905A90_Member.h"
 #include "Game/Class_10B0D530.h"
@@ -113,10 +114,7 @@ class cTriggerPropertyParam
 {
 public:
     virtual ~cTriggerPropertyParam() {}
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(1, 4);
     virtual void FUN_10a8a0e0();
     virtual void FUN_10a8a340();
 

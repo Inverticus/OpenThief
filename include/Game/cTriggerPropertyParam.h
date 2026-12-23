@@ -3,16 +3,14 @@
 #ifndef GAME_CTRIGGERPROPERTYPARAM_H
 #define GAME_CTRIGGERPROPERTYPARAM_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10E6BF84.h"
 
 class cTriggerPropertyParam : public Class_10E6BF84
 {
 public:
     virtual ~cTriggerPropertyParam();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(1, 4);
     virtual void Virtual5();
     virtual void Virtual6();
     virtual int IsDone();

@@ -1,6 +1,7 @@
 // Game/Unsorted_10A9C510.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Core/CoreClasses.h"
 
@@ -25,17 +26,9 @@ UClass* FUN_10901200();
 class Class_10A9C510_Property : public UObject
 {
 public:
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
-    virtual void Virtual34();
-    virtual void Virtual35();
+    UNKNOWN_VIRTUALS(31, 5);
     virtual void Virtual36(int);
-    virtual void Virtual37();
-    virtual void Virtual38();
-    virtual void Virtual39();
-    virtual void Virtual40();
-    virtual void Virtual41();
+    UNKNOWN_VIRTUALS(37, 5);
     virtual char const* ImportText(char const*, unsigned long*, void*);
     virtual void Virtual43();
     virtual void Virtual44(int*, int*, int);

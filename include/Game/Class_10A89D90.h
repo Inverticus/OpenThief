@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10A89D90_H
 #define GAME_CLASS_10A89D90_H
 
+#include "Core/VTable.h"
 #include "Game/cString.h"
 
 class Class_1090A780;
@@ -11,15 +12,7 @@ class Class_10A73EF0_Object;
 class Class_10A89D90
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
+    UNKNOWN_VIRTUALS(0, 9);
     virtual int Virtual9();
 
     Class_10A73EF0_Object* FUN_10a89bc0(Class_1090A780 Name, Class_10A73EF0_Object* V);

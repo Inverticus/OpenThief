@@ -1,16 +1,14 @@
 // Game/cCameraModeHandler.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
+
 class Object_10AC6AD0
 {
 public:
     virtual void Virtual0();
     virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(2, 5);
     virtual void Virtual7(void* A);
     virtual void Virtual8(void* A);
 };

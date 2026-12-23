@@ -3,6 +3,7 @@
 #ifndef GAME_CGLOBALDATAMANAGER_H
 #define GAME_CGLOBALDATAMANAGER_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10A15B20.h"
 #include "Game/Class_10A15C30.h"
 #include "Game/Class_10A160C0.h"
@@ -17,10 +18,7 @@ public:
     virtual int GetFlagValue(int A);
     virtual void Virtual4();
     virtual bool HasFlag(int A);
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
+    UNKNOWN_VIRTUALS(6, 4);
     virtual void FUN_10a16e70();
     virtual void AddIntRef(int A, int B, int C, int D, short E);
     virtual void RemoveIntRef(int p1);

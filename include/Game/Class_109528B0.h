@@ -3,18 +3,13 @@
 #ifndef GAME_CLASS_109528B0_H
 #define GAME_CLASS_109528B0_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10955C30.h"
 
 class Class_109528B0
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(0, 7);
     virtual bool Virtual7(int A);
     virtual void Virtual8();
     virtual void Virtual9(int A);

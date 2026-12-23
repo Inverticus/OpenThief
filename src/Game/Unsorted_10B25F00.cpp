@@ -4,6 +4,7 @@
 // The cursor that cycles through a list of entries: it opens the list, scrolls
 // it and hands the new entry to the window manager.
 
+#include "Core/VTable.h"
 #include "Game/Class_10905A90_Member.h"
 #include "Game/Class_1090A780.h"
 #include "Game/Class_10A18FA0.h"
@@ -86,9 +87,7 @@ public:
 class Class_10DD7640
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual bool Virtual3(int A);
 };
 

@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10AA83E0_H
 #define GAME_CLASS_10AA83E0_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10AB3800.h"
 
 class Class_1090A780;
@@ -10,13 +11,7 @@ class Class_1090A780;
 class Class_10AA83E0
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(0, 7);
 
     Class_1090A780 GetName();
 

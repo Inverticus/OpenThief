@@ -3,14 +3,13 @@
 #ifndef GAME_CCHEATHANDLER_H
 #define GAME_CCHEATHANDLER_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10E81A60.h"
 
 class cCheatHandler : public Class_10E81A60
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual int HandleCheatCommand(char* Command, int Unknown);
 
     cCheatHandler* Construct();

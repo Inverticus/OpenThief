@@ -1,5 +1,6 @@
 // Game/Unsorted_10A37C60.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_10A37E80.h"
 #include "Game/Class_10F46DA0.h"
 #include "Game/Object_10A37820.h"
@@ -47,10 +48,7 @@ public:
     virtual bool ChangeState(int A, int B, int C);
     virtual void Virtual6();
     virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
+    UNKNOWN_VIRTUALS(8, 4);
     virtual Class_10A37DC0_Child* Virtual12();
 
     char Unknown04[0x1C];

@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E6C170_H
 #define GAME_CLASS_10E6C170_H
 
+#include "Core/VTable.h"
 #include "Game/cConEvent.h"
 
 class Class_10AA8110_Param;
@@ -13,9 +14,7 @@ typedef struct _iobuf FILE;
 class Class_10E6C170 : public cConEvent
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void Load(void* Reader, int Version, int Flag);
     virtual int CopyFromParam(Class_10AA8110_Param* Src);
     virtual int Serialize(Object_10AA8080* Stream);

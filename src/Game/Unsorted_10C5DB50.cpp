@@ -1,6 +1,7 @@
 // Game/Unsorted_10C5DB50.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/Class_10905A90_Member.h"
 #include "Game/Class_10C5EE80.h"
 #include "Game/Class_10E9C9A8.h"
@@ -18,11 +19,7 @@ struct Struct_10C5DB50
 class Object_10C5DB50
 {
 public:
-    virtual int __stdcall Virtual0();
-    virtual int __stdcall Virtual1();
-    virtual int __stdcall Virtual2();
-    virtual int __stdcall Virtual3();
-    virtual int __stdcall Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
     virtual int __stdcall Virtual5(Struct_10C5DB50* A, void* B, unsigned int* C);
 };
 

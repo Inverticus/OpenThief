@@ -2,6 +2,7 @@
 // Declarations above the functions belong in include/ once they settle.
 
 #include <stdlib.h>
+#include "Core/VTable.h"
 #include "Game/cString.h"
 
 int appStricmp(const char* A, const char* B);
@@ -37,10 +38,7 @@ static const char* TextOf(const Class_1090A780& Text)
 class cTriggerByteEnumParam
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
+    UNKNOWN_VIRTUALS(0, 4);
     virtual int FUN_10a8c4d0(const cString& Name);
 
     Class_10A8C4D0_Unknown04* Unknown04;

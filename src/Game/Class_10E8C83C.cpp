@@ -2,6 +2,7 @@
 // Declarations above the functions belong in include/ once they settle.
 
 #include <string.h>
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Game/cString.h"
 #include "Game/Class_10AB37C0.h"
@@ -17,14 +18,10 @@ UObject* FUN_10c00710(void* A, int B);
 class Class_10BB3C20_Param2
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void Virtual3();
     virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
+    UNKNOWN_VIRTUALS(5, 3);
     virtual void* Virtual8();
 };
 
@@ -32,9 +29,7 @@ public:
 class Class_10BB3C20_Param3
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual int Virtual3();
     virtual Class_10AB37C0* Virtual4(int A);
 };

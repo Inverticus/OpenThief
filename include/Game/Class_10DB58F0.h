@@ -3,6 +3,8 @@
 #ifndef GAME_CLASS_10DB58F0_H
 #define GAME_CLASS_10DB58F0_H
 
+#include "Core/VTable.h"
+
 class cString;
 class cResSound;
 
@@ -19,20 +21,13 @@ public:
     virtual void Virtual7();
     virtual void Virtual8();
     virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
+    UNKNOWN_VIRTUALS(10, 3);
     virtual void Virtual13(cResSound* A);
     virtual void Virtual14(cResSound* A);
     virtual void Virtual15();
     virtual void Virtual16(int A);
     virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
-    virtual void Virtual23();
+    UNKNOWN_VIRTUALS(18, 6);
     virtual bool Virtual24(const char* A, int B, cString* C, int D);
 };
 

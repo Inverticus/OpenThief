@@ -1,6 +1,7 @@
 // Game/Vocabulary.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/Vocabulary.h"
 #include "Game/Class_10905A90_Member.h"
 #include "Game/Class_10928760.h"
@@ -31,18 +32,7 @@ extern bool DAT_10f2c755;
 class Class_10E4A538
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
+    UNKNOWN_VIRTUALS(0, 12);
     virtual void Virtual12();
 
     char Pad04[0x2F8];
@@ -94,18 +84,7 @@ struct Struct_109301D0
 class Class_109301D0_Unknown58
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
+    UNKNOWN_VIRTUALS(0, 12);
     virtual void Virtual12();
 
     char Unknown04[0x60];

@@ -2,14 +2,12 @@
 // Declarations above the functions belong in include/ once they settle.
 
 // The sub-object at +0x1c, +0x30 and +0x3c of the argument: a vtable only, called through its slots.
+#include "Core/VTable.h"
+
 class Class_10C32880_Unknown1C
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
     virtual void Virtual5(int A);
     virtual void Virtual6();
     virtual void Virtual7();
@@ -25,11 +23,7 @@ public:
 class Class_10C32880
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
     virtual int Virtual5();
     virtual void Virtual6();
     virtual void Virtual7();

@@ -3,6 +3,8 @@
 #ifndef GAME_CLASS_10E4B180_H
 #define GAME_CLASS_10E4B180_H
 
+#include "Core/VTable.h"
+
 class Class_10B8AC90;
 class Class_10D9D740;
 class Class_10E4B180_Unknown4C;
@@ -24,28 +26,7 @@ public:
     virtual void Virtual7();
     virtual void Virtual8();
     virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-    virtual void Virtual25();
-    virtual void Virtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
-    virtual void Virtual29();
-    virtual void Virtual30();
-    virtual void Virtual31();
+    UNKNOWN_VIRTUALS(10, 22);
     virtual void FUN_10b7e660(int p1);
     virtual void Shutdown();
     virtual void FUN_10b7c670(int Param);
@@ -53,9 +34,7 @@ public:
     virtual void Virtual36();
     virtual void FUN_10b7c6d0(int A, Class_10B8AC90* B, int C);
     virtual void FUN_10b7c720(Class_10B8AC90* A, int B);
-    virtual void Virtual39();
-    virtual void Virtual40();
-    virtual void Virtual41();
+    UNKNOWN_VIRTUALS(39, 3);
     virtual void DestroyPhysicsObject(Struct_10B7C030_Param* A);
     virtual int Trace(int A, int B, FVector* Out);
 

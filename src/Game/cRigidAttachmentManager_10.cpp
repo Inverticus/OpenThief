@@ -1,6 +1,7 @@
 // Game/cRigidAttachmentManager_10.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Engine/EngineClasses.h"
 #include "Game/cIntArray.h"
@@ -70,26 +71,14 @@ public:
     virtual void Virtual0();
     virtual void Virtual1();
     virtual bool FUN_10a7a370(int p1);
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(3, 4);
     virtual int Virtual7(int p1);
     virtual void Virtual8(AActor* A, cIntArray* B);
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
+    UNKNOWN_VIRTUALS(9, 3);
     virtual void Attach(int A, int B);
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
+    UNKNOWN_VIRTUALS(13, 4);
     virtual void Virtual17(int A, int B);
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
+    UNKNOWN_VIRTUALS(18, 5);
     virtual void FUN_10a7d150(UObject* A, cIntArray* B, Class_10A7D150_Param* C);
     virtual void Virtual24();
     virtual void FUN_10a7a920(UObject* Obj, int Unknown04, int Unknown08);

@@ -3,6 +3,8 @@
 #ifndef GAME_CLASS_10E7AAE8_H
 #define GAME_CLASS_10E7AAE8_H
 
+#include "Core/VTable.h"
+
 class Class_10B42340;
 
 extern void* DAT_10e7aae8[];
@@ -10,11 +12,7 @@ extern void* DAT_10e7aae8[];
 class Class_10E7AAE8
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
     virtual void FUN_10b26940(float A);
     virtual void Virtual6();
     virtual void FUN_10b26970(int A, int B);

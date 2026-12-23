@@ -3,6 +3,8 @@
 #ifndef GAME_SOUNDSCHEMA_H
 #define GAME_SOUNDSCHEMA_H
 
+#include "Core/VTable.h"
+
 #include <vector>
 
 class SoundSchema
@@ -13,19 +15,12 @@ public:
     virtual void Virtual2();
     virtual void Virtual3();
     virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
+    UNKNOWN_VIRTUALS(5, 3);
     virtual void Virtual8();
     virtual void Virtual9();
     virtual int GetMetaSoundCount();
     virtual int GetMetaSound(int param);
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
+    UNKNOWN_VIRTUALS(12, 6);
     virtual void FUN_10c665c0(int param);
     virtual void FUN_10c663f0(int p1);
     virtual void FUN_10c66420(int p1, int p2);
@@ -37,13 +32,7 @@ public:
     virtual void FUN_10c664a0(int* OutA, int* OutB);
     virtual void FUN_10c664c0(int* OutA, int* OutB);
     virtual void FUN_10c664e0(int param);
-    virtual void Virtual29();
-    virtual void Virtual30();
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
-    virtual void Virtual34();
-    virtual void Virtual35();
+    UNKNOWN_VIRTUALS(29, 7);
     virtual void FUN_10c66520(int p1, int p2);
     virtual void FUN_10c66540(int* OutA, int* OutB);
     virtual void Virtual38();

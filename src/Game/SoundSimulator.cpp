@@ -1,6 +1,7 @@
 // Game/SoundSimulator.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/SoundSimulator.h"
 #include "Game/Class_10AFCF40.h"
 #include "Game/Class_10C55800.h"
@@ -18,16 +19,7 @@ Class_10C41420* GetSoundBufferPool();
 class Class_10C549A0_Target
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
+    UNKNOWN_VIRTUALS(0, 10);
     virtual void Virtual10();
 };
 

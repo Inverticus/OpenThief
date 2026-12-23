@@ -1,5 +1,6 @@
 // Game/Unsorted_10BE3E50.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_10AA82D0.h"
 #include "Game/Class_10BB85E0.h"
 #include "Game/Class_10BE3FF0.h"
@@ -52,14 +53,7 @@ extern Class_10FF667C* DAT_10ff667c;
 class State_Fetch : public Class_10E8BE68
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
+    UNKNOWN_VIRTUALS(0, 8);
     virtual void Tick();
 
     bool FUN_10be3b30();

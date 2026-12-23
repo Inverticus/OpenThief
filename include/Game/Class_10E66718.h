@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E66718_H
 #define GAME_CLASS_10E66718_H
 
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Game/Struct_10919190.h"
 
@@ -22,16 +23,7 @@ public:
     virtual void Virtual10();
     virtual void Virtual11();
     virtual void FUN_10a3a050(float A, float B, float C, int D, bool Flag);
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
+    UNKNOWN_VIRTUALS(13, 10);
     virtual void Virtual23();
     virtual bool Virtual24();
 

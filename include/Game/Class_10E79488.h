@@ -3,28 +3,19 @@
 #ifndef GAME_CLASS_10E79488_H
 #define GAME_CLASS_10E79488_H
 
+#include "Core/VTable.h"
+
 class Class_10E79488
 {
 public:
     virtual void Virtual0();
     virtual void Release();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(2, 3);
     virtual void FUN_10b1bea0();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
+    UNKNOWN_VIRTUALS(6, 5);
     virtual void FUN_10b1be20(int A, void* Name, int Mode);
     virtual void FUN_10b1bcb0();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
+    UNKNOWN_VIRTUALS(13, 6);
     virtual bool HasWindowManager(int param);
     virtual void Virtual20();
     virtual void FUN_10b1be80(int A);

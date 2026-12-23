@@ -1,6 +1,7 @@
 // Game/cRigidAttachmentManager_3.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/Class_10AA82D0.h"
 #include "Game/Class_10B39870.h"
 #include "Game/cIntArray.h"
@@ -33,23 +34,13 @@ public:
     virtual void Virtual5();
     virtual void Virtual6();
     virtual int Virtual7(int p1);
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
+    UNKNOWN_VIRTUALS(8, 4);
     virtual void Attach(int A, int B);
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
+    UNKNOWN_VIRTUALS(13, 4);
     virtual void Virtual17(int A, int B);
     virtual void Virtual18();
     virtual Class_10B39870* __stdcall GetAttachedObject();
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
+    UNKNOWN_VIRTUALS(20, 5);
     virtual void FUN_10a7a920(UObject* Obj, int Unknown04, int Unknown08);
 
     char Pad04[0xA0];

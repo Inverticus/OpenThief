@@ -3,15 +3,13 @@
 #ifndef GAME_CLASS_10C68070_H
 #define GAME_CLASS_10C68070_H
 
+#include "Core/VTable.h"
+
 class Class_10C68070
 {
 public:
     virtual ~Class_10C68070();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(1, 5);
     virtual void Virtual6(int A);
 
     Class_10C68070();

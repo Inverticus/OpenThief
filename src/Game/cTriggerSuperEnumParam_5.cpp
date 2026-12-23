@@ -1,5 +1,6 @@
 // Game/cTriggerSuperEnumParam_5.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_10905A90_Member.h"
 #include "Game/cString.h"
 
@@ -21,9 +22,7 @@ public:
     virtual void Virtual5();
     virtual void AdvanceCursor();
     virtual int IsDone();
-    virtual void Virtual8() = 0;
-    virtual void Virtual9() = 0;
-    virtual void Virtual10() = 0;
+    UNKNOWN_VIRTUALS(8, 3);
     virtual bool Load(int A, void* Reader);
     virtual void CopyValueFrom(const cTriggerSuperEnumParam* p1);
 

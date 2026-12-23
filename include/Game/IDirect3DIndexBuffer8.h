@@ -3,17 +3,15 @@
 #ifndef GAME_IDIRECT3DINDEXBUFFER8_H
 #define GAME_IDIRECT3DINDEXBUFFER8_H
 
+#include "Core/VTable.h"
+
 class IDirect3DIndexBuffer8
 {
 public:
     virtual long __stdcall Virtual0();
     virtual long __stdcall Virtual1();
     virtual long __stdcall Virtual2();
-    virtual long __stdcall Virtual3();
-    virtual long __stdcall Virtual4();
-    virtual long __stdcall Virtual5();
-    virtual long __stdcall Virtual6();
-    virtual long __stdcall Virtual7();
+    UNKNOWN_VIRTUALS(3, 5);
     virtual long __stdcall Virtual8();
     virtual long __stdcall Virtual9();
     virtual long __stdcall Virtual10();

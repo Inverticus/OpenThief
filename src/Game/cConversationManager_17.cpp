@@ -1,6 +1,7 @@
 // Game/cConversationManager_17.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/cString.h"
 #include "Game/Class_1090FD40.h"
 
@@ -8,39 +9,13 @@ class Class_10E5D548_Unknown10
 {
 public:
     virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
+    UNKNOWN_VIRTUALS(1, 13);
     virtual void Virtual14();
     virtual cString& Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-    virtual void Virtual25();
-    virtual void Virtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
+    UNKNOWN_VIRTUALS(16, 13);
     virtual void Virtual29(int Param);
     virtual void Virtual30(int Param);
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
+    UNKNOWN_VIRTUALS(31, 3);
     virtual void Virtual34(int Param);
     virtual void Virtual35();
     virtual void Virtual36();
@@ -68,25 +43,18 @@ public:
     virtual void Virtual7();
     virtual void Virtual8();
     virtual void FUN_10a12fd0(int Param);
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
+    UNKNOWN_VIRTUALS(10, 4);
     virtual void Virtual14(int A, int* B);
     virtual void Virtual15();
     virtual int AddChild(int Value);
     virtual void Virtual17();
     virtual int FUN_10a13090(int Param);
     virtual int FUN_10a130d0(int Param);
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
+    UNKNOWN_VIRTUALS(20, 3);
     virtual Class_10E5D548_Unknown10* FindChildByKey(int A);
     virtual Struct_10A13110* FindEntryByKey(int Key);
     virtual void FUN_10a14d90(int Param, Class_1090FD40* Out);
-    virtual void Virtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
+    UNKNOWN_VIRTUALS(26, 3);
     virtual void FUN_10a13480(int Param);
 
     int Unknown04;

@@ -1,6 +1,8 @@
 // Game/cConversationManager_14.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
+
 extern const char DAT_10e47660[];
 
 int appStricmp(const char* A, const char* B);
@@ -12,39 +14,15 @@ class Class_10E5D548_Unknown10
 {
 public:
     virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
+    UNKNOWN_VIRTUALS(1, 13);
     virtual void Virtual14();
     virtual const char** Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
+    UNKNOWN_VIRTUALS(16, 6);
     virtual unsigned char Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-    virtual void Virtual25();
-    virtual void Virtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
+    UNKNOWN_VIRTUALS(23, 6);
     virtual void Virtual29(int Param);
     virtual void Virtual30(int Param);
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
+    UNKNOWN_VIRTUALS(31, 3);
     virtual void Virtual34(int Param);
 };
 
@@ -70,10 +48,7 @@ public:
     virtual void Virtual7();
     virtual void Virtual8();
     virtual void FUN_10a12fd0(int Param);
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
+    UNKNOWN_VIRTUALS(10, 4);
     virtual void Virtual14(int A, int* B);
     virtual void Virtual15();
     virtual int AddChild(int Value);
@@ -85,9 +60,7 @@ public:
     virtual void Virtual22();
     virtual Class_10E5D548_Unknown10* FindChildByKey(int A);
     virtual Struct_10A13110* FindEntryByKey(int Key);
-    virtual void Virtual25();
-    virtual void Virtual26();
-    virtual void Virtual27();
+    UNKNOWN_VIRTUALS(25, 3);
     virtual void FUN_10a13990(const char** Name);
     virtual void FUN_10a13480(int Param);
 

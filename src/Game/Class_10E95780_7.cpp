@@ -1,6 +1,7 @@
 // Game/Class_10E95780_7.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/Class_10E4AB88.h"
 #include "Game/Class_10E95780_Unknown04.h"
 
@@ -13,21 +14,11 @@ struct Struct_10A85890;
 class Class_10E6C390
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual bool Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
+    UNKNOWN_VIRTUALS(4, 4);
     virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual int Virtual14();
+    UNKNOWN_VIRTUALS(9, 6);
     virtual int Virtual15(int A);
     virtual void* Virtual16();
 
@@ -70,55 +61,25 @@ class Class_10E95780_Unknown04;
 class Class_10E95780
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
+    UNKNOWN_VIRTUALS(4, 4);
     virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
+    UNKNOWN_VIRTUALS(9, 4);
     virtual bool FUN_10be1b30(int A);
     virtual void Virtual14();
     virtual void Virtual15();
     virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
+    UNKNOWN_VIRTUALS(17, 4);
     virtual void DisableHeadAim();
     virtual void Virtual22();
     virtual void FUN_10be1b00(int A, int B, int C, int D, int E);
-    virtual void Virtual24();
-    virtual void Virtual25();
-    virtual void Virtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
-    virtual void Virtual29();
-    virtual void Virtual30();
+    UNKNOWN_VIRTUALS(24, 7);
     virtual void FUN_10be2de0(unsigned char p1);
-    virtual void Virtual32();
-    virtual void Virtual33();
-    virtual void Virtual34();
-    virtual void Virtual35();
-    virtual void Virtual36();
+    UNKNOWN_VIRTUALS(32, 5);
     virtual void FUN_10be2780(int A);
     virtual void FUN_10be1ad0();
-    virtual void Virtual39();
-    virtual void Virtual40();
-    virtual void Virtual41();
-    virtual void Virtual42();
-    virtual void Virtual43();
-    virtual void Virtual44();
-    virtual void Virtual45();
-    virtual void Virtual46();
-    virtual void Virtual47();
-    virtual void Virtual48();
+    UNKNOWN_VIRTUALS(39, 10);
     virtual void FUN_10be18e0(int A);
 
     ~Class_10E95780();

@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10C08940_H
 #define GAME_CLASS_10C08940_H
 
+#include "Core/VTable.h"
 #include "Core/Core.h"
 
 class Class_10C08940
@@ -18,20 +19,9 @@ public:
     virtual void Virtual7();
     virtual int Virtual8(int A);
     virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
+    UNKNOWN_VIRTUALS(10, 7);
     virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
-    virtual void Virtual23();
+    UNKNOWN_VIRTUALS(18, 6);
     virtual int Virtual24();
 
     int FUN_10c08940();

@@ -3,21 +3,14 @@
 #ifndef GAME_CLASS_10E7A9C0_H
 #define GAME_CLASS_10E7A9C0_H
 
+#include "Core/VTable.h"
+
 class Class_10B152C0;
 
 class Class_10E7A9C0
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
+    UNKNOWN_VIRTUALS(0, 10);
     virtual void Register(Class_10B152C0* p1);
 
     Class_10E7A9C0();

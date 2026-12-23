@@ -3,6 +3,8 @@
 #ifndef GAME_CLASS_10F352D8_H
 #define GAME_CLASS_10F352D8_H
 
+#include "Core/VTable.h"
+
 class cString;
 class Class_10F352D8_Result;
 
@@ -15,22 +17,11 @@ public:
     virtual void Virtual3();
     virtual void Virtual4();
     virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
+    UNKNOWN_VIRTUALS(6, 4);
     virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
+    UNKNOWN_VIRTUALS(11, 4);
     virtual void Virtual15(const cString& Ref);
-    virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
+    UNKNOWN_VIRTUALS(16, 6);
     virtual Class_10F352D8_Result* Virtual22(int Key);
 };
 

@@ -3,16 +3,14 @@
 #ifndef GAME_CLASS_10A1E620_INNER_H
 #define GAME_CLASS_10A1E620_INNER_H
 
+#include "Core/VTable.h"
+
 class Class_10A1E620_Item;
 
 class Class_10A1E620_Inner
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
     virtual void Virtual5(int Flag);
 
     char Unknown04[0x110];

@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E4AB88_H
 #define GAME_CLASS_10E4AB88_H
 
+#include "Core/VTable.h"
 #include "Game/Struct_10919190.h"
 #include "Game/Struct_1094E0F0.h"
 #include "Game/Struct_1094E120.h"
@@ -33,16 +34,7 @@ public:
     virtual void Virtual14();
     virtual void Virtual15();
     virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-    virtual void Virtual25();
-    virtual void Virtual26();
+    UNKNOWN_VIRTUALS(17, 10);
     virtual void CollectValues(cIntArray* Out, int Param);
     virtual void FUN_1094eea0(int Param);
 

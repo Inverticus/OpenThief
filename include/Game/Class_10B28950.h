@@ -3,16 +3,13 @@
 #ifndef GAME_CLASS_10B28950_H
 #define GAME_CLASS_10B28950_H
 
+#include "Core/VTable.h"
 #include "Game/Struct_10B28950.h"
 
 class Class_10B28950
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
 
     void FUN_10b28430(int A);
     void FUN_10b28950(int A, const Struct_10B28950& B, const Struct_10B28950& C, const Struct_10B28950& D, int E,

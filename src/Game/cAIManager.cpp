@@ -1,6 +1,7 @@
 // Game/cAIManager.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/cAIManager.h"
 #include "Game/Class_10E97BEC.h"
 #include "Game/Struct_10C09A10.h"
@@ -13,10 +14,7 @@ class Class_10C0B6B0_Unknown0B0
 public:
     virtual void Virtual0();
     virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(2, 4);
     virtual Class_10E896A8* Virtual6();
 };
 
@@ -37,10 +35,7 @@ class FArchive
 public:
     virtual void Virtual0();
     virtual void Virtual1(void* A, int B);
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(2, 4);
     virtual void Virtual6(void* Value);
 
     char Unknown04[16];

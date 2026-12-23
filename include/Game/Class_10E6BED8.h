@@ -3,23 +3,13 @@
 #ifndef GAME_CLASS_10E6BED8_H
 #define GAME_CLASS_10E6BED8_H
 
+#include "Core/VTable.h"
 #include "Core/Core.h"
 
 class Class_10E6BED8
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
+    UNKNOWN_VIRTUALS(0, 12);
     virtual int GetRawTextureData(int A);
     virtual void FillRawTextureData(int A, BYTE* Data, int C, int D);
 };

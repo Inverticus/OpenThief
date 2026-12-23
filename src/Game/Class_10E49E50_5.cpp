@@ -1,6 +1,8 @@
 // Game/Class_10E49E50_5.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
+
 #include <vector>
 
 class Class_109336B0_Unknown14
@@ -17,26 +19,7 @@ public:
     virtual int __stdcall Virtual0();
     virtual int __stdcall Virtual1();
     virtual int __stdcall Virtual2();
-    virtual int __stdcall Virtual3();
-    virtual int __stdcall Virtual4();
-    virtual int __stdcall Virtual5();
-    virtual int __stdcall Virtual6();
-    virtual int __stdcall Virtual7();
-    virtual int __stdcall Virtual8();
-    virtual int __stdcall Virtual9();
-    virtual int __stdcall Virtual10();
-    virtual int __stdcall Virtual11();
-    virtual int __stdcall Virtual12();
-    virtual int __stdcall Virtual13();
-    virtual int __stdcall Virtual14();
-    virtual int __stdcall Virtual15();
-    virtual int __stdcall Virtual16();
-    virtual int __stdcall Virtual17();
-    virtual int __stdcall Virtual18();
-    virtual int __stdcall Virtual19();
-    virtual int __stdcall Virtual20();
-    virtual int __stdcall Virtual21();
-    virtual int __stdcall Virtual22();
+    UNKNOWN_VIRTUALS(3, 20);
     virtual int __stdcall Virtual23(int A, int B, int C, int D, Class_109336B0_Unknown14** E);
 };
 
@@ -53,10 +36,7 @@ public:
     virtual void Virtual0();
     virtual void Virtual1();
     virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(3, 4);
     virtual void Release();
     virtual void FUN_109336b0(int A);
 

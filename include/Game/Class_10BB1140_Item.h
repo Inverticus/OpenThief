@@ -3,17 +3,15 @@
 #ifndef GAME_CLASS_10BB1140_ITEM_H
 #define GAME_CLASS_10BB1140_ITEM_H
 
+#include "Core/VTable.h"
+
 class Class_10BB1140_Item
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void Virtual3();
     virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
+    UNKNOWN_VIRTUALS(5, 3);
     virtual int Virtual8();
 };
 

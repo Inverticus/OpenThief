@@ -1,6 +1,8 @@
 // Game/cConChoiceEvent_2.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
+
 typedef struct _iobuf FILE;
 
 extern char DAT_10e6c0f0[];
@@ -18,13 +20,7 @@ struct Class_10E6C2E4_Unknown10
 class cConChoiceEvent
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(0, 7);
     virtual int WriteChoices(FILE* File, int Param);
 
     char Unknown04[4];

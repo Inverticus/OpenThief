@@ -1,5 +1,6 @@
 // Game/cTriggerByteEnumParam_7.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Game/Class_10905A90_Member.h"
 #include "Game/cString.h"
@@ -28,17 +29,7 @@ public:
 class cTriggerByteEnumParam
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
+    UNKNOWN_VIRTUALS(0, 11);
     virtual bool Read(int A, void* Reader);
 
     Class_10A8C610_Unknown04* Unknown04;

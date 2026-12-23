@@ -3,13 +3,12 @@
 #ifndef GAME_CD3DVERTEXBUFFER_H
 #define GAME_CD3DVERTEXBUFFER_H
 
+#include "Core/VTable.h"
+
 class cD3DVertexBuffer
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
+    UNKNOWN_VIRTUALS(0, 4);
     virtual unsigned int GetVertexCount();
     virtual void Virtual5();
     virtual int LockVertices(int A, int B, unsigned char** Out);

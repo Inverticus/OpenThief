@@ -3,6 +3,8 @@
 #ifndef GAME_CLASS_10E9B0F8_H
 #define GAME_CLASS_10E9B0F8_H
 
+#include "Core/VTable.h"
+
 class Class_109B6520;
 
 class Class_10E9B0F8
@@ -11,21 +13,10 @@ public:
     virtual void Virtual0() = 0;
     virtual void Virtual1() = 0;
     virtual void Virtual2() = 0;
-    virtual void Virtual3() = 0;
-    virtual void Virtual4() = 0;
-    virtual void Virtual5() = 0;
+    UNKNOWN_VIRTUALS(3, 3);
     virtual void Virtual6() = 0;
     virtual void Virtual7() = 0;
-    virtual void Virtual8() = 0;
-    virtual void Virtual9() = 0;
-    virtual void Virtual10() = 0;
-    virtual void Virtual11() = 0;
-    virtual void Virtual12() = 0;
-    virtual void Virtual13() = 0;
-    virtual void Virtual14() = 0;
-    virtual void Virtual15() = 0;
-    virtual void Virtual16() = 0;
-    virtual void Virtual17() = 0;
+    UNKNOWN_VIRTUALS(8, 10);
     virtual void FUN_10c3d400(unsigned char param);
     virtual void Virtual19();
     virtual void FUN_10c3d430();

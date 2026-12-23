@@ -1,6 +1,7 @@
 // Game/Class_10E49F90.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/Class_109373D0.h"
 #include "Game/Class_10937400.h"
 #include "Game/cD3DStateCache.h"
@@ -34,9 +35,7 @@ public:
 class Class_10E49F90
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void Virtual3();
     virtual void Virtual4();
     virtual bool FUN_10936240(Class_109526D0* Item, int A);

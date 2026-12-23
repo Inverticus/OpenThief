@@ -1,16 +1,13 @@
 // Game/cT3Camera_2.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Game/Struct_10AC14A0.h"
 
 class Class_10AC1640_Object
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
     virtual bool Virtual5();
 };
 

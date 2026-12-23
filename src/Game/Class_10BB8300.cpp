@@ -1,6 +1,7 @@
 // Game/Class_10BB8300.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/cBoneAimController.h"
 #include "Game/Class_10BB8300.h"
 #include "Game/Class_10C7D570.h"
@@ -18,9 +19,7 @@ Class_10B9BCA0* GetAIPawnController(AAIPawn* Pawn);
 class Class_10BB8C00_Unknown08
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual int Virtual3();
 };
 

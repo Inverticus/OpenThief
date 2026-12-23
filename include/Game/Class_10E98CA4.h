@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E98CA4_H
 #define GAME_CLASS_10E98CA4_H
 
+#include "Core/VTable.h"
 #include "Game/Struct_10C17BC0.h"
 
 class Class_10DC1750;
@@ -10,10 +11,7 @@ class Class_10DC1750;
 class Class_10E98CA4
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
+    UNKNOWN_VIRTUALS(0, 4);
     virtual void ClearReferences(void* A);
 
     void FUN_10c19b90();

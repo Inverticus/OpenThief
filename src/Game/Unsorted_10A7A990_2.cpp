@@ -1,6 +1,7 @@
 // Game/Unsorted_10A7A990_2.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Game/FCoords.h"
 #include "Game/Class_10978090.h"
@@ -24,42 +25,9 @@ public:
     virtual void Virtual5();
     virtual void Virtual6();
     virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
+    UNKNOWN_VIRTUALS(8, 9);
     virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-    virtual void Virtual25();
-    virtual void Virtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
-    virtual void Virtual29();
-    virtual void Virtual30();
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
-    virtual void Virtual34();
-    virtual void Virtual35();
-    virtual void Virtual36();
-    virtual void Virtual37();
-    virtual void Virtual38();
-    virtual void Virtual39();
-    virtual void Virtual40();
-    virtual void Virtual41();
-    virtual void Virtual42();
-    virtual void Virtual43();
+    UNKNOWN_VIRTUALS(18, 26);
     virtual FCoords Virtual44();
 
     void FUN_109909c0(int A);
@@ -86,23 +54,13 @@ public:
     virtual void Virtual5();
     virtual void Virtual6();
     virtual int Virtual7(int p1);
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
+    UNKNOWN_VIRTUALS(8, 4);
     virtual void Attach(int A, int B);
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
+    UNKNOWN_VIRTUALS(13, 4);
     virtual void Virtual17(int A, int B);
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
+    UNKNOWN_VIRTUALS(18, 3);
     virtual void Detach(int A, int B, Class_10AAB5C0*& ObjRef);
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
+    UNKNOWN_VIRTUALS(22, 3);
     virtual void FUN_10a7a920(class UObject* Obj, int Unknown04, int Unknown08);
 };
 

@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E98E70_H
 #define GAME_CLASS_10E98E70_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10C1B1A0.h"
 #include "Game/Struct_10C1ABD0.h"
 
@@ -16,17 +17,9 @@ class Class_10E98E70 : public Class_10C1B1A0
 public:
     virtual void Serialize(FArchive& Ar);
     virtual bool FUN_10c1abd0(Struct_10C1ABD0* Out, int* Value);
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(2, 5);
     virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
+    UNKNOWN_VIRTUALS(8, 5);
     virtual void ClearReference(void* p1);
     virtual void Virtual14();
     virtual bool FUN_10c1b460();

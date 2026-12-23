@@ -3,6 +3,8 @@
 #ifndef GAME_CLASS_10A84610_UNKNOWN10_H
 #define GAME_CLASS_10A84610_UNKNOWN10_H
 
+#include "Core/VTable.h"
+
 class Class_10AAB590_Param;
 
 class Class_10A84610_Unknown10
@@ -11,10 +13,7 @@ public:
     virtual void Virtual0();
     virtual int Virtual1();
     virtual void Virtual2(void* Stream, int A, int B);
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(3, 4);
     virtual void Virtual7(Class_10AAB590_Param* Ar);
 };
 

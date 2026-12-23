@@ -3,6 +3,7 @@
 #ifndef GAME_CVOLUMEMANAGER_H
 #define GAME_CVOLUMEMANAGER_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10A4C550.h"
 #include "Game/cActorManager.h"
 
@@ -21,16 +22,9 @@ public:
     virtual void Virtual18(int A, int B, int C);
     virtual void Virtual19(int A, int B, int C);
     virtual void HandleEvent(int Event, int A, int B, int C);
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(4, 3);
     virtual void Virtual7();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
+    UNKNOWN_VIRTUALS(9, 6);
     virtual bool ContainsPoint(const FVector& A, cVolume* B);
     virtual int* FindValue(unsigned int Key);
     virtual void Virtual8(int A, int B, int C);

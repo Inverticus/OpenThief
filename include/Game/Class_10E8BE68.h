@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E8BE68_H
 #define GAME_CLASS_10E8BE68_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10E90D70.h"
 
 class Class_10BB8300;
@@ -22,66 +23,25 @@ public:
     virtual void FUN_10bc4200();
     virtual void FUN_10bc4c30();
     virtual void Update();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
+    UNKNOWN_VIRTUALS(9, 11);
     virtual void FUN_10bce6e0(int p1);
     virtual void FUN_10bcc220();
     virtual void Virtual22();
     virtual void Virtual23();
     virtual void FUN_10bc4c10(Struct_10BC4C10* p1, int p2);
-    virtual void Virtual25();
-    virtual void Virtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
-    virtual void Virtual29();
-    virtual void Virtual30();
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
+    UNKNOWN_VIRTUALS(25, 9);
     virtual void Virtual34();
-    virtual void Virtual35();
-    virtual void Virtual36();
-    virtual void Virtual37();
-    virtual void Virtual38();
-    virtual void Virtual39();
-    virtual void Virtual40();
-    virtual void Virtual41();
-    virtual void Virtual42();
-    virtual void Virtual43();
-    virtual void Virtual44();
-    virtual void Virtual45();
-    virtual void Virtual46();
-    virtual void Virtual47();
+    UNKNOWN_VIRTUALS(35, 13);
     virtual void FUN_10bce700(int A, int B);
     virtual void Virtual49();
     virtual int FUN_10bc45c0();
-    virtual void Virtual51();
-    virtual void Virtual52();
-    virtual void Virtual53();
-    virtual void Virtual54();
-    virtual void Virtual55();
-    virtual void Virtual56();
-    virtual void Virtual57();
-    virtual void Virtual58();
-    virtual void Virtual59();
-    virtual void Virtual60();
+    UNKNOWN_VIRTUALS(51, 10);
     virtual char FUN_10bc5bc0();
     virtual void Virtual62();
     virtual void Virtual63();
     virtual void Virtual64();
     virtual float Virtual65();
-    virtual void Virtual66();
-    virtual void Virtual67();
-    virtual void Virtual68();
+    UNKNOWN_VIRTUALS(66, 3);
     virtual void Virtual69();
 
     Class_10E8BE68(int A, int B);

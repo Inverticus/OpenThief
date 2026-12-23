@@ -1,6 +1,7 @@
 // Game/GState_3.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Game/Class_10B39870.h"
 #include "Game/Struct_10B4C2C0.h"
@@ -27,12 +28,7 @@ public:
 class Class_10B3AF60_Unknown0B0
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(0, 6);
     virtual Struct_10B48890* Virtual6();
 };
 
@@ -48,9 +44,7 @@ class GState
 public:
     virtual void Virtual0();
     virtual void Update(int p1);
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(2, 3);
 
     bool ApplyAnimMotion(int A);
 

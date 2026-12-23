@@ -1,5 +1,6 @@
 // Game/State_Patrol_6.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_10BC4160.h"
 #include "Game/Class_10BECF00.h"
 #include "Game/Class_10BED1C0.h"
@@ -23,65 +24,11 @@ public:
     virtual void StartTimer();
     virtual void FUN_10bef030();
     virtual void FUN_10beef90();
-    virtual void Virtual3() = 0;
-    virtual void Virtual4() = 0;
-    virtual void Virtual5() = 0;
-    virtual void Virtual6() = 0;
-    virtual void Virtual7() = 0;
+    UNKNOWN_VIRTUALS(3, 5);
     virtual void FUN_10becfd0();
-    virtual void Virtual9() = 0;
-    virtual void Virtual10() = 0;
-    virtual void Virtual11() = 0;
-    virtual void Virtual12() = 0;
-    virtual void Virtual13() = 0;
-    virtual void Virtual14() = 0;
-    virtual void Virtual15() = 0;
-    virtual void Virtual16() = 0;
-    virtual void Virtual17() = 0;
-    virtual void Virtual18() = 0;
-    virtual void Virtual19() = 0;
-    virtual void Virtual20() = 0;
+    UNKNOWN_VIRTUALS(9, 12);
     virtual void FUN_10becef0();
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-    virtual void Virtual25();
-    virtual void Virtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
-    virtual void Virtual29();
-    virtual void Virtual30();
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
-    virtual void Virtual34();
-    virtual void Virtual35();
-    virtual void Virtual36();
-    virtual void Virtual37();
-    virtual void Virtual38();
-    virtual void Virtual39();
-    virtual void Virtual40();
-    virtual void Virtual41();
-    virtual void Virtual42();
-    virtual void Virtual43();
-    virtual void Virtual44();
-    virtual void Virtual45();
-    virtual void Virtual46();
-    virtual void Virtual47();
-    virtual void Virtual48();
-    virtual void Virtual49();
-    virtual void Virtual50();
-    virtual void Virtual51();
-    virtual void Virtual52();
-    virtual void Virtual53();
-    virtual void Virtual54();
-    virtual void Virtual55();
-    virtual void Virtual56();
-    virtual void Virtual57();
-    virtual void Virtual58();
-    virtual void Virtual59();
-    virtual void Virtual60();
-    virtual void Virtual61();
+    UNKNOWN_VIRTUALS(22, 40);
     virtual bool Virtual62();
 
     void FUN_10bc4240(Struct_10BC4240_Param* A, bool B);

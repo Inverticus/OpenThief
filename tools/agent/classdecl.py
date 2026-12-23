@@ -218,8 +218,18 @@ def declaration_only(m: Member) -> Member:
     return Member(m.kind, m.name, m.key, text, type=m.type, array=m.array, body=False)
 
 
+UNKNOWN_VIRTUALS = re.compile(r"^([ \t]*)UNKNOWN_VIRTUALS\((\d+), (\d+)\);", re.M)
+
+
+def expand_virtuals(text: str) -> str:
+    """The text with each gap (include/Core/VTable.h) as the placeholder slots it stands for."""
+    return UNKNOWN_VIRTUALS.sub(lambda m: "\n".join(f"{m.group(1)}virtual void Virtual{int(m.group(2)) + i}();"
+                                                    for i in range(int(m.group(3)))), text)
+
+
 def parse(item: str) -> Optional[ClassDecl]:
     """A class or struct definition (an item of integrate.items()), or None."""
+    item = expand_virtuals(item)
     bare = linter.strip(item)
     lead = len(bare) - len(bare.lstrip())
     m = CLASS_HEAD.match(bare[lead:].lstrip())

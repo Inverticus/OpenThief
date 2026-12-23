@@ -1,5 +1,6 @@
 // Game/cTaggedAnimSeq_3.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_1090A780.h"
 
 extern const char DAT_10e47660[];
@@ -18,9 +19,7 @@ class cTaggedAnimSeq
 public:
     virtual void Virtual0();
     virtual Class_1090A780 GetName();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(2, 3);
     virtual void Play(void* A);
 
     Class_1090A780 m_Name;

@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10933230_H
 #define GAME_CLASS_10933230_H
 
+#include "Core/VTable.h"
 #include "Game/Data_10932FB0.h"
 
 class Object_109331D0;
@@ -14,9 +15,7 @@ public:
     virtual void Virtual1();
     virtual void* Virtual2(void* A);
     virtual void* Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(4, 3);
     virtual void Virtual7();
     virtual void Virtual8(Object_109331D0* A);
 

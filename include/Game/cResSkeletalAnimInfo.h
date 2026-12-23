@@ -3,33 +3,16 @@
 #ifndef GAME_CRESSKELETALANIMINFO_H
 #define GAME_CRESSKELETALANIMINFO_H
 
+#include "Core/VTable.h"
+
 class cResSkeletalAnimInfo
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
+    UNKNOWN_VIRTUALS(0, 9);
     virtual int FUN_10c61cd0();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
+    UNKNOWN_VIRTUALS(10, 8);
     virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
-    virtual void Virtual23();
+    UNKNOWN_VIRTUALS(19, 5);
     virtual void FUN_10c4d3a0(int p1);
     virtual void FUN_10c4d3b0(int p1);
 

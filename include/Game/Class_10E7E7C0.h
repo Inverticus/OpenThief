@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E7E7C0_H
 #define GAME_CLASS_10E7E7C0_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10AA82D0.h"
 
 class Object_10B4BC30;
@@ -10,9 +11,7 @@ class Object_10B4BC30;
 class Class_10E7E7C0 : public Class_10AA82D0
 {
 public:
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
+    UNKNOWN_VIRTUALS(1, 3);
     virtual int Virtual4();
     virtual int OnAnimationEnd(Object_10B4BC30* A, int B);
     virtual void Virtual6();

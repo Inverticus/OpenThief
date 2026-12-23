@@ -3,6 +3,7 @@
 
 // attempt 7: the removal block with the last index in a local.
 #define FString FStringCore
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #undef FString
 #include "Game/cIntArray.h"
@@ -45,12 +46,7 @@ public:
 class Class_10E7AAE8
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(0, 6);
     virtual int FUN_10b26ad0(const TCHAR* Cmd, int Arg2);
 
     Class_10B26AD0_Unknown04* Unknown04;

@@ -1,5 +1,6 @@
 // Game/Class_10E6D940_4.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/cString.h"
 #include "Game/Class_10AAB590_Param.h"
 
@@ -12,18 +13,7 @@ public:
     virtual void Virtual1();
     virtual void Virtual2();
     virtual void Virtual3(const cString& A);
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
+    UNKNOWN_VIRTUALS(4, 12);
     virtual void Virtual16(int A, void* B);
     virtual void Virtual17(int A, void* B, Class_10F46D9C* C);
     virtual void Virtual18(Class_10AAB590_Param* A, Class_10F46D9C* B);
@@ -36,37 +26,11 @@ public:
     virtual void Virtual1();
     virtual void Virtual2();
     virtual Object_10AA7BA0* Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
+    UNKNOWN_VIRTUALS(4, 12);
     virtual void Virtual16();
     virtual void Virtual17();
     virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-    virtual void Virtual25();
-    virtual void Virtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
-    virtual void Virtual29();
-    virtual void Virtual30();
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
-    virtual int Virtual34();
+    UNKNOWN_VIRTUALS(19, 16);
 };
 
 extern Class_10F46D9C* DAT_10f46d9c;

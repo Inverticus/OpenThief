@@ -1,5 +1,6 @@
 // Game/Class_10E69BA0_3.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_1096A960.h"
 #include "Game/cString.h"
 #include "Game/Class_10AF7F80.h"
@@ -12,11 +13,7 @@ struct List_10A5E900;
 class Class_10A5F040_Arg
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
     virtual Class_10AF7F80* Virtual5();
 
     char Unknown04[0x14];

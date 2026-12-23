@@ -3,12 +3,12 @@
 #ifndef GAME_ALLOCATOR_10FFA700_H
 #define GAME_ALLOCATOR_10FFA700_H
 
+#include "Core/VTable.h"
+
 class Allocator_10FFA700
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void Virtual3();
     virtual void* Alloc(int Size, int Tag);
     virtual void Free(void* Ptr, int Size, int Tag);

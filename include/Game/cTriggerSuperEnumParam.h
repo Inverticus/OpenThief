@@ -3,6 +3,8 @@
 #ifndef GAME_CTRIGGERSUPERENUMPARAM_H
 #define GAME_CTRIGGERSUPERENUMPARAM_H
 
+#include "Core/VTable.h"
+
 class Class_10E6C740_Member;
 
 class cTriggerSuperEnumParam
@@ -11,15 +13,10 @@ public:
     virtual void Virtual0();
     virtual void Virtual1();
     virtual int TestRelation(int A, const cTriggerSuperEnumParam* B);
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(3, 3);
     virtual void AdvanceCursor();
     virtual int IsDone();
-    virtual void Virtual8() = 0;
-    virtual void Virtual9() = 0;
-    virtual void Virtual10() = 0;
-    virtual void Virtual11() = 0;
+    UNKNOWN_VIRTUALS(8, 4);
     virtual void CopyValueFrom(const cTriggerSuperEnumParam* p1);
 
     Class_10E6C740_Member* m_SuperEnum;

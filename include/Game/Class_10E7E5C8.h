@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E7E5C8_H
 #define GAME_CLASS_10E7E5C8_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10E7E4E0.h"
 
 struct Struct_10B19300_Param;
@@ -10,10 +11,7 @@ struct Struct_10B19300_Param;
 class Class_10E7E5C8 : public Class_10E7E4E0
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
+    UNKNOWN_VIRTUALS(0, 4);
     virtual void Virtual4();
     virtual int OnAnimationEnd(int A, int B);
     virtual void Virtual6();

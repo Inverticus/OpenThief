@@ -3,6 +3,8 @@
 #ifndef GAME_CLASS_10E6C390_H
 #define GAME_CLASS_10E6C390_H
 
+#include "Core/VTable.h"
+
 class Object_10A84D10;
 struct Struct_10A84D10;
 struct Struct_10A85890;
@@ -10,16 +12,9 @@ struct Struct_10A85890;
 class Class_10E6C390
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual bool Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
+    UNKNOWN_VIRTUALS(4, 6);
     virtual void Virtual10();
     virtual void Virtual11();
     virtual void Virtual12();

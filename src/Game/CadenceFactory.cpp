@@ -1,6 +1,7 @@
 // Game/CadenceFactory.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/cString.h"
 #include "Game/Class_10D3F830.h"
 
@@ -21,10 +22,7 @@ struct Struct_10C48970
 class CadenceFactory
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
+    UNKNOWN_VIRTUALS(0, 4);
     virtual bool FUN_10c48970(Struct_10C48970& Name);
 
     char Unknown04[0x5c];

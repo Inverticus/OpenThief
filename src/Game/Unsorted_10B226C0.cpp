@@ -1,5 +1,6 @@
 // Game/Unsorted_10B226C0.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_10B228A0.h"
 #include "Game/Class_10E7A768.h"
 #include "Game/Object_10B22790.h"
@@ -7,10 +8,7 @@
 class cLockPickController
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
+    UNKNOWN_VIRTUALS(0, 4);
     virtual int Virtual4();
 };
 

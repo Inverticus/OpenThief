@@ -3,6 +3,8 @@
 #ifndef GAME_CLASS_10E9AFD0_H
 #define GAME_CLASS_10E9AFD0_H
 
+#include "Core/VTable.h"
+
 class Class_10E9B168;
 class FArchive;
 
@@ -11,21 +13,10 @@ class Class_10E9AFD0
 public:
     virtual ~Class_10E9AFD0() {}
     virtual bool FUN_10c3d590(Class_10E9B168* A) = 0;
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(2, 4);
     virtual void Virtual6();
     virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
+    UNKNOWN_VIRTUALS(8, 9);
     virtual void FUN_10c3db00(FArchive& Ar);
 
     int Unknown04;

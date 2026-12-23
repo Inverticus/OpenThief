@@ -3,16 +3,12 @@
 #ifndef GAME_CCONCAMERACONTROLLER_H
 #define GAME_CCONCAMERACONTROLLER_H
 
+#include "Core/VTable.h"
+
 class cConCameraController
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(0, 7);
     virtual void FUN_10aac110(int param);
     virtual void Virtual8();
     virtual bool FUN_10aace40(int Kind);

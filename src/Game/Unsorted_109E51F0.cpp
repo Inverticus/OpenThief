@@ -1,6 +1,7 @@
 // Game/Unsorted_109E51F0.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/Class_109E6D60.h"
 #include "Core/Core.h"
 
@@ -24,9 +25,7 @@ class WindowManager : public Class_109E6D60
 {
 public:
     virtual void Virtual0(int A, int B, int C);
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
+    UNKNOWN_VIRTUALS(1, 3);
     virtual void Virtual4(Class_10B45AD0* Window);
 
     void FUN_109e3d60(void* Window);

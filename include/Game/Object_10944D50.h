@@ -3,12 +3,12 @@
 #ifndef GAME_OBJECT_10944D50_H
 #define GAME_OBJECT_10944D50_H
 
+#include "Core/VTable.h"
+
 class Object_10944D50
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual int Virtual3();  // multiplied by Virtual4() for the buffer's size in bytes
     virtual int Virtual4();
     virtual void Virtual5();

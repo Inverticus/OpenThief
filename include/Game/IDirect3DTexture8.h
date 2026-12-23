@@ -3,6 +3,8 @@
 #ifndef GAME_IDIRECT3DTEXTURE8_H
 #define GAME_IDIRECT3DTEXTURE8_H
 
+#include "Core/VTable.h"
+
 struct Struct_10952740;
 struct Struct_10952740_Desc;
 
@@ -12,16 +14,7 @@ public:
     virtual long __stdcall Virtual0();
     virtual long __stdcall Virtual1();
     virtual long __stdcall Virtual2();
-    virtual long __stdcall Virtual3();
-    virtual long __stdcall Virtual4();
-    virtual long __stdcall Virtual5();
-    virtual long __stdcall Virtual6();
-    virtual long __stdcall Virtual7();
-    virtual long __stdcall Virtual8();
-    virtual long __stdcall Virtual9();
-    virtual long __stdcall Virtual10();
-    virtual long __stdcall Virtual11();
-    virtual long __stdcall Virtual12();
+    UNKNOWN_VIRTUALS(3, 10);
     virtual int __stdcall GetLevelCount();
     virtual int __stdcall GetLevelDesc(unsigned int Level, Struct_10952740_Desc* Desc);
     virtual long __stdcall Virtual15();

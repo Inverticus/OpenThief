@@ -3,16 +3,13 @@
 #ifndef GAME_CLOCKPICKCONTROLLER_H
 #define GAME_CLOCKPICKCONTROLLER_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10E7E538.h"
 
 class cLockPickController : public Class_10E7E538
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual int Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
 
     void ResetIfPending();
     void Reset();

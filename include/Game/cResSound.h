@@ -3,17 +3,14 @@
 #ifndef GAME_CRESSOUND_H
 #define GAME_CRESSOUND_H
 
+#include "Core/VTable.h"
+
 struct Struct_10C60E60;
 
 class cResSound
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(0, 6);
     virtual int FUN_10c61e50();
     virtual void FUN_10c60c90();
     virtual void ReleaseData();

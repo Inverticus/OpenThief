@@ -1,5 +1,6 @@
 // Game/Class_10E94E00_2.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_10E8BE68.h"
 #include "Game/Class_10E94E00.h"
 
@@ -10,10 +11,7 @@ class FArchive
 public:
     virtual ~FArchive();
     virtual void Serialize(void* V, int Length);
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(2, 4);
     virtual void Virtual6(UObject** Value);
     virtual void Virtual7(void* V);
 

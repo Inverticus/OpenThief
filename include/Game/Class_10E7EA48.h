@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E7EA48_H
 #define GAME_CLASS_10E7EA48_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10E7E4E0.h"
 
 struct Info_10B4E660;
@@ -10,18 +11,11 @@ struct Info_10B4E660;
 class Class_10E7EA48 : public Class_10E7E4E0
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void FUN_10b4e650(int p1);
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
+    UNKNOWN_VIRTUALS(4, 4);
     virtual int FUN_10b4e680(int p1);
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
+    UNKNOWN_VIRTUALS(9, 3);
     virtual void FUN_10b4e660(Info_10B4E660* Out);
 
     Class_10E7EA48* FUN_10b3d380();

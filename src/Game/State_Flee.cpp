@@ -1,6 +1,7 @@
 // Game/State_Flee.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/Class_10BB89D0.h"
 #include "Game/Class_10BE3FF0.h"
 #include "Game/Struct_10BE9AC0.h"
@@ -18,13 +19,7 @@ class State_Flee : public cTacticMoveToPoint
 {
 public:
     virtual void FUN_10be9ac0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
+    UNKNOWN_VIRTUALS(1, 7);
     virtual void FUN_10be9890();
 
     Class_10BB89D0* Unknown04;

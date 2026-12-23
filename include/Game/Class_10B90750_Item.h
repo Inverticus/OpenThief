@@ -3,18 +3,15 @@
 #ifndef GAME_CLASS_10B90750_ITEM_H
 #define GAME_CLASS_10B90750_ITEM_H
 
+#include "Core/VTable.h"
+
 class Class_10B90750_Result;
 struct Struct_10B90750_Vec;
 
 class Class_10B90750_Item
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(0, 6);
     virtual Class_10B90750_Result* Virtual6();
 
     Struct_10B90750_Vec* FUN_10da0840(char* A);

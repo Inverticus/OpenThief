@@ -3,13 +3,13 @@
 #ifndef GAME_CLASS_10AA6B50_DATA_H
 #define GAME_CLASS_10AA6B50_DATA_H
 
+#include "Core/VTable.h"
+
 class Class_10AA6B50_Data
 {
 public:
     virtual void Virtual0(int Arg0);
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
+    UNKNOWN_VIRTUALS(1, 3);
     virtual int Virtual4();
     virtual int Virtual5();
 };

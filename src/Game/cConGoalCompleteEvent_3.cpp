@@ -1,5 +1,6 @@
 // Game/cConGoalCompleteEvent_3.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_1090A780.h"
 #include "Game/Class_10AB3800.h"
 
@@ -10,9 +11,7 @@ void WriteString(void* Stream, int* Value);
 class cConGoalCompleteEvent
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void WriteFields(void* A, int B, int C);
 
     char Unknown04[4];

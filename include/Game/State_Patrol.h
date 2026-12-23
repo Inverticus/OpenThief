@@ -3,6 +3,7 @@
 #ifndef GAME_STATE_PATROL_H
 #define GAME_STATE_PATROL_H
 
+#include "Core/VTable.h"
 #include "Game/cTacticMoveToPoint.h"
 
 class Object_10BE9860;
@@ -13,25 +14,9 @@ class State_Patrol : public cTacticMoveToPoint
 public:
     virtual void StartTimer();
     virtual void FUN_10bef030();
-    virtual void Virtual2() = 0;
-    virtual void Virtual3() = 0;
-    virtual void Virtual4() = 0;
-    virtual void Virtual5() = 0;
-    virtual void Virtual6() = 0;
-    virtual void Virtual7() = 0;
+    UNKNOWN_VIRTUALS(2, 6);
     virtual void FUN_10becfd0();
-    virtual void Virtual9() = 0;
-    virtual void Virtual10() = 0;
-    virtual void Virtual11() = 0;
-    virtual void Virtual12() = 0;
-    virtual void Virtual13() = 0;
-    virtual void Virtual14() = 0;
-    virtual void Virtual15() = 0;
-    virtual void Virtual16() = 0;
-    virtual void Virtual17() = 0;
-    virtual void Virtual18() = 0;
-    virtual void Virtual19() = 0;
-    virtual void Virtual20() = 0;
+    UNKNOWN_VIRTUALS(9, 12);
     virtual void FUN_10becef0();
 
     void FUN_10bc4240(Struct_10BC4240_Param* A, bool B);

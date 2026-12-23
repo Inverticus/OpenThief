@@ -1,5 +1,6 @@
 // Game/Unsorted_10A84820.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_109022E0.h"
 #include "Game/Class_10E6C390.h"
 
@@ -33,9 +34,7 @@ class Class_10E6C390;
 class Class_10F46DA0
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void Virtual3(Class_10E6C390* Obj, int A, int B, int C);
 };
 
@@ -44,9 +43,7 @@ extern Class_10F46DA0* DAT_10f46da0;
 class cFlagElementLogic
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void Virtual3();
     virtual bool HasFlagName(const Class_109022E0& Name);
 

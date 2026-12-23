@@ -1,5 +1,6 @@
 // Game/Class_10E49ADC.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_10E49ADC.h"
 
 extern void* DAT_10e49adc[];
@@ -14,20 +15,7 @@ public:
     virtual void __stdcall Virtual0();
     virtual void __stdcall Virtual1();
     virtual void __stdcall Virtual2();
-    virtual void __stdcall Virtual3();
-    virtual void __stdcall Virtual4();
-    virtual void __stdcall Virtual5();
-    virtual void __stdcall Virtual6();
-    virtual void __stdcall Virtual7();
-    virtual void __stdcall Virtual8();
-    virtual void __stdcall Virtual9();
-    virtual void __stdcall Virtual10();
-    virtual void __stdcall Virtual11();
-    virtual void __stdcall Virtual12();
-    virtual void __stdcall Virtual13();
-    virtual void __stdcall Virtual14();
-    virtual void __stdcall Virtual15();
-    virtual void __stdcall Virtual16();
+    UNKNOWN_VIRTUALS(3, 14);
     virtual void __stdcall Virtual17(int A);
 };
 

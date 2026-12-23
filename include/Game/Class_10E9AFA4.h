@@ -3,12 +3,12 @@
 #ifndef GAME_CLASS_10E9AFA4_H
 #define GAME_CLASS_10E9AFA4_H
 
+#include "Core/VTable.h"
+
 class Class_10E9AFA4
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void Virtual3();
     virtual void Virtual4();
     virtual void FUN_10c3cfa0(int* p1, int* p2, int* p3);

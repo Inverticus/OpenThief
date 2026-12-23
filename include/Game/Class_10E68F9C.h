@@ -3,14 +3,13 @@
 #ifndef GAME_CLASS_10E68F9C_H
 #define GAME_CLASS_10E68F9C_H
 
+#include "Core/VTable.h"
 #include "Game/Struct_10A58450.h"
 
 class Class_10E68F9C
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual Struct_10A58450 FUN_10a58450();
     virtual float FUN_10b2be50();
 

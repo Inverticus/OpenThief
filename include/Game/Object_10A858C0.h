@@ -3,6 +3,8 @@
 #ifndef GAME_OBJECT_10A858C0_H
 #define GAME_OBJECT_10A858C0_H
 
+#include "Core/VTable.h"
+
 class Class_10A86210_Arg;
 
 class Object_10A858C0
@@ -18,12 +20,7 @@ public:
     virtual void Virtual7();
     virtual void Virtual8();
     virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
+    UNKNOWN_VIRTUALS(10, 6);
     virtual int Virtual16();
     virtual void Virtual17();
     virtual void Virtual18();

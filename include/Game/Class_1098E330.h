@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_1098E330_H
 #define GAME_CLASS_1098E330_H
 
+#include "Core/VTable.h"
 #include "Engine/EngineClasses.h"
 
 class Class_10970890;
@@ -11,18 +12,11 @@ class Class_1098E330 : public AActor
 {
 public:
     virtual void Virtual93();
-    virtual void Virtual94();
-    virtual void Virtual95();
-    virtual void Virtual96();
-    virtual void Virtual97();
+    UNKNOWN_VIRTUALS(94, 4);
     virtual void Virtual98();
-    virtual void Virtual99();
-    virtual void Virtual100();
-    virtual void Virtual101();
+    UNKNOWN_VIRTUALS(99, 3);
     virtual void Virtual102();
-    virtual void Virtual103();
-    virtual void Virtual104();
-    virtual int Virtual105();
+    UNKNOWN_VIRTUALS(103, 3);
 
     int GetPropertyValue(int Id, int* Out);
     Class_10970890* FUN_10991eb0();

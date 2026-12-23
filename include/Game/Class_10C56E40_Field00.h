@@ -3,6 +3,8 @@
 #ifndef GAME_CLASS_10C56E40_FIELD00_H
 #define GAME_CLASS_10C56E40_FIELD00_H
 
+#include "Core/VTable.h"
+
 class Class_10A9C200_Unknown00;
 
 class Class_10C56E40_Field00
@@ -19,9 +21,7 @@ public:
     virtual void Virtual8();
     virtual void Virtual9();
     virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
+    UNKNOWN_VIRTUALS(11, 3);
     virtual void Virtual14();
     virtual void Virtual15();
     virtual float Virtual16();

@@ -1,5 +1,6 @@
 // Game/cMotionControllerAnim_12.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Game/FCoords.h"
 
@@ -8,9 +9,7 @@ extern FCoords DAT_10f46de8;
 class cMotionControllerAnim
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void FUN_10c2f430(const FRotator& Rotation, float A, float B);
     virtual void Virtual4(const FVector& Direction, float A, float B);
 };

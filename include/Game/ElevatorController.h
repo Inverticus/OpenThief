@@ -3,6 +3,7 @@
 #ifndef GAME_ELEVATORCONTROLLER_H
 #define GAME_ELEVATORCONTROLLER_H
 
+#include "Core/VTable.h"
 #include "Core/Core.h"
 
 struct Struct_10E89478_Unknown08;
@@ -10,14 +11,7 @@ struct Struct_10E89478_Unknown08;
 class ElevatorController
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
+    UNKNOWN_VIRTUALS(0, 8);
     virtual void saveControllerState();
 
     char Unknown04[4];

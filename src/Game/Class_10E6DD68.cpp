@@ -1,16 +1,12 @@
 // Game/Class_10E6DD68.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_10E6DD68.h"
 
 class Class_10AB0150_Member
 {
 public:
-    virtual void Virtual0() = 0;
-    virtual void Virtual1() = 0;
-    virtual void Virtual2() = 0;
-    virtual void Virtual3() = 0;
-    virtual void Virtual4() = 0;
-    virtual void Virtual5() = 0;
+    UNKNOWN_VIRTUALS(0, 6);
     virtual void Virtual6() = 0;
 };
 

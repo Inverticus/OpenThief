@@ -1,6 +1,7 @@
 // Game/cConNoteEvent_5.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/Class_10B36120.h"
 #include "Game/Class_1090A780.h"
 
@@ -14,10 +15,7 @@ class cConNoteEvent
 {
 public:
     virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(1, 4);
     virtual int FUN_10aaac20(Class_10AAAC20_Param* Param);
 
     Class_10B36120 Unknown04;

@@ -3,15 +3,14 @@
 #ifndef GAME_CLASS_10B4C620_H
 #define GAME_CLASS_10B4C620_H
 
+#include "Core/VTable.h"
+
 class Class_1098E330;
 
 class Class_10B4C620
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
+    UNKNOWN_VIRTUALS(0, 4);
     virtual void Virtual4();
 
     int FUN_10b3add0(unsigned char Value);

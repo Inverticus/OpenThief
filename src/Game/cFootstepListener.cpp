@@ -1,6 +1,7 @@
 // Game/cFootstepListener.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Engine/EngineClasses.h"
 #include "Game/Class_10AF7F80.h"
 #include "Game/Class_10BA9FD0.h"
@@ -19,11 +20,7 @@ extern char DAT_10e6b668[];
 class Class_10F46DA0
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
     virtual void Virtual5(int A, int B, int C, int D);
 };
 
@@ -36,11 +33,7 @@ int FUN_10af3690(const char* A, const char* B);
 class Class_10A6AC80_Param
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
     virtual void Virtual5();
 
     char Pad04[0x20];

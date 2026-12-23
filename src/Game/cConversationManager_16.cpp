@@ -1,5 +1,6 @@
 // Game/cConversationManager_16.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_10A86210_Arg.h"
 
 class Class_109022E0;
@@ -29,25 +30,17 @@ public:
     virtual void Virtual7();
     virtual void Virtual8();
     virtual void FUN_10a12fd0(int Param);
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
+    UNKNOWN_VIRTUALS(10, 4);
     virtual void Virtual14(int A, int* B);
     virtual void Virtual15();
     virtual int AddChild(int Value);
     virtual void Virtual17();
     virtual int FUN_10a13090(int Param);
     virtual int FUN_10a130d0(int Param);
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
+    UNKNOWN_VIRTUALS(20, 3);
     virtual Class_10E5D548_Unknown10* FindChildByKey(int A);
     virtual Struct_10A13110* FindEntryByKey(int Key);
-    virtual void Virtual25();
-    virtual void Virtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
+    UNKNOWN_VIRTUALS(25, 4);
     virtual void FUN_10a13480(int Param);
     virtual void Virtual30();
     virtual void Virtual31();

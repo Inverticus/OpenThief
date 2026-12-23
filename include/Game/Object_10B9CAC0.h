@@ -3,53 +3,24 @@
 #ifndef GAME_OBJECT_10B9CAC0_H
 #define GAME_OBJECT_10B9CAC0_H
 
+#include "Core/VTable.h"
+
 class cString;
 
 class Object_10B9CAC0
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
+    UNKNOWN_VIRTUALS(4, 7);
     virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-    virtual void Virtual25();
-    virtual void Virtual26();
-    virtual void Virtual27();
+    UNKNOWN_VIRTUALS(12, 16);
     virtual void Virtual28();
-    virtual void Virtual29();
-    virtual void Virtual30();
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
+    UNKNOWN_VIRTUALS(29, 5);
     virtual void Virtual34();
     // The call sites pass a cString and an int; one of them returns the result.
     virtual int Virtual35(const cString& A, int B);
-    virtual void Virtual36();
-    virtual void Virtual37();
-    virtual void Virtual38();
-    virtual void Virtual39();
-    virtual void Virtual40();
+    UNKNOWN_VIRTUALS(36, 5);
     virtual void Virtual41();
     virtual void Virtual42();
     virtual void Virtual43();
@@ -58,12 +29,7 @@ public:
     virtual void Virtual46();
     virtual void Virtual47();
     virtual void Virtual48();
-    virtual void Virtual49();
-    virtual void Virtual50();
-    virtual void Virtual51();
-    virtual void Virtual52();
-    virtual void Virtual53();
-    virtual void Virtual54();
+    UNKNOWN_VIRTUALS(49, 6);
     virtual bool Virtual55(int A);
     virtual bool Virtual56(int A);
 };

@@ -3,14 +3,14 @@
 #ifndef GAME_CLASS_10C62290_H
 #define GAME_CLASS_10C62290_H
 
+#include "Core/VTable.h"
+
 class cString;
 
 class Class_10C62290
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void Virtual3(const cString& A);
 
     Class_10C62290(int A);

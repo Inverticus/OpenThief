@@ -1,6 +1,7 @@
 // Game/cTriggerLinkParam_3.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/cString.h"
 #include "Game/Class_10E6BF84.h"
 
@@ -11,12 +12,7 @@ void FUN_10d3d230(void* Stream, unsigned char Value);
 class cTriggerLinkParam : public Class_10E6BF84
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(0, 6);
     virtual int IsLoaded();
     virtual void Virtual7();
     virtual void Save(int A, void* Stream);

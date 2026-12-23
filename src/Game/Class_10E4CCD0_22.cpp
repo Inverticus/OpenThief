@@ -1,5 +1,6 @@
 // Game/Class_10E4CCD0_22.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_10E948D8.h"
 
 // Ion Storm's placement new and its delete (0x10905C10; the delete folded into ::operator delete).
@@ -58,34 +59,20 @@ public:
     virtual Class_10E95898* FUN_10b98f60(Struct_10B98E00* A, int B, bool C);
     virtual void Virtual4();
     virtual cYellowAlert* FUN_10b990d0(Struct_10B98E00* A);
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
+    UNKNOWN_VIRTUALS(6, 4);
     virtual State_PlayAnim* CreatePlayAnimState(Struct_10B98E00* A, int B, bool C);
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
+    UNKNOWN_VIRTUALS(11, 6);
     virtual State_PatrolLook* CreatePatrolLookState(Struct_10B98E00* A, int B, int C, int D, int E, int F, int G);
     virtual void Virtual18();
     virtual State_Gassed* CreateGassedState(Struct_10B98E00* A, int B);
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
+    UNKNOWN_VIRTUALS(20, 3);
     virtual Class_10E93878* FUN_10b99ce0(Struct_10B98E00* A);
-    virtual void Virtual24();
-    virtual void Virtual25();
-    virtual void Virtual26();
+    UNKNOWN_VIRTUALS(24, 3);
     virtual State_SearchLook* CreateSearchLookState(int A);
     virtual void Virtual28();
     virtual void Virtual29();
     virtual cSampleStats* FUN_10b980e0(int A);
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
+    UNKNOWN_VIRTUALS(31, 3);
     virtual State_PlayAction* CreatePlayActionState(Struct_10B98E00* A, bool B, bool C);
     virtual cCombatBase* FUN_10b98170(Struct_10B98E00* A);
     virtual void Virtual36();

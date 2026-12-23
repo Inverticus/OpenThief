@@ -3,6 +3,8 @@
 #ifndef GAME_OBJECT_10B4CA50_A_H
 #define GAME_OBJECT_10B4CA50_A_H
 
+#include "Core/VTable.h"
+
 class Class_10B21580;
 class Class_10B21820;
 class FString;
@@ -17,17 +19,7 @@ public:
     virtual void Virtual4(Class_10B21580* A, Class_10B21820* B, FString* C, FString* D, const FString& E, int F, int G);
     virtual void Virtual5();
     virtual void Virtual6(int A);
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
+    UNKNOWN_VIRTUALS(7, 11);
     virtual void Virtual18(int A, int B);
 };
 

@@ -1,5 +1,6 @@
 // Game/Unsorted_10947670.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_10948190.h"
 #include "Game/Class_109475E0.h"
 #include "Game/Class_109480B0.h"
@@ -10,11 +11,7 @@ void operator delete(void* Ptr);
 class Class_109480B0_Unknown54
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
     virtual ~Class_109480B0_Unknown54();
 };
 

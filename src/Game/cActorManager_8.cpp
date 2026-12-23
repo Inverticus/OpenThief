@@ -1,6 +1,7 @@
 // Game/cActorManager_8.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Engine/EngineClasses.h"
 #include "Game/Class_10AAB5C0.h"
@@ -36,9 +37,7 @@ public:
     virtual void Virtual8(int A, int B, int C);
     virtual void FUN_10a4c500(cIntArray* Array);
     virtual Struct_10A4C940_Owner* GetOwner(unsigned int Key);
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
+    UNKNOWN_VIRTUALS(11, 3);
     virtual void Virtual14(int* Out, int A);
     virtual void Virtual15(int A, int B, int C);
     virtual void Virtual16(int A, int B, int C);

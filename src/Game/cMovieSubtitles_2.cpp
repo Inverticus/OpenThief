@@ -14,11 +14,13 @@ public:
     int Unknown140;
 };
 
+extern float DAT_10e7bbc4;
+
 // FUNCTION: 0x10B31520 ?UpdateSecond@cMovieSubtitles@@QAEXM@Z
 void cMovieSubtitles::UpdateSecond(float A)
 {
     Unknown13C += A;
-    if (Unknown13C >= 1.0f)
+    if (Unknown13C >= DAT_10e7bbc4)
     {
         Unknown13C = 0.0f;
         if (Unknown134)

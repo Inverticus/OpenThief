@@ -1,6 +1,7 @@
 // Game/cMissionStatsPane_2.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Game/Class_10AF7F80.h"
 #include "Game/Class_10905A90_Member.h"
@@ -65,9 +66,7 @@ class WindowManager : public Class_109E6D60
 {
 public:
     virtual void Virtual0(int A, int B, int C);
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
+    UNKNOWN_VIRTUALS(1, 3);
     virtual void Virtual4(Class_10B45AD0* Window);
 
     Class_10B65E90_Unknown200* FUN_109e6f40(cString* A, Class_10E84978* B);
@@ -102,9 +101,7 @@ class Class_10E84978
 {
 public:
     virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
+    UNKNOWN_VIRTUALS(1, 3);
 
     char Pad04[0xB4];
     cIntArray Unknown0B8;

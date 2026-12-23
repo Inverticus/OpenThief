@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E6AC50_H
 #define GAME_CLASS_10E6AC50_H
 
+#include "Core/VTable.h"
 #include "Game/Base_10A62CB0.h"
 
 class Object_10A632E0;
@@ -11,13 +12,7 @@ class Class_10E6AC50 : public Base_10A62CB0
 {
 public:
     virtual ~Class_10E6AC50();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
+    UNKNOWN_VIRTUALS(1, 7);
     virtual void Virtual8();
     virtual void ResetItems();
     virtual void Virtual10();

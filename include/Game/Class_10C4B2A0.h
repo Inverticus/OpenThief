@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10C4B2A0_H
 #define GAME_CLASS_10C4B2A0_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10C4D140.h"
 
 class Class_10C66610_Obj;
@@ -20,10 +21,7 @@ public:
     virtual void Virtual7();
     virtual void Virtual8();
     virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
+    UNKNOWN_VIRTUALS(10, 4);
     virtual Class_10C66610_Obj* Virtual14();
 
     Class_10C4B2A0();

@@ -1,6 +1,7 @@
 // Game/Unsorted_10940E50.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/cString.h"
 #include "Game/Class_10DB58F0.h"
 
@@ -38,17 +39,10 @@ public:
     virtual int __stdcall Virtual0();
     virtual int __stdcall Virtual1();
     virtual int __stdcall Virtual2();
-    virtual int __stdcall Virtual3();
-    virtual int __stdcall Virtual4();
-    virtual int __stdcall Virtual5();
-    virtual int __stdcall Virtual6();
-    virtual int __stdcall Virtual7();
+    UNKNOWN_VIRTUALS(3, 5);
     virtual int __stdcall Virtual8();
     virtual int __stdcall Virtual9();
-    virtual int __stdcall Virtual10();
-    virtual int __stdcall Virtual11();
-    virtual int __stdcall Virtual12();
-    virtual int __stdcall Virtual13();
+    UNKNOWN_VIRTUALS(10, 4);
     virtual int __stdcall Virtual14(int A, Struct_10940E50_Info* Info);
 };
 

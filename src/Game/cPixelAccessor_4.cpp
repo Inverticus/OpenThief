@@ -1,6 +1,7 @@
 // Game/cPixelAccessor_4.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Core/Core.h"
 
 class cPixelAccessor
@@ -8,11 +9,7 @@ class cPixelAccessor
 public:
     virtual void Virtual0();
     virtual void Virtual1(int A, int B, int C, DWORD D);
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(2, 5);
     virtual void SetPixelColor(int A, int B, int C, FVector* D, FLOAT E);
 };
 

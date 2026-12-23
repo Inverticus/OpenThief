@@ -3,6 +3,8 @@
 #ifndef GAME_CLASS_10A37F30_H
 #define GAME_CLASS_10A37F30_H
 
+#include "Core/VTable.h"
+
 class cString;
 class Class_10A382D0;
 struct Struct_10A378B0;
@@ -10,21 +12,7 @@ struct Struct_10A378B0;
 class Class_10A37F30
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
+    UNKNOWN_VIRTUALS(0, 15);
     virtual float Virtual15();
 
     void FUN_10a37f30(Struct_10A378B0* A);

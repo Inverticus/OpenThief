@@ -3,6 +3,8 @@
 #ifndef GAME_CCONVERSATIONMANAGER_H
 #define GAME_CCONVERSATIONMANAGER_H
 
+#include "Core/VTable.h"
+
 class Class_109022E0;
 class Class_10919B80;
 class cFlagElementLogic;
@@ -22,10 +24,7 @@ public:
     virtual void Virtual7();
     virtual void Virtual8();
     virtual void FUN_10a12fd0(int Param);
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
+    UNKNOWN_VIRTUALS(10, 4);
     virtual void Virtual14(int A, int* B);
     virtual void Virtual15();
     virtual int AddChild(int Value);
@@ -37,10 +36,7 @@ public:
     virtual void Virtual22();
     virtual Class_10E5D548_Unknown10* FindChildByKey(int A);
     virtual Struct_10A13110* FindEntryByKey(int Key);
-    virtual void Virtual25();
-    virtual void Virtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
+    UNKNOWN_VIRTUALS(25, 4);
     virtual void FUN_10a13480(int Param);
     void ResolvePending();
 

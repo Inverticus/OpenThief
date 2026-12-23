@@ -3,24 +3,16 @@
 #ifndef GAME_OBJECT_10C2F4F0_H
 #define GAME_OBJECT_10C2F4F0_H
 
+#include "Core/VTable.h"
+
 class Object_10C2F4F0
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
     virtual int Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
+    UNKNOWN_VIRTUALS(6, 4);
     virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
+    UNKNOWN_VIRTUALS(11, 4);
     virtual int Virtual15();
 
     char Unknown04[0x18];

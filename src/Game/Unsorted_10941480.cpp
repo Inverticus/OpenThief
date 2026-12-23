@@ -1,5 +1,6 @@
 // Game/Unsorted_10941480.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_10941480.h"
 
 struct D3DXMATRIX;
@@ -42,89 +43,35 @@ enum D3DPRIMITIVETYPE
 class IDirect3DDevice8
 {
 public:
-    virtual int __stdcall Virtual0();
-    virtual int __stdcall Virtual1();
-    virtual int __stdcall Virtual2();
-    virtual int __stdcall Virtual3();
-    virtual int __stdcall Virtual4();
-    virtual int __stdcall Virtual5();
-    virtual int __stdcall Virtual6();
-    virtual int __stdcall Virtual7();
-    virtual int __stdcall Virtual8();
-    virtual int __stdcall Virtual9();
-    virtual int __stdcall Virtual10();
-    virtual int __stdcall Virtual11();
+    UNKNOWN_VIRTUALS(0, 12);
     virtual int __stdcall ShowCursor(int Show);
-    virtual int __stdcall Virtual13();
-    virtual int __stdcall Virtual14();
-    virtual int __stdcall Virtual15();
-    virtual int __stdcall Virtual16();
-    virtual int __stdcall Virtual17();
-    virtual int __stdcall Virtual18();
-    virtual int __stdcall Virtual19();
+    UNKNOWN_VIRTUALS(13, 7);
     virtual long __stdcall CreateTexture(unsigned int Width, unsigned int Height, unsigned int Levels, unsigned long Usage, int Format, int Pool, IDirect3DTexture8** ppTexture);
     virtual int __stdcall Virtual21();
     virtual int __stdcall Virtual22();
     virtual long __stdcall CreateVertexBuffer(unsigned int Length, unsigned long Usage, unsigned long FVF, int Pool, IDirect3DVertexBuffer8** ppVertexBuffer);
-    virtual int __stdcall Virtual24();
-    virtual int __stdcall Virtual25();
-    virtual int __stdcall Virtual26();
+    UNKNOWN_VIRTUALS(24, 3);
     virtual long __stdcall CreateImageSurface(unsigned int Width, unsigned int Height, int Format, IDirect3DSurface8** ppSurface);
-    virtual int __stdcall Virtual28();
-    virtual int __stdcall Virtual29();
-    virtual int __stdcall Virtual30();
+    UNKNOWN_VIRTUALS(28, 3);
     virtual long __stdcall SetRenderTarget(IDirect3DSurface8* RenderTarget, IDirect3DSurface8* ZStencil);
-    virtual int __stdcall Virtual32();
-    virtual int __stdcall Virtual33();
-    virtual int __stdcall Virtual34();
-    virtual int __stdcall Virtual35();
-    virtual int __stdcall Virtual36();
+    UNKNOWN_VIRTUALS(32, 5);
     virtual long __stdcall SetTransform(int State, const D3DXMATRIX* pMatrix);
     virtual int __stdcall Virtual38();
     virtual int __stdcall Virtual39();
     virtual int __stdcall SetViewport(const Struct_10924210* Viewport);
-    virtual long __stdcall Virtual41();
-    virtual long __stdcall Virtual42();
-    virtual long __stdcall Virtual43();
-    virtual long __stdcall Virtual44();
-    virtual long __stdcall Virtual45();
-    virtual long __stdcall Virtual46();
-    virtual long __stdcall Virtual47();
-    virtual long __stdcall Virtual48();
-    virtual long __stdcall Virtual49();
+    UNKNOWN_VIRTUALS(41, 9);
     virtual long __stdcall SetRenderState(unsigned long State, unsigned long Value);
-    virtual long __stdcall Virtual51();
-    virtual long __stdcall Virtual52();
-    virtual long __stdcall Virtual53();
-    virtual long __stdcall Virtual54();
-    virtual long __stdcall Virtual55();
-    virtual long __stdcall Virtual56();
-    virtual long __stdcall Virtual57();
-    virtual long __stdcall Virtual58();
-    virtual long __stdcall Virtual59();
-    virtual long __stdcall Virtual60();
+    UNKNOWN_VIRTUALS(51, 10);
     virtual long __stdcall SetTexture(unsigned long Stage, IDirect3DBaseTexture8* Texture);
-    virtual long __stdcall Virtual62();
-    virtual long __stdcall Virtual63();
-    virtual long __stdcall Virtual64();
-    virtual long __stdcall Virtual65();
-    virtual long __stdcall Virtual66();
-    virtual long __stdcall Virtual67();
-    virtual long __stdcall Virtual68();
-    virtual long __stdcall Virtual69();
+    UNKNOWN_VIRTUALS(62, 8);
     virtual long __stdcall DrawPrimitive(D3DPRIMITIVETYPE PrimitiveType, unsigned int StartVertex, unsigned int PrimitiveCount);
     virtual long __stdcall DrawIndexedPrimitive(D3DPRIMITIVETYPE PrimitiveType, unsigned int MinIndex, unsigned int NumVertices, unsigned int StartIndex, unsigned int PrimitiveCount);
-    virtual long __stdcall Virtual72();
-    virtual long __stdcall Virtual73();
-    virtual long __stdcall Virtual74();
-    virtual long __stdcall Virtual75();
+    UNKNOWN_VIRTUALS(72, 4);
     virtual long __stdcall SetVertexShader(unsigned long Handle);
     virtual long __stdcall Virtual77();
     virtual int __stdcall Virtual78(int Handle);
     virtual long __stdcall SetVertexShaderConstant(unsigned long Register, const void* pConstantData, unsigned long ConstantCount);
-    virtual long __stdcall Virtual80();
-    virtual long __stdcall Virtual81();
-    virtual long __stdcall Virtual82();
+    UNKNOWN_VIRTUALS(80, 3);
     virtual long __stdcall SetStreamSource(unsigned int StreamNumber, IDirect3DVertexBuffer8* StreamData, unsigned int Stride);
     virtual long __stdcall Virtual84();
     virtual long __stdcall SetIndices(IDirect3DIndexBuffer8* IndexData, unsigned int BaseVertexIndex);

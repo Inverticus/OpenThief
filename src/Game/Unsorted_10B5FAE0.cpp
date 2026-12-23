@@ -3,6 +3,7 @@
 
 // The HUD window: the list base class with the two settings the base copies into it.
 
+#include "Core/VTable.h"
 #include "Game/Class_10B5E2E0.h"
 #include "Game/Class_109E6D60.h"
 #include "Game/Class_10F3A3D8.h"
@@ -140,11 +141,7 @@ public:
     virtual void Virtual3(int A);
     virtual int Virtual4();
     virtual void Virtual5(int A, int B, float C);
-    virtual int Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
+    UNKNOWN_VIRTUALS(6, 5);
     virtual Struct_10A37780_Field20* Virtual11(APlayerPawn* A);
     virtual Struct_10A37780_Field20* Virtual12();
 
@@ -198,45 +195,10 @@ public:
     virtual void Virtual3();
     virtual void Virtual4();
     virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
+    UNKNOWN_VIRTUALS(6, 5);
     virtual void Virtual11();
     virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-    virtual void Virtual25();
-    virtual void Virtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
-    virtual void Virtual29();
-    virtual void Virtual30();
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
-    virtual void Virtual34();
-    virtual void Virtual35();
-    virtual void Virtual36();
-    virtual void Virtual37();
-    virtual void Virtual38();
-    virtual void Virtual39();
-    virtual void Virtual40();
-    virtual void Virtual41();
-    virtual void Virtual42();
-    virtual void Virtual43();
-    virtual void Virtual44();
+    UNKNOWN_VIRTUALS(13, 32);
     virtual cT3SubtitleWindow* Virtual45(const cString& Name);
 };
 

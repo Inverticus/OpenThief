@@ -1,6 +1,8 @@
 // Game/VBPoolStaticPermanent_3.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
+
 #include <vector>
 
 class Class_10933450_Resource
@@ -31,10 +33,7 @@ public:
     virtual void Virtual0();
     virtual void Virtual1();
     virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(3, 4);
     virtual void FUN_10933450();
 
     char Unknown04[0x10];

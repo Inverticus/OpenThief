@@ -3,6 +3,7 @@
 #ifndef GAME_CTRIGGERBOOLPROPERTYPARAM_H
 #define GAME_CTRIGGERBOOLPROPERTYPARAM_H
 
+#include "Core/VTable.h"
 #include "Game/cString.h"
 #include "Game/Class_10E6BF84.h"
 
@@ -10,11 +11,7 @@ class cTriggerBoolPropertyParam : public Class_10E6BF84
 {
 public:
     virtual ~cTriggerBoolPropertyParam();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(1, 5);
     virtual void FUN_10a8bf80();
     virtual int IsLoaded();
     virtual cString FUN_10a8bbc0();

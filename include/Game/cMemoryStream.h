@@ -3,6 +3,7 @@
 #ifndef GAME_CMEMORYSTREAM_H
 #define GAME_CMEMORYSTREAM_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10E4E098.h"
 
 class cMemoryStream : public Class_10E4E098
@@ -13,13 +14,9 @@ public:
     virtual void Virtual2();
     virtual void Virtual3();
     virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
+    UNKNOWN_VIRTUALS(5, 3);
     virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
+    UNKNOWN_VIRTUALS(9, 3);
     virtual int IsAtEnd();
     virtual void Virtual13();
 

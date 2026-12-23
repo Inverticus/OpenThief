@@ -3,6 +3,8 @@
 #ifndef GAME_CLASS_10A37780_H
 #define GAME_CLASS_10A37780_H
 
+#include "Core/VTable.h"
+
 class APlayerPawn;
 class FArchive;
 struct Struct_10A37780_Field20;
@@ -10,9 +12,7 @@ struct Struct_10A37780_Field20;
 class Class_10A37780
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void Virtual3(int A);
     virtual int Virtual4();
     virtual void Virtual5(int A, int B, float C);

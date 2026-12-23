@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E7C178_H
 #define GAME_CLASS_10E7C178_H
 
+#include "Core/VTable.h"
 #include "Game/cString.h"
 
 class Class_10E7C178
@@ -12,9 +13,7 @@ public:
     virtual void Virtual1();
     virtual void Virtual2();
     virtual cString GetClassName();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(4, 3);
     virtual int IsDone();
     virtual cString GetCurrent();
     virtual int IsInventoryClass();

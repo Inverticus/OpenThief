@@ -1,5 +1,6 @@
 // Game/Unsorted_10AA84E0.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/cString.h"
 #include "Game/Class_10AB37D0.h"
 
@@ -10,9 +11,7 @@ void WriteString(void* A, int* B);
 class Class_10E6C290
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void WriteToStream(void* A, int, int);
 
     char Unknown04[4];

@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E98F90_H
 #define GAME_CLASS_10E98F90_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10E98D08.h"
 
 class FArchive;
@@ -17,11 +18,7 @@ public:
     virtual void Virtual4();
     virtual void Virtual5();
     virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
+    UNKNOWN_VIRTUALS(7, 5);
     virtual bool Matches(int A);
 
     int Unknown04;

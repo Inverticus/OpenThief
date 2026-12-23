@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E98DE0_H
 #define GAME_CLASS_10E98DE0_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10E98D08.h"
 #include "Game/Struct_10BA91E0.h"
 
@@ -16,18 +17,7 @@ public:
     virtual void Virtual1();
     virtual void Virtual2();
     virtual int IsWithinRange(Class_10E98DE0* Other);
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
+    UNKNOWN_VIRTUALS(4, 12);
     virtual bool FUN_10c1afe0();
 
     int Unknown04;

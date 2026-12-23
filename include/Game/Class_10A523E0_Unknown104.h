@@ -3,14 +3,14 @@
 #ifndef GAME_CLASS_10A523E0_UNKNOWN104_H
 #define GAME_CLASS_10A523E0_UNKNOWN104_H
 
+#include "Core/VTable.h"
+
 class FVector;
 
 class Class_10A523E0_Unknown104
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual FVector Virtual3();
 };
 

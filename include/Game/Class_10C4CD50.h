@@ -3,26 +3,20 @@
 #ifndef GAME_CLASS_10C4CD50_H
 #define GAME_CLASS_10C4CD50_H
 
+#include "Core/VTable.h"
+
 class Class_10C66790_Result;
 struct Class_10E6C610;
 
 class Class_10C4CD50
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
     virtual void Virtual5();
     virtual void Virtual6();
     virtual void Virtual7();
     virtual void Virtual8(Class_10E6C610* Event);
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
+    UNKNOWN_VIRTUALS(9, 5);
     virtual Class_10C66790_Result* Virtual14();
 };
 

@@ -30,7 +30,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from common import Project  # noqa: E402
 
-FUNCTION_LINE = re.compile(r"^// FUNCTION: 0x[0-9A-Fa-f]{8} (\S+)", re.M)
+FUNCTION_LINE = re.compile(r"^// FUNCTION: 0x([0-9A-Fa-f]{8})(?: (\S+))?", re.M)
+GAP = re.compile(r"^\s+UNKNOWN_VIRTUALS\(\d+, (\d+)\);", re.M)
 ADDRESS_NAME = re.compile(r"[0-9A-Fa-f]{8}")  # a name that carries an address is a placeholder
 PLACEHOLDER_METHOD = re.compile(r"^(?:FUN_[0-9A-Fa-f]{8}|Virtual\d+|Unknown\d+)$")
 PLACEHOLDER_FIELD = re.compile(r"^(?:Unknown|Pad|Unk|Field)_?[0-9A-Fa-f]+$", re.I)
@@ -61,7 +62,9 @@ def split_name(decorated: str):
 def measure(p: Project) -> dict:
     functions = {"total": 0, "named": 0, "placeholder": 0, "placeholder_class": 0, "readable": 0}
     for unit in sorted(p.src_dir.rglob("*.cpp")):
-        for decorated in FUNCTION_LINE.findall(unit.read_text(encoding="utf-8", errors="replace")):
+        for address, decorated in FUNCTION_LINE.findall(unit.read_text(encoding="utf-8", errors="replace")):
+            if not decorated:  # a clean file (clean.py): symbols.txt has the name
+                decorated = p.by_addr[int(address, 16)].name
             name, cls, special = split_name(decorated)
             functions["total"] += 1
             name_ok = special or not PLACEHOLDER_METHOD.match(name or "")
@@ -72,10 +75,11 @@ def measure(p: Project) -> dict:
     classes = {"total": 0, "named": 0}
     fields = {"total": 0, "named": 0}
     slots = {"total": 0, "named": 0}
-    for header in sorted((p.include_dir / "Game").glob("*.h")):
+    for header in sorted((p.include_dir / "Game").rglob("*.h")):
         classes["total"] += 1
         classes["named"] += not placeholder_class(header.stem)
         text = header.read_text(encoding="utf-8", errors="replace")
+        slots["total"] += sum(int(n) for n in GAP.findall(text))
         for name in VIRTUAL.findall(text):
             slots["total"] += 1
             slots["named"] += not re.match(r"^Virtual\d+$", name)

@@ -3,12 +3,12 @@
 #ifndef GAME_CLASS_109E4860_PRIMARY_H
 #define GAME_CLASS_109E4860_PRIMARY_H
 
+#include "Core/VTable.h"
+
 class Class_109E4860_Primary
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void Virtual3();
 };
 

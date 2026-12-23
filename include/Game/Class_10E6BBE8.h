@@ -3,6 +3,8 @@
 #ifndef GAME_CLASS_10E6BBE8_H
 #define GAME_CLASS_10E6BBE8_H
 
+#include "Core/VTable.h"
+
 class AActor;
 class Object_10A75810_B;
 class Object_10A75810_C;
@@ -19,10 +21,7 @@ public:
     virtual void Virtual6();
     virtual void Virtual7(int A);
     virtual void FUN_10a75810(AActor* A, Object_10A75810_B* B, Object_10A75810_C* C);
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
+    UNKNOWN_VIRTUALS(9, 4);
     virtual int FUN_10a76490(int A, int B, int C);
     virtual void Virtual14();
     virtual void FUN_10a757b0(int A);

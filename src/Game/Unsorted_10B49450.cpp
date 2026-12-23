@@ -1,6 +1,7 @@
 // Game/Unsorted_10B49450.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "T3Player/T3PlayerClasses.h"
 
 struct Struct_10B4A260
@@ -15,18 +16,9 @@ struct Struct_10B4A260
 class Class_10E7E730
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
+    UNKNOWN_VIRTUALS(0, 4);
     virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
+    UNKNOWN_VIRTUALS(5, 7);
     virtual void FUN_10b4a260(Struct_10B4A260* Out);
 
     int Unknown04;
@@ -47,10 +39,7 @@ struct Info_10B49D70
 class Class_10E7E6A0
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
+    UNKNOWN_VIRTUALS(0, 4);
     virtual int Virtual4();
 
     void ReleaseArm(AGarrett* Garrett);

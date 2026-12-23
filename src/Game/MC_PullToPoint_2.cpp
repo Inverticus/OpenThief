@@ -1,5 +1,6 @@
 // Game/MC_PullToPoint_2.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_10C7D570.h"
 #include "Game/Class_10c380d0_Member.h"
 #include "Game/Struct_10C05A50.h"
@@ -20,9 +21,7 @@ public:
 class MC_PullToPoint : public Class_10C270C0
 {
 public:
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
+    UNKNOWN_VIRTUALS(1, 3);
     virtual void CheckDistance();
 
     char Unknown08[0x50];

@@ -1,5 +1,6 @@
 // Game/Unsorted_10917D80.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/IDirect3DSurface8.h"
 #include "Game/Class_10924E80.h"
 
@@ -12,31 +13,10 @@ struct Struct_10917E40
 class IDirect3DDevice8
 {
 public:
-    virtual int __stdcall Virtual0();
-    virtual int __stdcall Virtual1();
-    virtual int __stdcall Virtual2();
-    virtual int __stdcall Virtual3();
-    virtual int __stdcall Virtual4();
-    virtual int __stdcall Virtual5();
-    virtual int __stdcall Virtual6();
-    virtual int __stdcall Virtual7();
-    virtual int __stdcall Virtual8();
+    UNKNOWN_VIRTUALS(0, 9);
     virtual int __stdcall Virtual9();
     virtual int __stdcall Virtual10();
-    virtual int __stdcall Virtual11();
-    virtual int __stdcall Virtual12();
-    virtual int __stdcall Virtual13();
-    virtual int __stdcall Virtual14();
-    virtual int __stdcall Virtual15();
-    virtual int __stdcall Virtual16();
-    virtual int __stdcall Virtual17();
-    virtual int __stdcall Virtual18();
-    virtual int __stdcall Virtual19();
-    virtual int __stdcall Virtual20();
-    virtual int __stdcall Virtual21();
-    virtual int __stdcall Virtual22();
-    virtual int __stdcall Virtual23();
-    virtual int __stdcall Virtual24();
+    UNKNOWN_VIRTUALS(11, 14);
     virtual int __stdcall Virtual25(unsigned Width, unsigned Height, int Format, int MultiSample, int Lockable, IDirect3DSurface8** Surface);
     virtual int __stdcall Virtual26();
     virtual int __stdcall Virtual27();

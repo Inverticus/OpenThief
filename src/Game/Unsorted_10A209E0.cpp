@@ -2,6 +2,7 @@
 // Declarations above the functions belong in include/ once they settle.
 
 #include <new>
+#include "Core/VTable.h"
 #include "Game/Class_10905A90_Member.h"
 
 // A point: three coordinates.
@@ -49,9 +50,7 @@ public:
     Class_10E4A668();
 
     // The vtable's slots; the array calls the one in slot 5.
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void Virtual3();
     virtual void Virtual4();
     virtual void FUN_10946b90(int A);

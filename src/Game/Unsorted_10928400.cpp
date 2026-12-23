@@ -1,5 +1,6 @@
 // Game/Unsorted_10928400.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Game/Class_109275D0.h"
 #include "Game/Class_10C56E40.h"
@@ -8,9 +9,7 @@
 class Class_10928400_Arg_Unknown00
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
 };
 
 // FUNCTION: 0x10928400 ?FUN_10928400@Class_10928400@@QAEXVClass_10C56E40@@@Z

@@ -1,6 +1,7 @@
 // Game/Unsorted_10935D70.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/IDirect3DDevice8.h"
 #include "Game/cD3DStateCache.h"
 #include "Game/Class_109373D0.h"
@@ -32,11 +33,7 @@ public:
 class Class_10E49F90
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
     virtual bool FUN_10936240(Class_109526D0* Item, int A);
     virtual bool FUN_10934fe0(Struct_10934FE0* P, int B);
     virtual bool FUN_10935d70(Class_10935D70_Arg* A, int B);

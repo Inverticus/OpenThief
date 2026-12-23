@@ -3,14 +3,14 @@
 #ifndef GAME_CDOORSTATE_H
 #define GAME_CDOORSTATE_H
 
+#include "Core/VTable.h"
+
 class cString;
 
 class cDoorState
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual cString GetStateName();
     virtual void Virtual4();
     virtual void Virtual5();

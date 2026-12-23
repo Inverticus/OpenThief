@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E98D50_H
 #define GAME_CLASS_10E98D50_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10E98D08.h"
 
 class Class_10BAC050;
@@ -15,18 +16,9 @@ public:
     virtual bool GetData(Data_10C1AED0* Out, int B);
     virtual void Virtual2();
     virtual int IsEquivalent(Class_10E98D50* Other);
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
+    UNKNOWN_VIRTUALS(4, 8);
     virtual bool Matches(int A);
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
+    UNKNOWN_VIRTUALS(13, 3);
     virtual bool Evaluate();
     virtual void Virtual16();
 

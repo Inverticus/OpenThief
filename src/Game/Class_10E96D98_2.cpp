@@ -1,6 +1,7 @@
 // Game/Class_10E96D98_2.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Game/Class_10BBB410.h"
 #include "Game/Class_10BBDB40.h"
@@ -25,14 +26,7 @@ struct Struct_10BE9720_Target
 class Class_10E96D98
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
+    UNKNOWN_VIRTUALS(0, 8);
     virtual void FUN_10be9720();
 
     void FUN_10be94c0();

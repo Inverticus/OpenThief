@@ -1,5 +1,6 @@
 // Game/AGarrett_8.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_10B1B8A0.h"
 #include "Game/Class_10B255F0.h"
 #include "Game/Class_10F3A3D8.h"
@@ -28,14 +29,7 @@ Class_10B255F0* GetSelection();
 class APawn
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
+    UNKNOWN_VIRTUALS(0, 8);
 
     char Unknown04[0xBC];
     Class_10B1D600* UnknownC0;

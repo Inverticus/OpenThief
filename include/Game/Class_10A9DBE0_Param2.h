@@ -3,12 +3,12 @@
 #ifndef GAME_CLASS_10A9DBE0_PARAM2_H
 #define GAME_CLASS_10A9DBE0_PARAM2_H
 
+#include "Core/VTable.h"
+
 class Class_10A9DBE0_Param2
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void Virtual3();
     virtual void Virtual4();
     virtual void Virtual5();

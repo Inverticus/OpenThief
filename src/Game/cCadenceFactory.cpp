@@ -1,6 +1,7 @@
 // Game/cCadenceFactory.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/Class_10C662F0.h"
 #include "Game/cCadenceFactory.h"
 #include "Game/Class_10C4D140.h"
@@ -14,10 +15,7 @@ class Class_10E9BB4C_Arg
 {
 public:
     virtual ~Class_10E9BB4C_Arg();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(1, 4);
     virtual int Virtual5();
 };
 

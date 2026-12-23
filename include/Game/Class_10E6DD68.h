@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E6DD68_H
 #define GAME_CLASS_10E6DD68_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10E77978.h"
 
 class Class_10AB0150_Member;
@@ -10,12 +11,7 @@ class Class_10AB0150_Member;
 class Class_10E6DD68 : public Class_10E77978
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(0, 6);
     virtual void FUN_10ab0150();
 
     Class_10E6DD68();

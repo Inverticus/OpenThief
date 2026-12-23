@@ -1,5 +1,6 @@
 // Game/Unsorted_10918E90.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/IDirect3DSurface8.h"
 
 // Direct3D 8 interfaces, declared with the slots this function calls. COM methods are __stdcall
@@ -30,36 +31,11 @@ public:
     virtual int __stdcall Virtual0();
     virtual int __stdcall Virtual1();
     virtual int __stdcall Virtual2();
-    virtual int __stdcall Virtual3();
-    virtual int __stdcall Virtual4();
-    virtual int __stdcall Virtual5();
-    virtual int __stdcall Virtual6();
-    virtual int __stdcall Virtual7();
+    UNKNOWN_VIRTUALS(3, 5);
     virtual int __stdcall Virtual8(D3DDISPLAYMODE* Mode);
-    virtual int __stdcall Virtual9();
-    virtual int __stdcall Virtual10();
-    virtual int __stdcall Virtual11();
-    virtual int __stdcall Virtual12();
-    virtual int __stdcall Virtual13();
-    virtual int __stdcall Virtual14();
-    virtual int __stdcall Virtual15();
+    UNKNOWN_VIRTUALS(9, 7);
     virtual int __stdcall Virtual16(unsigned int BackBuffer, int Type, IDirect3DSurface8** Surface);
-    virtual int __stdcall Virtual17();
-    virtual int __stdcall Virtual18();
-    virtual int __stdcall Virtual19();
-    virtual int __stdcall Virtual20();
-    virtual int __stdcall Virtual21();
-    virtual int __stdcall Virtual22();
-    virtual int __stdcall Virtual23();
-    virtual int __stdcall Virtual24();
-    virtual int __stdcall Virtual25();
-    virtual int __stdcall Virtual26();
-    virtual int __stdcall Virtual27();
-    virtual int __stdcall Virtual28();
-    virtual int __stdcall Virtual29();
-    virtual int __stdcall Virtual30();
-    virtual int __stdcall Virtual31();
-    virtual int __stdcall Virtual32();
+    UNKNOWN_VIRTUALS(17, 16);
     virtual int __stdcall Virtual33(IDirect3DSurface8** Surface);
 };
 

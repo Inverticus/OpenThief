@@ -3,25 +3,17 @@
 #ifndef GAME_CLASS_10E6B8C8_H
 #define GAME_CLASS_10E6B8C8_H
 
+#include "Core/VTable.h"
+
 class Class_10E6B8C8
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(0, 7);
     virtual void Virtual7(int A);
     virtual void Virtual8();
     virtual void Virtual9();
     virtual int Virtual10(int A);
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
+    UNKNOWN_VIRTUALS(11, 5);
     virtual void FUN_10a6b3c0(int A);
 };
 

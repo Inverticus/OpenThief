@@ -3,30 +3,15 @@
 #ifndef GAME_CLASS_10E9B168_UNKNOWN30_H
 #define GAME_CLASS_10E9B168_UNKNOWN30_H
 
+#include "Core/VTable.h"
+
 class Class_10E9B168_Unknown30
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
     virtual void Virtual5();
     virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
+    UNKNOWN_VIRTUALS(7, 14);
     virtual bool Virtual21();
 };
 

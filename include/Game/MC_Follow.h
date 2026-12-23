@@ -3,6 +3,7 @@
 #ifndef GAME_MC_FOLLOW_H
 #define GAME_MC_FOLLOW_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10E98C8C.h"
 #include "Game/MoveCommand.h"
 
@@ -13,9 +14,7 @@ class MC_Follow : public MoveCommand
 public:
     virtual void Virtual0();
     virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(2, 3);
     virtual int GetStateFromFlags();
 
     MC_Follow(int A, int B, int C, int D, int E, int F, int G, int H);

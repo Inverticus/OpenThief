@@ -1,5 +1,6 @@
 // Game/Class_10E6D940_2.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_10AAB590_Param.h"
 #include "Game/Object_10AA7BF0.h"
 
@@ -8,9 +9,7 @@ class Class_10E6D940
 public:
     virtual void Virtual0();
     virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(2, 3);
     virtual int Write(Class_10AAB590_Param* Writer);
 
     int Unknown04;

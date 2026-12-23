@@ -1,6 +1,8 @@
 // Game/Unsorted_10BAFC40_2.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
+
 extern const char DAT_10e47660[];
 
 extern char DAT_10e8db9c[];
@@ -15,11 +17,7 @@ extern char DAT_10e8dbac[];
 class Class_10905A90_Member
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
     virtual void Virtual5(void* Block);
 };
 
@@ -68,18 +66,9 @@ struct Struct_10BAEAB0
 class Class_10BAFE00_Target
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
     virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
+    UNKNOWN_VIRTUALS(6, 6);
     virtual void Virtual12(const char* A, const char* B, const char* C, const char* D);
 };
 

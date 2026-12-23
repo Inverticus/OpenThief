@@ -3,21 +3,14 @@
 #ifndef GAME_CLASS_1094EEE0_H
 #define GAME_CLASS_1094EEE0_H
 
+#include "Core/VTable.h"
+
 class Class_1094EEE0_UnknownFC;
 
 class Class_1094EEE0
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
+    UNKNOWN_VIRTUALS(0, 10);
     virtual void Virtual10(int Index, void* Value);
 
     void Load(const char* Name, int Index);

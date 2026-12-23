@@ -3,6 +3,7 @@
 #ifndef GAME_CGARRETTLOCKPICKCONTROLLER_H
 #define GAME_CGARRETTLOCKPICKCONTROLLER_H
 
+#include "Core/VTable.h"
 #include "Game/cLockPickController.h"
 
 class FVector;
@@ -13,16 +14,9 @@ class cGarrettLockPickController : public cLockPickController
 {
 public:
     virtual void FUN_10b3e380(Struct_10B3ACE0* A, float B, float C);
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
+    UNKNOWN_VIRTUALS(6, 5);
     virtual void FUN_10b3efe0(int p1);
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
+    UNKNOWN_VIRTUALS(12, 4);
     virtual void FUN_10b3e240(int A, int B);
 
     void FUN_109e38b0(int A, int B);

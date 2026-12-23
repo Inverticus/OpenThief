@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10C57B30_H
 #define GAME_CLASS_10C57B30_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10C56E40.h"
 
 class Class_10C57B30_Unknown14_Unknown00
@@ -12,9 +13,7 @@ public:
     virtual void Virtual1(Class_10C57B30_Unknown14_Unknown00** A);
     virtual void Virtual2();
     virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(4, 3);
     virtual bool Virtual7(Class_10C57B30_Unknown14_Unknown00** A);
 };
 

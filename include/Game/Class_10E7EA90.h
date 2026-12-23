@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E7EA90_H
 #define GAME_CLASS_10E7EA90_H
 
+#include "Core/VTable.h"
 #include "Game/Class_10AA82D0.h"
 
 class AGarrett;
@@ -13,11 +14,7 @@ class Class_10E7EA90 : public Class_10AA82D0
 public:
     virtual void Virtual1();
     virtual void UpdateCrouchMotion(AGarrett* Garrett);
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual int Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(2, 5);
     virtual void FUN_10b4f4b0(Struct_10B4F4B0* Other);
     virtual int FUN_10b4eb40(int p1);
     Class_10E7EA90* FUN_10b3d3a0();

@@ -1,6 +1,7 @@
 // Game/cConversation_4.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/cString.h"
 #include "Game/cIntArray.h"
 #include "Game/Class_10AA82C0.h"
@@ -34,34 +35,17 @@ public:
     virtual int Virtual8();
     virtual int FUN_10a80c40();
     virtual unsigned FUN_10a81fc0();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
+    UNKNOWN_VIRTUALS(11, 8);
     virtual int GetConEvent(int index);
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual int Virtual22();
+    UNKNOWN_VIRTUALS(20, 3);
     virtual int IndexOfConEvent(int Value);
-    virtual void Virtual24();
-    virtual void Virtual25();
-    virtual void Virtual26();
-    virtual void Virtual27();
+    UNKNOWN_VIRTUALS(24, 4);
     virtual Class_10AA82C0* FindByName(FName Name);
     virtual void Virtual29();
     virtual bool FUN_10a80d90(int A);
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
+    UNKNOWN_VIRTUALS(31, 3);
     virtual void Virtual34(int A);
-    virtual void Virtual35();
-    virtual void Virtual36();
-    virtual void Virtual37();
-    virtual void Virtual38();
+    UNKNOWN_VIRTUALS(35, 4);
     virtual void DispatchToConEvents(int A, int B);
 
     void FUN_10a80c70(unsigned char param);

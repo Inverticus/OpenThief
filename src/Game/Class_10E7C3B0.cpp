@@ -1,6 +1,7 @@
 // Game/Class_10E7C3B0.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/Class_10905A90_Member.h"
 #include "Game/Class_10AB37C0.h"
 #include "Game/Class_10B154C0.h"
@@ -81,10 +82,7 @@ public:
 class Class_10B37370_Arg
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
+    UNKNOWN_VIRTUALS(0, 4);
     virtual Class_10AB37C0* Virtual4(int A);
 };
 

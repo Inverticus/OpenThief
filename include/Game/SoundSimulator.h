@@ -3,6 +3,8 @@
 #ifndef GAME_SOUNDSIMULATOR_H
 #define GAME_SOUNDSIMULATOR_H
 
+#include "Core/VTable.h"
+
 class Class_10C56E40;
 struct Struct_10C549A0;
 struct Struct_10C549A0_Entry;
@@ -11,12 +13,7 @@ class SoundSimulator
 {
 public:
     virtual void Virtual0(Class_10C56E40 A);
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(1, 6);
     virtual void FUN_10c549a0(Struct_10C549A0* A);
     virtual void FUN_10c547b0(int p1);
     virtual void FUN_10c547d0();

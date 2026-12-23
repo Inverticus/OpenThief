@@ -3,6 +3,7 @@
 #ifndef GAME_CLASS_10E49B28_H
 #define GAME_CLASS_10E49B28_H
 
+#include "Core/VTable.h"
 #include "Core/Core.h"
 
 class FVector;
@@ -14,9 +15,7 @@ public:
     virtual void Virtual0(int A, int B, int C, DWORD* Out);
     virtual void Virtual1(int A, int B, int C, DWORD D);
     virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(3, 3);
     virtual void GetVector(int A, int B, int C, Struct_10929D60* Out);
     virtual void SetVector(int A, int B, int C, FVector* D, FLOAT E);
 };

@@ -1,5 +1,6 @@
 // Game/SoundSchema_16.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_10905A90_Member.h"
 #include <vector>
 #include "Game/Class_10C4CD50.h"
@@ -55,20 +56,9 @@ public:
 class Class_10C66790_Result
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
     virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
+    UNKNOWN_VIRTUALS(6, 8);
     virtual void Virtual14();
     virtual void Virtual15();
     virtual void Virtual16();
@@ -81,16 +71,9 @@ Class_10C4CD50* EnsureCadenceFactory();
 class SoundSchema
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
+    UNKNOWN_VIRTUALS(0, 5);
     virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
+    UNKNOWN_VIRTUALS(6, 4);
     virtual int GetMetaSoundCount();
     virtual int GetMetaSound(int param);
     virtual void Virtual12();
@@ -110,13 +93,7 @@ public:
     virtual void FUN_10c664a0(int* OutA, int* OutB);
     virtual void FUN_10c664c0(int* OutA, int* OutB);
     virtual void FUN_10c664e0(int param);
-    virtual void Virtual29();
-    virtual void Virtual30();
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
-    virtual void Virtual34();
-    virtual void Virtual35();
+    UNKNOWN_VIRTUALS(29, 7);
     virtual void FUN_10c66520(int p1, int p2);
     virtual void FUN_10c66540(int* OutA, int* OutB);
     virtual void Virtual38();

@@ -1,5 +1,6 @@
 // Game/UCARDEntry_3.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Game/Object_10BFBD00.h"
 
@@ -8,10 +9,7 @@ class FArchive
 public:
     virtual ~FArchive();
     virtual void Serialize(void* V, int Length);
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(2, 4);
     virtual void Virtual6(void* Value);
 
     char Unknown04[0x08];

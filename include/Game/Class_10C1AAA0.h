@@ -3,6 +3,8 @@
 #ifndef GAME_CLASS_10C1AAA0_H
 #define GAME_CLASS_10C1AAA0_H
 
+#include "Core/VTable.h"
+
 class Class_10C1AAA0
 {
 public:
@@ -16,10 +18,7 @@ public:
     virtual void Virtual7();
     virtual void Virtual8();
     virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
+    UNKNOWN_VIRTUALS(10, 4);
     virtual bool Virtual14();
 
     void FUN_10c1aaa0(bool Value);

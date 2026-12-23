@@ -3,22 +3,12 @@
 #ifndef GAME_CLASS_10E9B5C0_UNKNOWN1C_H
 #define GAME_CLASS_10E9B5C0_UNKNOWN1C_H
 
+#include "Core/VTable.h"
+
 class Class_10E9B5C0_Unknown1C
 {
 public:
-    virtual int __stdcall Virtual0();
-    virtual int __stdcall Virtual1();
-    virtual int __stdcall Virtual2();
-    virtual int __stdcall Virtual3();
-    virtual int __stdcall Virtual4();
-    virtual int __stdcall Virtual5();
-    virtual int __stdcall Virtual6();
-    virtual int __stdcall Virtual7();
-    virtual int __stdcall Virtual8();
-    virtual int __stdcall Virtual9();
-    virtual int __stdcall Virtual10();
-    virtual int __stdcall Virtual11();
-    virtual int __stdcall Virtual12();
+    UNKNOWN_VIRTUALS(0, 13);
     virtual int __stdcall Virtual13();
     virtual int __stdcall Virtual14(float X, float Y, float Z, int Apply);
 };

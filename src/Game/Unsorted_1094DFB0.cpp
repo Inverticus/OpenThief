@@ -1,5 +1,6 @@
 // Game/Unsorted_1094DFB0.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_1094DFB0.h"
 #include "Game/Class_1094DFD0.h"
 #include "Game/Struct_10919190.h"
@@ -9,13 +10,7 @@ void SetWorldTransform(Struct_10919190* P);
 class Class_1094E050
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(0, 7);
     virtual void Virtual7();
     virtual void Virtual8(int A);
 };
@@ -25,13 +20,7 @@ extern int DAT_10f2c720;
 class Class_10E4AB88
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(0, 7);
     virtual void Virtual7();
     virtual void FUN_1094e050();
 
@@ -43,26 +32,14 @@ public:
 class Class_1094DFB0_Slot
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(0, 7);
     virtual void Virtual7();
 };
 
 class Class_1094DFD0_Slot
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(0, 7);
     virtual void Virtual7();
 };
 

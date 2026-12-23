@@ -1,6 +1,7 @@
 // Game/Unsorted_10C61E50.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/Class_10C62A40.h"
 #include "Game/Class_10E5D4B8.h"
 
@@ -18,19 +19,9 @@ extern unsigned char DAT_10ff7115;
 class cResSound
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(0, 6);
     virtual int FUN_10c61e50();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
+    UNKNOWN_VIRTUALS(7, 6);
     virtual int Virtual13();
 
     char Unknown04[0x110];

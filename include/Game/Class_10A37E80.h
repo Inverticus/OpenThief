@@ -3,6 +3,8 @@
 #ifndef GAME_CLASS_10A37E80_H
 #define GAME_CLASS_10A37E80_H
 
+#include "Core/VTable.h"
+
 class Class_10A37E80_Unknown20;
 class Object_10A37820;
 
@@ -17,10 +19,7 @@ public:
     virtual void Virtual5();
     virtual void Virtual6();
     virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
+    UNKNOWN_VIRTUALS(8, 4);
     virtual Object_10A37820* Virtual12();
 
     bool FUN_10a37e80(float* P);

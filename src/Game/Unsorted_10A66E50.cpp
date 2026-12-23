@@ -1,6 +1,7 @@
 // Game/Unsorted_10A66E50.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 #include <float.h>
+#include "Core/VTable.h"
 #include "Game/Info_10A66E50.h"
 #include "Game/Info_10A66E70.h"
 #include "Game/Class_10A66E50.h"
@@ -11,12 +12,7 @@ int VectorsNearlyEqual(void* A, void* B, float Epsilon);
 class Class_10E6B4AC
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
+    UNKNOWN_VIRTUALS(0, 6);
     virtual bool IsEqual(Class_10E6B4AC* Other);
 
     char Unknown04[4];

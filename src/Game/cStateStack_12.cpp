@@ -1,6 +1,7 @@
 // Game/cStateStack_12.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/Class_10BA9FD0.h"
 #include "Game/Class_10BB7580.h"
 #include "Game/cStateStack.h"
@@ -15,9 +16,7 @@ struct Struct_10B98C50
 class Class_10B9E410_Item
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual int Virtual3();
 
     char Unknown04[0x44];
@@ -27,13 +26,9 @@ public:
 class Class_10B9E410_Member
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(4, 3);
     virtual int Virtual7(Struct_10B98C50* A);
 };
 

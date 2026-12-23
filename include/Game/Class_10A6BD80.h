@@ -3,18 +3,14 @@
 #ifndef GAME_CLASS_10A6BD80_H
 #define GAME_CLASS_10A6BD80_H
 
+#include "Core/VTable.h"
+
 class Class_10A6BD80_Param;
 
 class Class_10A6BD80
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
+    UNKNOWN_VIRTUALS(0, 7);
     virtual void Virtual7(int A);
 
     bool FUN_10a6bd80(int A, Class_10A6BD80_Param* B);

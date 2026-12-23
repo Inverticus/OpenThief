@@ -3,6 +3,8 @@
 #ifndef GAME_CLASS_10E6F414_H
 #define GAME_CLASS_10E6F414_H
 
+#include "Core/VTable.h"
+
 class AActor;
 class Class_1096D780;
 class Class_10A370C0;
@@ -14,15 +16,7 @@ public:
     virtual void Virtual0();
     virtual Class_10E6F414_Member* Virtual1(int A);
     virtual int FireWeapon(int A, int B, int C, int D, int E, int F, int G, int H);
-    virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
+    UNKNOWN_VIRTUALS(3, 9);
     virtual void FUN_10ac05c0(Class_10A370C0* A, Class_10A370C0* B);
     virtual void Virtual13(Class_10A370C0* B, Class_10A370C0* A);
     virtual void FUN_10ac0830(Class_1096D780* A, AActor* B);

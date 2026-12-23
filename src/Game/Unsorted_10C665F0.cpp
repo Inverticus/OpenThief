@@ -1,5 +1,6 @@
 // Game/Unsorted_10C665F0.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+#include "Core/VTable.h"
 #include "Game/Class_10C56E40.h"
 #include "Game/Class_10C4B2A0.h"
 #include "Game/Class_10C66610.h"
@@ -14,9 +15,7 @@ public:
 class Class_10C66610_Base
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
 };
 
 class Class_10C66610_A : public Class_10C66610_Base
@@ -34,33 +33,13 @@ public:
 class Class_10C66610_Obj
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void Virtual3();
-    virtual void Virtual4();
-    virtual void Virtual5();
-    virtual void Virtual6();
-    virtual void Virtual7();
-    virtual void Virtual8();
-    virtual void Virtual9();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
+    UNKNOWN_VIRTUALS(4, 10);
     virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
+    UNKNOWN_VIRTUALS(15, 6);
     virtual Class_10C56E40 Virtual21();
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-    virtual void Virtual25();
-    virtual void Virtual26();
+    UNKNOWN_VIRTUALS(22, 5);
     virtual Class_10C56E40 Virtual27(Class_10C56E40& Owner);
 };
 

@@ -1,6 +1,7 @@
 // Game/Unsorted_10B7C800.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
 
+#include "Core/VTable.h"
 #include "Game/Class_10978090.h"
 #include "Game/Class_10905A90_Member.h"
 
@@ -63,9 +64,7 @@ public:
 class cUObjectLinkManager
 {
 public:
-    virtual void Virtual0();
-    virtual void Virtual1();
-    virtual void Virtual2();
+    UNKNOWN_VIRTUALS(0, 3);
     virtual void Virtual3(void* A, void* B, void* C);
     virtual void Virtual4();
     virtual void Virtual5(void* A, int B, void* C, cIntArray* D, int E);

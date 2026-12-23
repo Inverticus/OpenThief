@@ -3,6 +3,8 @@
 #ifndef GAME_IDIRECT3DSURFACE8_H
 #define GAME_IDIRECT3DSURFACE8_H
 
+#include "Core/VTable.h"
+
 struct D3DSURFACE_DESC;
 struct Struct_10917E40;
 
@@ -12,11 +14,7 @@ public:
     virtual int __stdcall Virtual0();
     virtual int __stdcall Virtual1();
     virtual int __stdcall Virtual2();
-    virtual int __stdcall Virtual3();
-    virtual int __stdcall Virtual4();
-    virtual int __stdcall Virtual5();
-    virtual int __stdcall Virtual6();
-    virtual int __stdcall Virtual7();
+    UNKNOWN_VIRTUALS(3, 5);
     virtual int __stdcall Virtual8(D3DSURFACE_DESC* Desc);
     virtual int __stdcall Virtual9(Struct_10917E40* LockedRect, const void* Rect, unsigned long Flags);
     virtual int __stdcall Virtual10();
