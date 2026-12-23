@@ -7,8 +7,10 @@ candidate uses MSVC decorated names. Nothing is paired by name. Instead:
   1. A copy of the candidate object is edited: its function is renamed to the
      target's name, and MSVC's `$L` labels inside it (switch case labels and
      tables) become function+offset references, as in delink's objects. A
-     boundary symbol ends each side at its code, so switch tables do not
-     reach objdiff as instructions.
+     boundary symbol ends each side at its code, and the size delink records
+     for the target, tables included, is blanked: objdiff trusts it over the
+     symbol, and measures both sides the same way without it. So switch
+     tables do not reach objdiff as instructions.
   2. objdiff aligns the two functions (functionRelocDiffs=none) and reports
      opcode and operand differences. Its own relocation rulers are not used:
      they compare names or section offsets. Names differ between the two
@@ -47,6 +49,7 @@ from common import Project, demangle, fmt_addr, guessed_name, is_placeholder, qu
 
 # Absolute symbols MSVC relocates against where the linked exe holds a plain value.
 ABSOLUTE = {"__except_list": 0, "__tls_array": 0x2C}
+CANDIDATE = "$candidate"  # ends a name the candidate uses for another function than its target
 BOUNDARY = "$t3_end"
 COMDAT_SELECT_ASSOCIATIVE = 5
 
@@ -359,7 +362,7 @@ class Verifier:
         rename = {fn.name: target}
         clash = obj.symbol(target)
         if clash is not None and clash is not fn:
-            rename[target] = target + "$candidate"
+            rename[target] = target + CANDIDATE
         add = [(BOUNDARY, fn.value + code_end, fn.section, 0, coff.IMAGE_SYM_CLASS_STATIC)] \
             if fn.value + code_end < fn_end else []
         data = obj.rewrite(rename=rename, undefine=[s.name for s in labels.values()], retarget=retarget,
@@ -422,7 +425,7 @@ class Verifier:
                 and s.storage != coff.IMAGE_SYM_CLASS_LABEL for s in tobj.symbols):
             add = [(BOUNDARY, tfn.value + t_code, tfn.section, 0, coff.IMAGE_SYM_CLASS_STATIC)]
         tcopy = workdir / "target.obj"
-        tcopy.write_bytes(tobj.rewrite(add=add))
+        tcopy.write_bytes(tobj.rewrite(add=add, sizes={tfn.index: 0}))
 
         try:
             res.rows, extra = objdiff_rows(p, tcopy, cpath, tfn.name)
@@ -465,7 +468,7 @@ def target_listing(project: Project, address: int, workdir: Path) -> Optional[Tu
         if tfn.value + t_code < len(sec.data) else []
     workdir.mkdir(parents=True, exist_ok=True)
     copy = workdir / "target.obj"
-    copy.write_bytes(tobj.rewrite(add=add))
+    copy.write_bytes(tobj.rewrite(add=add, sizes={tfn.index: 0}))
     rows, extra = objdiff_rows(project, copy, copy, tfn.name)
     return [r.t for r in rows if r.t], extra["mnemonics"]
 
@@ -625,7 +628,7 @@ class _Check:
             name = tname
         else:
             name = base_sym.name if base_sym else ""
-        return self.name_rule(base, name, csym.name, csym.is_function)
+        return self.name_rule(base, name, csym.name.removesuffix(CANDIDATE), csym.is_function)
 
     def name_rule(self, base: int, tname: str, name: str, is_func: bool) -> Optional[str]:
         where = f"{fmt_addr(base)} ({tname or 'unnamed'})"

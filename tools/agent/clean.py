@@ -134,10 +134,8 @@ class CleanCheck(verify._Check):
         return self.bind(base, tname or f"DAT_{base:08x}", name, "function" if is_func else "data", "clean")
 
     def bind(self, base, tname, name, kind, status):
-        current = self.by_addr.get(base)
-        if current is not None and current.name != name:  # overloads and folded functions share an address
-            return None
-        if current is None:
+        # overloads and folded functions share an address: it has a binding for each name
+        if not any(b.addr == base and b.name == name for b in self.res.bindings):
             b = verify.Binding(base, tname, name, kind, status)
             self.by_addr[base] = b
             self.res.bindings.append(b)
@@ -208,6 +206,21 @@ def check_file(p: Project, v: verify.Verifier, path: Path, work: Path) -> dict:
     return out
 
 
+def two_places(results: List[dict]) -> List[Tuple[dict, str]]:
+    """Constructors and destructors need no registering, but each is one function all the same: those that these
+    files use for two addresses. The usual cause is a class between the two that the source leaves out."""
+    seen: Dict[str, int] = {res.symbol: a for r in results for a, res in r["results"].items() if res.match}
+    out = []
+    for r in results:
+        for a, res in r["results"].items():
+            for b in res.bindings:
+                if b.name.startswith("??") and not b.name.startswith("??_C@") and b.kind in ("function", "data") \
+                        and seen.setdefault(b.name, b.addr) != b.addr:
+                    out.append((r, f"{fmt_addr(a)}: {b.name} is at {fmt_addr(seen[b.name])}, the game uses "
+                                   f"{fmt_addr(b.addr)} here (is a class between the two missing?)"))
+    return out
+
+
 def verifier(p: Project, state: State) -> verify.Verifier:
     names = state.names()
     CleanCheck.registry = names
@@ -223,7 +236,10 @@ def run_checks(p: Project, state: State, paths: List[Path]) -> List[dict]:
     p.by_name, p.by_addr  # noqa: B018 - filled before the threads start
     work = Path(tempfile.mkdtemp(prefix="clean-", dir=p.state_dir("tmp")))
     with ThreadPoolExecutor(min(6, max(1, len(paths)))) as ex:
-        return list(ex.map(lambda x: check_file(p, v, x, work / x.stem), paths))
+        results = list(ex.map(lambda x: check_file(p, v, x, work / x.stem), paths))
+    for r, problem in two_places(results):
+        r["problems"].append(problem)
+    return results
 
 
 def report(p: Project, results: List[dict], quiet: bool = False) -> bool:
@@ -400,7 +416,7 @@ def cmd_submit(p: Project, state: State, args) -> int:
         rel = r["file"].relative_to(p.root).as_posix()
         record["files"][rel] = sorted(fmt_addr(a) for a in r["results"])
         record["placeholders"] += len(placeholders(r["text"]))
-    mine = {h for f in paths for h in includes(p, f) if h.parent.name in SYSTEMS}
+    mine = {h for f in paths for h in includes(p, f) if h.parent.name in SYSTEMS and h.parent.parent.name == "Game"}
     record["placeholders"] += sum(len(placeholders(h.read_text(encoding="utf-8"))) for h in mine)
     (state.dir / "submitted").mkdir(exist_ok=True)
     atomic_write(state.dir / "submitted" / f"{args.id}.json", json.dumps(record, indent=1))
@@ -514,14 +530,11 @@ def cmd_status(p: Project, state: State, args) -> int:
 
 def cmd_land(p: Project, state: State, args) -> int:
     done = state.submitted()
-    paths = [p.root / f for r in done.values() for f in r["files"]]
+    paths = [p.root / f for f in dict.fromkeys(f for r in done.values() for f in r["files"])]
     if not paths:
         print("nothing to land")
         return 0
-    results = []
-    chunks = [paths[i::4] for i in range(4)]
-    for chunk in chunks:
-        results += run_checks(p, state, [c for c in chunk if c])
+    results = run_checks(p, state, paths)
     if not report(p, results, quiet=True):
         sys.exit("not landed: the files above do not hold")
     declared = {u.source: u for u in p.units() if not u.auto}
@@ -568,6 +581,9 @@ def cmd_land(p: Project, state: State, args) -> int:
         ranges = integrate.merge(p, [(a, p.code_extent(a)[1]) for a in rest] + kept)
         splits = integrate.set_unit(splits, source, [(a, b, NOTE if text_x[0] <= a < text_x[1] else "")
                                                      for a, b in ranges])
+    gone_files = [s for s in declared if not (p.src_dir / s).is_file()]  # merged into another since they landed
+    freed += [(a, b) for a, b, s in owned if s in gone_files]
+    drop += gone_files
     for source in drop:
         splits = remove_unit(splits, source)
     taken = [(a, b) for a, b, s in owned if s not in drop and s not in moved.values() and (a, b) not in freed]
@@ -585,8 +601,10 @@ def cmd_land(p: Project, state: State, args) -> int:
     if problems:
         sys.exit("splits.txt would be invalid:\n  " + "\n  ".join(problems[:20]))
     symbols = new_symbols(p, state, results)
+    if args.dry_run:
+        atomic_write(p.state_dir("clean") / "symbols.preview.txt", symbols)
     print(f"{len(moved)} functions into {len(set(moved.values()))} files; {len(drop)} old units gone, "
-          f"{len(old_of) - len(drop)} keep other functions")
+          f"{sum(x is not None for x in writes.values())} keep other functions")
     if args.dry_run:
         return 0
     for path, text in writes.items():
@@ -618,19 +636,56 @@ def remove_unit(text: str, source: str) -> str:
 SYMBOL_LINE = re.compile(r"^(\S+) = ([^:\s]+):0x([0-9A-Fa-f]+);(.*)$")
 
 
+def give_back(lines: List[str], wanted: Dict[str, int]) -> List[str]:
+    """symbols.txt's lines without the names that sit at another address than `wanted` has them at: names a class
+    was given by mistake, which its real owner takes. The address they leave goes by its next name."""
+    at: Dict[int, List[int]] = collections.defaultdict(list)
+    names: Dict[int, Set[str]] = collections.defaultdict(set)
+    for n, a in wanted.items():
+        names[a].add(n)
+    parsed = [SYMBOL_LINE.match(line) for line in lines]
+    for i, m in enumerate(parsed):
+        if m:
+            at[int(m.group(3), 16)].append(i)
+    drop = set()
+    for i, m in enumerate(parsed):
+        if not m or wanted.get(m.group(1), a := int(m.group(3), 16)) == a:
+            continue
+        drop.add(i)
+        if "type:alias" in m.group(4):
+            continue
+        others = [k for k in at[a] if k not in drop and wanted.get(parsed[k].group(1), a) == a]
+        fresh = sorted(names[a])
+        if fresh:
+            name = fresh[0]
+        elif others:
+            name = parsed[others[0]].group(1)
+        else:
+            sys.exit(f"{m.group(1)} is at {fmt_addr(wanted[m.group(1)])}, and {fmt_addr(a)} has no other name")
+        drop.discard(i)
+        drop |= {k for k in at[a] if k != i and parsed[k].group(1) == name}
+        lines[i] = name + lines[i][len(m.group(1)):]
+    return [line for i, line in enumerate(lines) if i not in drop]
+
+
 def new_symbols(p: Project, state: State, results: List[dict]) -> str:
     """symbols.txt with the clean files' names: a definition's own name first, the names it had as aliases."""
     own: Dict[int, str] = {}
     more: Dict[int, Dict[str, verify.Binding]] = collections.defaultdict(dict)
+    literals: Dict[str, Dict[int, verify.Binding]] = collections.defaultdict(dict)
     for r in results:
         for a, res in r["results"].items():
             own[a] = res.symbol
             for b in res.bindings:
-                if b.name.startswith(("$", "__real@", "??_C@")) or b.kind in ("funclet", "ehdata", "local", "literal"):
-                    continue
-                more[b.addr][b.name] = b
+                if b.kind == "literal" and b.name.startswith(("__real@", "??_C@")):
+                    literals[b.name][b.addr] = b
+                elif not b.name.startswith(("$", "__real@", "??_C@")) and b.kind not in ("funclet", "ehdata", "local",
+                                                                                         "literal"):
+                    more[b.addr][b.name] = b
     registry = state.names()["symbols"]
-    lines = p.symbols_txt.read_text(encoding="utf-8").splitlines()
+    wanted = {n: a for a, names in more.items() for n in names}
+    wanted.update({n: a for a, n in own.items()})
+    lines = give_back(p.symbols_txt.read_text(encoding="utf-8").splitlines(), wanted)
     where, primary, last, have = {}, {}, {}, collections.defaultdict(set)
     for i, line in enumerate(lines):
         m = SYMBOL_LINE.match(line)
@@ -642,9 +697,26 @@ def new_symbols(p: Project, state: State, results: List[dict]) -> str:
         last[a] = i
         if "type:alias" not in m.group(4):
             primary.setdefault(a, i)
+    for a, i in primary.items():  # an exception handler goes by its function's name, once that is known
+        handler = next((n for n in sorted(have[a]) if n.startswith("__ehhandler$")), None)
+        if handler and lines[i].startswith("FUN_"):
+            own.setdefault(a, handler)
     inserts: Dict[int, List[str]] = collections.defaultdict(list)
     tail: List[Tuple[int, str]] = []
     drop = set()
+    # a string or number the code writes out has the literal's name, not one after its address
+    for name, places in sorted(literals.items()):
+        a = where.get(name, next(iter(places)))
+        if set(places) != {a}:
+            print(f"warning: {name} is at {fmt_addr(a)} and {', '.join(fmt_addr(x) for x in places if x != a)}: one is a "
+                  f"named constant, which the source should use")
+        elif name in where:
+            continue
+        elif a in primary:
+            more[a][name] = places[a]
+        else:
+            tail.append((a, symbolslib.format_symbol(symbolslib.Symbol(name, integrate.section_of(p, a, "data"), a,
+                                                                       "object", places[a].size or 0))))
     for a in sorted(set(own) | set(more)):
         names = ([own[a]] if a in own else []) + sorted(more.get(a, {}))
         names = [n for n in dict.fromkeys(names) if where.get(n, a) == a]
@@ -665,6 +737,7 @@ def new_symbols(p: Project, state: State, results: List[dict]) -> str:
                                        or fmt_addr(a) in registry) else current
         if a not in own and current in names:
             first = current
+        first = next((n for n in names if n in literals), first)
         if first != current:
             lines[i] = first + lines[i][len(current):]
             for k in range(i, last[a] + 1):

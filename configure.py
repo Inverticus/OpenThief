@@ -147,15 +147,17 @@ def plan_units(config_dir: Path) -> List[splitslib.Unit]:
 
 
 def write_aliases(symbols_txt: Path, out: Path) -> None:
-    """{alias: the address's own name} from symbols.txt's `type:alias` lines, for tools/cc.py. Written only
-    when it changes, so the objects are rebuilt only then."""
+    """For tools/cc.py, from symbols.txt: {alias: the address's own name} of its `type:alias` lines, and each
+    data symbol's address. Written only when it changes, so the objects are rebuilt only then."""
     symbols = symbolslib.load(symbols_txt)
     own: Dict[int, str] = {}
     for s in symbols:
         if s.type != "alias" and (s.is_function or s.address not in own):
             own[s.address] = s.name  # a function wins over a label at its address, as in the agent tools
     aliases = {s.name: own[s.address] for s in symbols if s.type == "alias" and s.address in own}
-    text = json.dumps(aliases, indent=1, sort_keys=True) + "\n"
+    data = {s.name: s.address for s in symbols if s.type != "alias" and not s.is_function
+            and own.get(s.address) == s.name}
+    text = json.dumps({"aliases": aliases, "data": data}, indent=1, sort_keys=True) + "\n"
     if not out.is_file() or out.read_text(encoding="utf-8") != text:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(text, encoding="utf-8")

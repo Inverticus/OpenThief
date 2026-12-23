@@ -323,6 +323,7 @@ class Coff:
         drop: Iterable[Tuple[int, int]] = (),
         patch: Optional[Dict[Tuple[int, int], bytes]] = None,
         add: Sequence[Tuple[str, int, int, int, int]] = (),
+        sizes: Optional[Dict[int, int]] = None,
     ) -> bytes:
         """An edited copy of the object.
 
@@ -332,6 +333,7 @@ class Coff:
         drop      (section, relocation index) of relocations to delete
         patch     (section, offset) -> bytes written over the raw data
         add       (name, value, section, type, storage) symbols appended to the table
+        sizes     symbol table index -> the size its function definition record gives, if it has one
 
         Sections, data and relocation tables keep their places (a table only
         shrinks); the symbol and string tables are rebuilt at the end of the
@@ -384,6 +386,8 @@ class Coff:
                 section, value, storage = 0, 0, IMAGE_SYM_CLASS_EXTERNAL
             if sym.is_section and section in relocs_left and len(aux) >= 6:
                 struct.pack_into("<H", aux, 4, relocs_left[section])  # the section definition's relocation count
+            if sizes and sym.index in sizes and sym.is_function and not sym.is_section and len(aux) >= 8:
+                struct.pack_into("<I", aux, 4, sizes[sym.index])
             table += entry(rename.get(sym.name, sym.name), value, section, sym.type, storage, len(aux) // self.sym_size)
             table += aux
         for name, value, section, typ, storage in add:

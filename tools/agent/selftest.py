@@ -159,6 +159,30 @@ def test_labelled_switch_table(base: Path) -> None:
     check(proc.returncode == 0 and "MATCH" in proc.stdout, "a switch whose table delink labelled should match", proc)
 
 
+def test_sized_switch_table(base: Path) -> None:
+    """delink records a function's size with its jump table included, and objdiff believes that over a symbol
+    that ends it sooner: the target must still end at its code."""
+    e = Env(base, "sized")
+    sw = "?Sw@@YAHHH@Z"
+    for path in (e.root / "build" / "PC_20040610" / "obj" / "auto").glob("*.obj"):
+        obj = coff.Coff.load(path)
+        fn = next(s for s in obj.symbols if s.name == e.target.names[sw])
+        end = min([s.value for s in obj.symbols if s.section == fn.section and s.value > fn.value]
+                  + [len(obj.section(fn.section).data)])
+        data = coff.Coff(obj.rewrite(rename={fn.name: "unsized"}, add=[
+            (fn.name, fn.value, fn.section, fn.type, fn.storage), ("size", 0, 0, 0, 0)]))
+        # the last symbol becomes the auxiliary record of the one before it
+        out = bytearray(data.data)
+        last = data.symtab + (len(data.slots) - 1) * data.sym_size
+        out[last - 1] = 1
+        out[last:last + data.sym_size] = struct.pack("<II", 0, end - fn.value).ljust(data.sym_size, b"\0")
+        path.write_bytes(out)
+        check(coff.Coff.load(path).symbol(fn.name).aux != b"", "the test's target should have a sized function")
+    proc = e.run("try.py", e.addr(sw), e.candidate(sw))
+    check(proc.returncode == 0 and "MATCH" in proc.stdout, "a switch whose target's size covers the table should match",
+          proc)
+
+
 def test_sidebyside(base: Path) -> None:
     """sidebyside.py: every row of an exact match lines up (named callee, float literal, switch), a
     different expression shows, a build error fails, and no attempt is spent."""
@@ -875,7 +899,8 @@ def test_categories_and_except_list(base: Path) -> None:
 
 
 TESTS = [
-    test_exact_match_accepted, test_different_expression_rejected, test_labelled_switch_table, test_sidebyside,
+    test_exact_match_accepted, test_different_expression_rejected, test_labelled_switch_table, test_sized_switch_table,
+    test_sidebyside,
     test_wrong_callee_rejected, test_self_call,
     test_class_method_names, test_qualified_names, test_wrong_literal_rejected, test_guessed_names,
     test_implicit_needs_emitter,
@@ -915,6 +940,16 @@ def test_weak_externals_and_aliases(base: Path) -> None:
                if obj.slots[r.symbol] is not None and not obj.slots[r.symbol].is_section}
     check("?Freed@@YAXPAX@Z" not in targets and "?Primary@@YAXPAX@Z" in targets,
           "every reference to the alias now names the primary")
+    path = fixture.compile_reference(p, (
+        "struct List { int Free; int Count; int* Items; };\nextern List GList;\n"
+        "int Count() { return GList.Count; }\nint* Items() { return GList.Items; }\nint Free() { return GList.Free; }\n"
+        ), base / "fields")
+    changed = cc.name_fields(path, {"?GList@@3UList@@A": 0x10F3A1C8, "?DAT_10f3a1d0@@3PAHA": 0x10F3A1D0})
+    obj = coff.Coff.load(path)
+    refs = sorted((obj.slots[r.symbol].name, obj.addend(sec.index, r)) for sec in obj.sections if sec.is_code
+                  for r in sec.relocations)
+    check(changed == 1 and refs == [("?DAT_10f3a1d0@@3PAHA", 0), ("?GList@@3UList@@A", 0), ("?GList@@3UList@@A", 4)],
+          f"a field with a name of its own is referenced by it: {refs}")
 
 
 TESTS.append(test_weak_externals_and_aliases)
@@ -1245,6 +1280,11 @@ def test_clean(base: Path) -> None:
                              "int Unknown1C; m_Unknown; cUnknownThing\n")
           == ["Class_10E7E538", "FUN_10b3e620", "DAT_10eafbdc", "Unknown1C"], "placeholders, without padding")
     splits = "Game/A.cpp:\n\t.text  start:0x1 end:0x2\n\nGame/B.cpp:\n\t.text  start:0x2 end:0x3\n"
+    lines = ["A = .text:0x10900010; // type:function size:0x1", "Old = .text:0x10900010; // type:alias",
+             "Was = .text:0x10900020; // type:function size:0x1", "B = .text:0x10900020; // type:alias"]
+    check(clean.give_back(list(lines), {"A": 0x10900020, "C": 0x10900010, "B": 0x10900020})
+          == ["C" + lines[0][1:], lines[1], lines[2], lines[3]], "a misplaced name leaves its address")
+    check(clean.give_back(list(lines), {"A": 0x10900010}) == lines, "names that sit right stay")
     check(clean.remove_unit(splits, "Game/A.cpp") == "Game/B.cpp:\n\t.text  start:0x2 end:0x3\n", "a unit goes")
 
 

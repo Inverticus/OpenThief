@@ -632,6 +632,9 @@ class Claims:
             return True
 
 
+DEMANGLE_CACHE = threading.Lock()
+
+
 def demangle(project: Project, names: Sequence[str]) -> Dict[str, str]:
     """MSVC decorated name -> demangled text (cached). Natively undname.exe from
     the compiler bundle; elsewhere objdiff's demangler, fed a generated object
@@ -660,9 +663,14 @@ def demangle(project: Project, names: Sequence[str]) -> Dict[str, str]:
                 for sym in json.loads(out.stdout).get("left", {}).get("symbols", []):
                     if sym.get("demangled_name"):
                         found[sym["name"]] = sym["demangled_name"]
+        found.update({n: "" for n in todo if n not in found})
         cache.update(found)
-        cache.update({n: "" for n in todo if n not in found})
-        atomic_write(cache_path, json.dumps(cache, indent=0, sort_keys=True))
+        with DEMANGLE_CACHE:  # one writer at a time, and none loses what another found
+            try:
+                atomic_write(cache_path, json.dumps({**(read_json(cache_path, {}) or {}), **found}, indent=0,
+                                                    sort_keys=True))
+            except PermissionError:  # another process is writing it: only the next run's time is lost
+                pass
     return {n: cache.get(n, "") for n in names}
 
 

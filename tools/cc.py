@@ -11,6 +11,10 @@ name only, so a compiled object that uses an alias gets the address's own name i
 the gate (tools/agent/verify.py) then pair the reference. configure.py writes the aliases file from
 symbols.txt and builds every object through this script; cl.exe's output (/showIncludes) passes through.
 
+A field of a global object can have a name of its own in symbols.txt (`DAT_...`, from before anyone knew the
+object). The split objects then reference the field by that name, where source code that knows the object gives
+the object plus an offset: such a reference gets the field's name too.
+
 It also folds the static labels MSVC gives a switch's cases and tables (`$L272`) into the function plus an
 offset (coff.fold_labels): objdiff would take them for the end of the function, and the split objects name
 the same places differently. A catch block's label folds the same way, and each function's exception tables
@@ -55,6 +59,32 @@ def normalize(path: Path, aliases: Dict[str, str]) -> int:
     return len(rename) + len({k for k in retarget})
 
 
+def name_fields(path: Path, data: Dict[str, int]) -> int:
+    """Point references to a data symbol plus an offset at the symbol that symbols.txt has there, if it has one;
+    the number of references changed."""
+    obj = coff.Coff.load(path)
+    at = {address: name for name, address in data.items()}
+    known = {s.name: s.index for s in reversed(obj.symbols) if not s.is_section}
+    retarget, patch, add = {}, {}, []
+    for sec in obj.sections:
+        for i, r in enumerate(sec.relocations):
+            sym = obj.slots[r.symbol]
+            if r.type != coff.IMAGE_REL_I386_DIR32 or sym is None or sym.name not in data:
+                continue
+            offset = obj.addend(sec.index, r)
+            name = at.get(data[sym.name] + offset) if offset else None
+            if name is None:
+                continue
+            if name not in known:
+                known[name] = len(obj.slots) + len(add)
+                add.append((name, 0, 0, 0, coff.IMAGE_SYM_CLASS_EXTERNAL))
+            retarget[(sec.index, i)] = known[name]
+            patch[(sec.index, r.offset)] = b"\0\0\0\0"
+    if retarget:
+        path.write_bytes(obj.rewrite(retarget=retarget, patch=patch, add=add))
+    return len(retarget)
+
+
 def is_label(sym: coff.Symbol) -> bool:
     """MSVC's local code labels: a switch's case labels and tables."""
     return sym.storage == coff.IMAGE_SYM_CLASS_STATIC and sym.name.startswith("$L") and not sym.is_function
@@ -90,9 +120,10 @@ def main() -> None:
         sys.exit(proc.returncode)
     out = next((a[3:] for a in command if a.startswith("/Fo")), None)
     if aliases_path and aliases_path.is_file() and out and Path(out).is_file():
-        aliases = json.loads(aliases_path.read_text(encoding="utf-8"))
-        if aliases:
-            normalize(Path(out), aliases)
+        names = json.loads(aliases_path.read_text(encoding="utf-8"))
+        if names["aliases"]:
+            normalize(Path(out), names["aliases"])
+        name_fields(Path(out), names["data"])
     if out and Path(out).is_file() and not os.environ.get("T3_CC_NO_FOLD"):  # set by tests that need the labels
         fold(Path(out), name_eh(Path(out)))
 
