@@ -5,7 +5,7 @@
 
 class cAttractMode;
 class cButtonActorWindow;
-class cMovieSubtitles;
+class cT3FMVWindow;
 
 // The main menu, with the press start screen before it.
 class cT3MainMenuWindow : public cBorderWindow
@@ -21,11 +21,14 @@ public:
     virtual void SetHovered(cWindow* Child);
     virtual void Update(float DeltaTime);
 
+    void SetUseAttractMode(bool UseAttractMode);
+    void FUN_109e3c90(int A);           // does nothing
     void ShowPressStart();
     void ShowButtons();
     void ShowBackgroundMovie(bool Show);
     void OpenTitleLoad();
     void OpenTitleOptions();
+    void OpenCredits();
 
     cWindow* m_NewGameButton;           // 0x150, NewGame_Button
     cWindow* m_LoadGameButton;          // 0x154
@@ -40,7 +43,7 @@ public:
     bool m_UseAttractMode;              // 0x178
     cAttractMode* m_AttractMode;        // 0x17C
     cWindow* m_CalibrationWindow;       // 0x180
-    cMovieSubtitles* m_BackgroundMovie; // 0x184, Background_Movie_Window
+    cT3FMVWindow* m_BackgroundMovie;    // 0x184, Background_Movie_Window
     bool m_AtPressStart;                // 0x188
     bool m_CursorWasVisible;            // 0x189
 };

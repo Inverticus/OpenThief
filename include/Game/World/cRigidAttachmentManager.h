@@ -13,7 +13,11 @@ class cRigidAttachmentManager : public cMessageListener
 {
 public:
     virtual void HandleEvent(int Message, UObject* Sender, cMessageKey* Key, void* Data);
-    UNKNOWN_VIRTUALS(1, 5);
+    UNKNOWN_VIRTUALS(1, 3);
+    // The child then follows that bone of the parent.
+    virtual void Attach(AActor* Parent, AActor* Child, const FString& ParentBone, const FString& ChildBone,
+                        const FString& Unknown, int Unknown1, int Unknown2);
+    UNKNOWN_VIRTUALS(5, 1);
     virtual void Virtual6(AActor* Object);
     UNKNOWN_VIRTUALS(7, 1);
     // Adds the links from the object to what is attached to it. Classes are left out.

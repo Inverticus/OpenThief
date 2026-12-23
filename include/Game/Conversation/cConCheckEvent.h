@@ -18,7 +18,7 @@ public:
     virtual int ReadLines(FILE* File, int Version) { return 1; }
     virtual int WriteLines(FILE* File, int Version) { return 1; }
 
-    void Instantiate(Class_10F46D9C* Manager, AActor* Actor);
+    void Instantiate(cTriggerSystem* Manager, AActor* Actor);
     int Check();                        // whether the script's conditions hold now
 
     cTriggerScript* m_Script;           // 0x08

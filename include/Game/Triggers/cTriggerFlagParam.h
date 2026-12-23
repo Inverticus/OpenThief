@@ -2,6 +2,7 @@
 #define GAME_TRIGGERS_CTRIGGERFLAGPARAM_H
 
 #include "Core/Core.h"
+#include "Game/Core/EmptyText.h"
 #include "Game/Triggers/cTriggerParam.h"
 
 // The name of a flag, typed in: there is no list to choose from.
@@ -16,13 +17,13 @@ public:
     virtual void FirstValue() {}
     virtual void NextValue() {}
     virtual int IsAtEnd() { return 1; }
-    virtual cString GetCurrentValue() { return ""; }
+    virtual cString GetCurrentValue() { return GEmptyText; }
     virtual int IsValid() { return m_Flag != NAME_None; }
     virtual void WriteValue(int Version, void* Stream);
     virtual bool ReadValue(int Version, void* Stream);
     virtual void CopyFrom(const cTriggerParam* Other);
 
-    FName GetFlag() const { return m_Flag; }
+    FName GetFlag() const;
 
     FName m_Flag;                       // 0x04
 };
@@ -30,7 +31,7 @@ public:
 class cTriggerFlagParamFactory : public cTriggerParamFactory
 {
 public:
-    virtual cTriggerParam* Create(int Unknown, const cString& Options);
+    virtual cTriggerParam* Create(cTriggerSystem* System, const cString& Options);
 };
 
 #endif // GAME_TRIGGERS_CTRIGGERFLAGPARAM_H

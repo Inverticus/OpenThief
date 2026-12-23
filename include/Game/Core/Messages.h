@@ -30,6 +30,7 @@ enum EMessage
     MSG_VolumeEntered = 0x28,
     MSG_VolumeExited = 0x29,
     MSG_NoteTrack = 0x2A,               // an animation reached a note
+    MSG_AnimEnded = 0x2C,               // on one of the actor's mesh channels: it is over or was stopped
     MSG_BookFrobbed = 0x39,
     MSG_LockPickStarted = 0x3A,         // the player frobbed a lock that has no key but can be picked
     MSG_Highlighted = 0x33,             // the player looks at it from near
@@ -40,6 +41,8 @@ enum EMessage
     MSG_StoreClosed = 0x45,
     MSG_FenceOpened = 0x46,
     MSG_FenceClosed = 0x47,
+    MSG_Unknown48 = 0x48,               // a store owner or fence hears it
+    MSG_Unknown49 = 0x49,               // likewise
     MSG_PlayerStateChanged = 0x4A,      // of the body or the arms
     MSG_BodyDropped = 0x4D,
     MSG_LootSold = 0x4E,
@@ -72,6 +75,7 @@ enum EMessage
     MSG_TimeResumed = 0x75,
     MSG_CombatChanged = 0x76,           // an AI enters or leaves combat
     MSG_MovieChanged = 0x77,            // an FMV begins, pauses, resumes or ends
+    MSG_SpeechEnded = 0x78,             // an AI is done with a line
     MSG_GamepadPluggedIn = 0x79,
     MSG_GamepadRemoved = 0x7A,
     MSG_TravelStarting = 0x7C,

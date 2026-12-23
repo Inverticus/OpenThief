@@ -88,13 +88,6 @@ public:
 
 extern void* DAT_10e7c3b0[];
 
-// FUNCTION: 0x10B362F0 ?Construct@Class_10E7C3B0@@QAEPAV1@XZ
-Class_10E7C3B0* Class_10E7C3B0::Construct()
-{
-    *(void**)this = DAT_10e7c3b0;
-    return this;
-}
-
 // FUNCTION: 0x10B37370 ?ShowOkMessage@Class_10E7C3B0@@UAEHHHPAVClass_10B37370_Arg@@@Z
 int Class_10E7C3B0::ShowOkMessage(int A, int B, Class_10B37370_Arg* C)
 {

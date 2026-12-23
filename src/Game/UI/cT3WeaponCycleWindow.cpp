@@ -1,5 +1,6 @@
 #include "Game/UI/cT3WeaponCycleWindow.h"
 
+#include "Engine/EngineClasses.h"
 #include "Game/Inventory/cInventorySelection.h"
 
 // FUNCTION: 0x10B2BA50
@@ -9,7 +10,7 @@ int cT3WeaponCycleWindow::GetSelectionState()
 }
 
 // FUNCTION: 0x10B2BA60
-int cT3WeaponCycleWindow::PeekSelection(int Offset)
+UObject* cT3WeaponCycleWindow::PeekSelection(int Offset)
 {
     return GetSelection()->PeekWeapon(Offset);
 }
@@ -30,3 +31,5 @@ int cT3WeaponCycleWindow::GetEntryCount()
 cT3WeaponCycleWindow::cT3WeaponCycleWindow()
 {
 }
+
+// FUNCTION: 0x10B40810 ??1cT3WeaponCycleWindow@@UAE@XZ

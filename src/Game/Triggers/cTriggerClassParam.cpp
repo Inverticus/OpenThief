@@ -10,7 +10,7 @@ void cTriggerClassParam::WriteValue(int Version, void* Stream)
 }
 
 // FUNCTION: 0x10A891A0
-cTriggerParam* cTriggerClassParamFactory::Create(int Unknown, const cString& Options)
+cTriggerParam* cTriggerClassParamFactory::Create(cTriggerSystem* System, const cString& Options)
 {
     EnterMemoryScope();
     cTriggerParam* Param = GAME_NEW cTriggerClassParam;

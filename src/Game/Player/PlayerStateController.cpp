@@ -1,5 +1,6 @@
 #include "Game/Player/PlayerStateController.h"
 
+#include "Game/AI/AIEnums.h"
 #include "Game/Core/cMessageRouter.h"
 #include "Game/Player/GState.h"
 #include "Game/Player/cLockPickController.h"
@@ -57,13 +58,13 @@ void PlayerStateController::RestoreBodyState()
     // the hand closes around the weapon again
     switch (m_Garrett->WeaponStanceTypeHolding)
     {
-    case STANCE_Blackjack:
+    case eWS_BLACKJACK:
         m_Animator->Play(ANIM_BlackjackHandClosed, -1.0f, 1.0f, ANIM_NONE, 0, false, -1.0f);
         break;
-    case STANCE_Bow:
+    case eWS_BOW:
         m_Animator->Play(ANIM_LeftHandClosed, -1.0f, 1.0f, ANIM_NONE, 0, false, -1.0f);
         break;
-    case STANCE_Dagger:
+    case eWS_DAGGER:
         m_Animator->Play(ANIM_DaggerHandClosed, -1.0f, 1.0f, ANIM_NONE, 0, false, -1.0f);
         break;
     }

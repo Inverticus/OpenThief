@@ -5,6 +5,8 @@ class cString;
 
 extern bool DAT_10ffc854;               // while it is set, what is saved is also recorded
 
+extern bool DAT_10ffc855;               // while it is set, a ragdoll's data is not applied
+
 // A record of saved data under a source file, a line and a name, open while the object lives.
 class Class_10D393D0
 {

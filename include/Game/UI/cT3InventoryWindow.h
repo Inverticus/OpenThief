@@ -19,7 +19,7 @@ public:
     virtual void SetVisibility(int Visibility);
     virtual void Update(float DeltaTime);
     virtual void Unknown116();          // shows the upgrades icon again
-    virtual cWindow* Unknown117();      // the map button
+    virtual cWindow* GetFirstButton();  // the map button
     virtual cString GetInventoryPaneFileName();
     virtual void ResetButtonStates();
     virtual void ClearText();

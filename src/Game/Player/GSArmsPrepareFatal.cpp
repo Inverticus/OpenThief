@@ -1,5 +1,6 @@
 #include "Game/Player/GSArmsPrepareFatal.h"
 
+#include "Game/AI/AIEnums.h"
 #include "Game/Player/GarrettHands.h"
 #include "Game/Player/cPlayerAnimator.h"
 #include "Game/World/ActorExtra.h"
@@ -24,7 +25,7 @@ void GSArmsPrepareFatal::OnEnter(AGarrett* Garrett)
     Extra(Garrett->WeaponHolding)->GetByteProperty(PROP_WeaponStance, &m_WeaponStance);
     if (Garrett->InputSpeed <= GSP_IDLE)
     {
-        if (m_WeaponStance == STANCE_Dagger)
+        if (m_WeaponStance == eWS_DAGGER)
             m_Anim = ANIM_BackstabDrawBackS + Garrett->InputSpeed;
         else
             m_Anim = ANIM_BlackjackDrawBackS + Garrett->InputSpeed;
@@ -58,7 +59,7 @@ int GSArmsPrepareFatal::OnAnimEnd(AGarrett* Garrett, int Anim)
     }
     if (Garrett->InputSpeed <= GSP_IDLE)
     {
-        if (m_WeaponStance == STANCE_Dagger)
+        if (m_WeaponStance == eWS_DAGGER)
             m_Anim = ANIM_BackstabDrawBackLoopS + Garrett->InputSpeed;
         else
             m_Anim = ANIM_BlackjackDrawBackLoopS + Garrett->InputSpeed;

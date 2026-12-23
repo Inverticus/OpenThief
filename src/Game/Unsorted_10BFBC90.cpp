@@ -23,43 +23,6 @@ void Class_10BFBC90::StampTime()
     m_TimeStamp = (float)GetTimeSeconds();
 }
 
-// FUNCTION: 0x10BFC190 ?Reset@Class_10BFC190@@QAEXXZ
-void Class_10BFC190::Reset()
-{
-    int* Head = &Unknown08;
-    DeleteAllObjects(Head);
-    Unknown14 = 0;
-    Unknown18 = 0;
-    Unknown1C = 0;
-    *Head = 0;
-}
-
-// FUNCTION: 0x10BFF240 ?FUN_10bff240@Class_10BFF240@@QAEXE@Z
-void Class_10BFF240::FUN_10bff240(unsigned char param)
-{
-    Unknown10 = param;
-}
-
-// FUNCTION: 0x10BFF720 ?Init@cPathPointList@@QAEPAV1@XZ
-cPathPointList* cPathPointList::Init()
-{
-    Unknown00 = DAT_10e97adc;
-    Unknown04 = 0;
-    Unknown08 = 0;
-    Unknown0C = 0;
-    m_PathPoints = 0;
-    Unknown14 = 0;
-    Unknown18 = 0;
-    Unknown1C = 0;
-    Unknown20 = 0;
-    Unknown24 = 0;
-    Unknown28 = 0;
-    Unknown2C = 0;
-    Unknown30 = 0;
-    Unknown34 = 0;
-    return this;
-}
-
 // FUNCTION: 0x10C00670 ?FUN_10c00670@@YANXZ
 double FUN_10c00670()
 {

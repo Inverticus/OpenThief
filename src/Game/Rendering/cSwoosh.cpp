@@ -6,7 +6,7 @@
 // FUNCTION: 0x10A3AD10
 cSwooshParameters::cSwooshParameters(const cSwooshParameters& Other)
     : m_Color(Other.m_Color), m_TextureName(Other.m_TextureName), m_Material(Other.m_Material),
-      Unknown14(Other.Unknown14), m_MaxPoints(Other.m_MaxPoints), m_FadeTime(Other.m_FadeTime),
+      m_MaxPoints(Other.m_MaxPoints), m_FadeTime(Other.m_FadeTime),
       Unknown20(Other.Unknown20), m_Bones(Other.m_Bones)
 {
 }
@@ -114,7 +114,7 @@ void cSwoosh::ReleaseGeometry()
 }
 
 // FUNCTION: 0x10A3A300
-void cSwoosh::Update(int A)
+void cSwoosh::Update(float DeltaTime)
 {
     UpdatePlacement();
     m_Changes = 0;

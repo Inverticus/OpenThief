@@ -28,7 +28,7 @@ void State_Reaction::NotifyActorDestroyed(AActor* Actor)
 {
     State::NotifyActorDestroyed(Actor);
     m_Brain->ClearLookTarget();
-    m_Brain->FUN_10bb8300();
+    m_Brain->StopAiming();
     if (m_Source == Actor)
         m_Source = 0;
 }

@@ -17,7 +17,7 @@ public:
 private:
     void FUN_10b4da00(AGarrett* Garrett);
 
-    unsigned char m_WeaponStance;       // 0x10, an EWeaponStance: of the weapon in hand
+    unsigned char m_WeaponStance;       // 0x10, an eWeaponStance: of the weapon in hand
     bool Unknown11;
     char Unknown12[2];
 };

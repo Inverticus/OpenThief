@@ -11,6 +11,9 @@ template class cHashTable<void*, cListNode<cOverlayMessage*>*>;
 // FUNCTION: 0x10B2A480 ?Remove@?$cIndexedList@PAUcOverlayMessage@@@@QAEPAUcOverlayMessage@@PAU2@@Z
 template class cIndexedList<cOverlayMessage*>;
 
+// FUNCTION: 0x10B40620 ?Clear@?$cHashTable@PAXPAU?$cListNode@PAUcOverlayMessage@@@@V?$cHashTraits@PAX@@@@QAEXH@Z
+// FUNCTION: 0x10B408D0 ??1?$cHashTable@PAXPAU?$cListNode@PAUcOverlayMessage@@@@V?$cHashTraits@PAX@@@@QAE@XZ
+
 // FUNCTION: 0x10B2A100
 void cT3OverlayTextWindow::LoadConfig(const FString& File, const FString& Section)
 {

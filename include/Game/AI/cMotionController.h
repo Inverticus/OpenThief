@@ -19,7 +19,11 @@ class cTurnToAnimCommand;
 enum EAIStance
 {
     AISTANCE_Standing = 0,
-    AISTANCE_OnFire = 3
+    AISTANCE_OnFire = 3,
+    AISTANCE_PistolAim = 11,
+    AISTANCE_PistolCrouch = 12,
+    AISTANCE_RifleAim = 14,
+    AISTANCE_RifleCrouch = 15
 };
 
 // How a command joins the ones that wait.

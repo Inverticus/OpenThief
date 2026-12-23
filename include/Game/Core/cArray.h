@@ -53,6 +53,17 @@ public:
 
     T& operator[](int Index) { return m_Items[Index]; }
 
+    // Returns the index of the new item.
+    int Append(const T& Item)
+    {
+        int Index = m_Count;
+        SetCount(Index + 1);
+        m_Items[Index] = Item;
+        return Index;
+    }
+
+    void CopyFrom(const cArray& Other);
+
     // Writes the count and the items, and reads them back.
     void Serialize(class FArchive& Ar);
 

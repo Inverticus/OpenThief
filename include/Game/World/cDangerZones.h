@@ -10,6 +10,8 @@ public:
     bool Contains(const FVector* Point, float Margin); // of any box grown by Margin
 };
 
+extern cDangerZones* GDangerZones;       // 0x10F3A248
+
 cDangerZones* GetDangerZones();
 
 #endif // GAME_WORLD_CDANGERZONES_H

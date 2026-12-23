@@ -41,7 +41,7 @@ extern int GByteEnumValue;              // 0x10F3A1F0, the cursor over the value
 class cTriggerByteEnumParamFactory : public cTriggerParamFactory
 {
 public:
-    virtual cTriggerParam* Create(int Unknown, const cString& Options);
+    virtual cTriggerParam* Create(cTriggerSystem* System, const cString& Options);
 };
 
 #endif // GAME_TRIGGERS_CTRIGGERBYTEENUMPARAM_H

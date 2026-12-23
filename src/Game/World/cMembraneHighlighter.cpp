@@ -1,7 +1,7 @@
 #include "Game/World/cMembraneHighlighter.h"
 
 #include "Game/Core/cString.h"
-#include "Game/Rendering/Class_10939570.h"
+#include "Game/Rendering/cMaterialLibrary.h"
 
 // FUNCTION: 0x10ABB8F0
 cMembraneHighlighter::~cMembraneHighlighter()

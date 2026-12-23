@@ -41,7 +41,7 @@ void cT3Camera::ZoomTo(float FOV, float Delay, float Rate, bool EndWhenReached)
 }
 
 // FUNCTION: 0x10AC1610
-float GetBaseFOV()
+float cT3Camera::GetBaseFOV()
 {
     float FOV = 75.0f;
     if (GEngineSystems->m_PlayerPawn)

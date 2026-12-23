@@ -30,8 +30,13 @@ class AT3PlayerControllerExtra : public AT3PlayerController
 public:
     PlayerStateController* GetStateController() { return ((cPlayerPartsHolder*)&pad0)->GetStateController(); }
 
+    // Lets him act or takes it away; ResetState puts his state controller back to standing.
+    void SetActive(bool Active, bool ResetState);
+
     // Garrett's part of a saved game: the state of his body and arms.
     void SerializePlayer(FArchive& Ar, AGarrett* Garrett);
+
+    void Resurrect();                   // restores the health and state of a dead Garrett
 };
 
 inline AT3PlayerControllerExtra* Extra(AT3PlayerController* Controller)

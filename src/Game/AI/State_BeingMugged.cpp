@@ -18,7 +18,7 @@ void State_BeingMugged::NotifyDeactivated()
 // FUNCTION: 0x10BCC240
 void State_BeingMugged::CheckTransitions()
 {
-    if (!m_Brain->m_Pawn->FUN_10babed0(false))
+    if (!m_Brain->m_Pawn->IsThreatenedByPlayer(false))
     {
         PopState();
         return;
@@ -57,13 +57,13 @@ void State_BeingMugged::PlayStep(int Step)
 // FUNCTION: 0x10BCE6E0
 void State_BeingMugged::NotifyActivated(bool Resumed)
 {
-    PlayStep(m_Brain->Unknown1D0);
+    PlayStep(m_Brain->m_Reprimands[WARN_THREATENED]);
 }
 
 // FUNCTION: 0x10BCE700
-void State_BeingMugged::UnknownC0(int Unknown4, int Step)
+void State_BeingMugged::UnknownC0(int Reason, int Step)
 {
-    if (Unknown4 != 4)
+    if (Reason != WARN_THREATENED)
         return;
 
     if (Step == 1)
@@ -73,7 +73,7 @@ void State_BeingMugged::UnknownC0(int Unknown4, int Step)
         return;
     }
 
-    if (Step > m_Brain->FUN_10bbac00(4))
+    if (Step > m_Brain->GetReprimandLimit(WARN_THREATENED))
         PopState();
     else
         PlayStep(Step);

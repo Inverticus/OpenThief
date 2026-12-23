@@ -16,9 +16,9 @@ void State_SlipAndFall::NotifyActivated(bool Resumed)
 // FUNCTION: 0x10BCC030
 void State_SlipAndFall::NotifyDeactivated()
 {
-    m_Brain->FUN_10bb86b0(0.5f);
+    m_Brain->ClearFacialExpression(0.5f);
     GetMotionController()->ClearMoveVelocity();
-    m_Brain->FUN_10bb86f0(GetTimeSeconds());
+    m_Brain->SetLastSlipTime(GetTimeSeconds());
 }
 
 // FUNCTION: 0x10BCC070

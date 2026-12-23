@@ -5,8 +5,22 @@
 #include "Game/Core/cSavedGameList.h"
 #include "Game/UI/cAttractMode.h"
 #include "Game/UI/cButtonActorWindow.h"
-#include "Game/UI/cMovieSubtitles.h"
+#include "Game/UI/cT3FMVWindow.h"
 #include "Game/UI/cT3WindowManager.h"
+
+// FUNCTION: 0x10B27FD0
+void cT3MainMenuWindow::SetUseAttractMode(bool UseAttractMode)
+{
+    m_UseAttractMode = UseAttractMode;
+}
+
+// FUNCTION: 0x10B27FE0
+bool cT3MainMenuWindow::HandleKey(int Key, int Action, float Delta)
+{
+    if (m_UseAttractMode)
+        m_AttractMode->Reset();
+    return cBorderWindow::HandleKey(Key, Action, Delta);
+}
 
 // FUNCTION: 0x10B28020
 void cT3MainMenuWindow::ShowPressStart()
@@ -130,6 +144,14 @@ void cT3MainMenuWindow::OpenTitleLoad()
     GetWindowManager()->OpenTitleLoadWindow();
 }
 
+// FUNCTION: 0x10B283D0
+void cT3MainMenuWindow::OpenCredits()
+{
+    GWindowManager->CloseWindow(this);
+    SetVisibility(WINVIS_Hidden);
+    GetWindowManager()->OpenCreditsWindow(false);
+}
+
 // FUNCTION: 0x10B28870
 void cT3MainMenuWindow::OpenTitleOptions()
 {
@@ -161,7 +183,7 @@ cT3MainMenuWindow::cT3MainMenuWindow()
       m_AtPressStart(false),
       m_CursorWasVisible(false)
 {
-    m_Flags = WINFLAG_TakesInput | WINFLAG_SelectPressesHovered | 0x10;
+    m_Flags = WINFLAG_TakesInput | WINFLAG_SelectPressesHovered | WINFLAG_ChildrenHaveDepth;
 
     int MinFreeSpace = 0;
     if (Config::Instance()->GetInt("SaveGameOptions", "MinFreeSpaceForSave", &MinFreeSpace, 0) &&

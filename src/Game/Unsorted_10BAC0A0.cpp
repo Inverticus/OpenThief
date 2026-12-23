@@ -1,5 +1,6 @@
 // Game/Unsorted_10BAC0A0.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+
 #include "Game/VisualSubsystem.h"
 
 // Ion Storm's placement new and its delete (0x10905C10; the delete folded into ::operator delete).
@@ -14,12 +15,6 @@ public:
 
     char Unknown00[0x4c];
 };
-
-// FUNCTION: 0x10BAD820 ?FUN_10bad820@@YAPAVClass_10DDA810@@XZ
-Class_10DDA810* FUN_10bad820()
-{
-    return new(0, 0, 0, 0, 0) Class_10DDA810;
-}
 
 // FUNCTION: 0x10BAD8A0 ??0VisualSubsystem@@QAE@ABV0@@Z
 VisualSubsystem::VisualSubsystem(const VisualSubsystem& Other)

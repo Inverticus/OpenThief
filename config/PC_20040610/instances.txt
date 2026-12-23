@@ -1,6 +1,6 @@
 # Library and engine code among Ion Storm's functions, found while matching: template instances and inline
 # copies the game's objects carry (STL containers and algorithms, Epic's TArray and UnMath.h inlines) and
-# Epic's methods in Ion Storm's files. tools/classify.py gives each its category without letting it speak for
+# Epic's methods in Ion Storm's files; and a few game functions among the libraries. tools/classify.py gives each its category without letting it speak for
 # its neighbours; the matching queue leaves them out (tools/agent, build/agent/excluded.json).
 # address    category  what
 0x10905530 engine Epic's engine code: not decompiled (CONTRIBUTING.md)
@@ -436,6 +436,12 @@
 0x10C64AD0 libs   VC7.1 STL, byte-identical to the compiled std:: code (stlscan.py)
 0x10C69C70 libs   VC7.1 STL, byte-identical to the compiled std:: code (stlscan.py)
 0x10C6A0E0 libs   VC7.1 STL, byte-identical to the compiled std:: code (stlscan.py)
+0x10D3A530 game   cObjectArray<cStatCounter>::SetCount: Ion Storm's array and allocator; the destructor below calls it
+0x10D3A6C0 game   cObjectArray<cStatCounter>'s destructor: cStatCounters' constructor (game) passes it for its arrays
+0x10D3A810 game   GetStatCounters: makes the game's cStatCounters with Ion Storm's allocator
+0x10D3A8C0 game   cStatCounters::Register: adds to the arrays the constructor makes
+0x10D3A970 game   cStatCounters::AddBlankLine: adds to the arrays the constructor makes
+0x10D3EDB0 game   TimeManager::GetDeltaTime, beside the clock's other methods (folded with cPlayerMeshAnim::GetWeight)
 0x10DC6F90 libs   VC7.1 STL, byte-identical to the compiled std:: code (stlscan.py)
 0x10CA7AB0 engine Core's appStrlen (an out-of-line strlen loop; ParseCommand calls it)
 0x10927630 libs   VC7.1 STL, byte-identical to the compiled std:: code (stlscan.py)

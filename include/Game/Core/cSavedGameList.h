@@ -7,6 +7,8 @@ class cSavedGameList
 public:
     virtual ~cSavedGameList();
     int GetCount();
+    bool Contains(int Id);              // whether a game with this id is in the list
+    bool Delete(int Id);
 };
 
 cSavedGameList GetSavedGameList();

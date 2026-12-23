@@ -6,6 +6,12 @@ void SoundSchema::SetStreamType(int Type)
     m_StreamType = Type;
 }
 
+// FUNCTION: 0x10C663E0
+bool SoundSchema::FUN_10c663e0()
+{
+    return Unknown74;
+}
+
 // FUNCTION: 0x10C663F0
 void SoundSchema::SetVolume(int Volume)
 {
@@ -72,6 +78,24 @@ void SoundSchema::SetInnerRadius(float Radius)
     m_InnerRadius = Radius;
 }
 
+// FUNCTION: 0x10C664F0
+float SoundSchema::GetInnerRadius()
+{
+    return m_InnerRadius;
+}
+
+// FUNCTION: 0x10C66500
+float SoundSchema::GetOuterRadius()
+{
+    return m_OuterRadius;
+}
+
+// FUNCTION: 0x10C66510
+int SoundSchema::GetFinishStyle()
+{
+    return m_FinishStyle;
+}
+
 // FUNCTION: 0x10C66520
 void SoundSchema::SetLoopDelayRange(int Min, int Max)
 {
@@ -86,6 +110,12 @@ void SoundSchema::GetLoopDelayRange(int* Min, int* Max)
     *Max = m_MaxLoopDelay;
 }
 
+// FUNCTION: 0x10C66560
+int SoundSchema::GetStreamType()
+{
+    return m_StreamType;
+}
+
 // FUNCTION: 0x10C66570
 void SoundSchema::SetStorage(int Storage)
 {
@@ -94,10 +124,34 @@ void SoundSchema::SetStorage(int Storage)
         m_Storage = 3;
 }
 
+// FUNCTION: 0x10C66590
+int SoundSchema::GetStorage()
+{
+    return m_Storage;
+}
+
+// FUNCTION: 0x10C665A0
+Class_10C66610_Unknown70* SoundSchema::FUN_10c665a0()
+{
+    return Unknown70;
+}
+
+// FUNCTION: 0x10C665B0
+int SoundSchema::GetAINoiseType()
+{
+    return m_AINoiseType;
+}
+
 // FUNCTION: 0x10C665C0
 void SoundSchema::SetAINoiseType(int Type)
 {
     m_AINoiseType = Type;
+}
+
+// FUNCTION: 0x10C665D0
+void SoundSchema::Release()
+{
+    m_RefCount--;
 }
 
 // FUNCTION: 0x10C66610

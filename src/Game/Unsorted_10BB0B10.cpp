@@ -299,17 +299,6 @@ Struct_10BB0B90* FUN_10bb0b90(int Value)
     return 0;
 }
 
-// FUNCTION: 0x10BB0C60 ?FUN_10bb0c60@@YAHH@Z
-int FUN_10bb0c60(int A)
-{
-    Struct_10BB0B90* Obj = FUN_10bb0b90(A);
-    if (!Obj)
-        return 0;
-    if (!Obj->Unknown118)
-        return 0;
-    return Obj->Unknown118->Unknown08;
-}
-
 // FUNCTION: 0x10BB1690 ?GetAIOverrideSensoryModelPropertyName@@YA?AVcString@@XZ
 cString GetAIOverrideSensoryModelPropertyName()
 {
@@ -872,62 +861,4 @@ cString GetSitOrSleepName()
 cString GetSitOrSleepDescription()
 {
     return cString(DAT_10e90800);
-}
-
-// FUNCTION: 0x10BB5630 ?FUN_10bb5630@@YAXXZ
-void FUN_10bb5630()
-{
-    if (DAT_10ff6694)
-    {
-        delete DAT_10ff6694;
-        DAT_10ff6694 = 0;
-    }
-}
-
-// FUNCTION: 0x10BB7570 ?FUN_10bb7570@Class_10BB7570@@QAE_NXZ
-bool Class_10BB7570::FUN_10bb7570()
-{
-    return Unknown04 <= 1;
-}
-
-// FUNCTION: 0x10BB7580 ?FUN_10bb7580@Class_10BB7580@@QAE_NXZ
-bool Class_10BB7580::FUN_10bb7580()
-{
-    return Unknown04 <= 2;
-}
-
-// FUNCTION: 0x10BB7590 ?FUN_10bb7590@Class_10BB7590@@QAE_NXZ
-bool Class_10BB7590::FUN_10bb7590()
-{
-    return Unknown04 == 3;
-}
-
-// FUNCTION: 0x10BB75E0 ?FUN_10bb75e0@Class_10BB75E0@@QAE_NXZ
-bool Class_10BB75E0::FUN_10bb75e0()
-{
-    return Unknown04 != 3;
-}
-
-// FUNCTION: 0x10BB75F0 ?FUN_10bb75f0@Class_10BB75F0@@QAE_NXZ
-bool Class_10BB75F0::FUN_10bb75f0()
-{
-    return Unknown04 >= 1;
-}
-
-// FUNCTION: 0x10BB7600 ?FUN_10bb7600@Class_10BB7600@@QAE_NXZ
-bool Class_10BB7600::FUN_10bb7600()
-{
-    return Unknown04 < 2;
-}
-
-// FUNCTION: 0x10BB7610 ?FUN_10bb7610@Class_10BB7610@@QAE_NXZ
-bool Class_10BB7610::FUN_10bb7610()
-{
-    return Unknown04 <= 0;
-}
-
-// FUNCTION: 0x10BB7670 ?FUN_10bb7670@Class_10BB7670@@QAE_NXZ
-bool Class_10BB7670::FUN_10bb7670()
-{
-    return Unknown04 == 0;
 }

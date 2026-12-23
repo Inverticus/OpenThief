@@ -20,6 +20,7 @@ public:
     void Look(float Yaw, float Pitch);
     void ZoomTo(float FOV, float Delay, float Rate, bool EndWhenReached);
     float GetZoomFraction();            // of the zoom's FOV to the player's own
+    float GetBaseFOV();                 // the player's BaseFOV, or 75
 
     cDelayedRotatorInterpolator Unknown5B0;
     cCameraModeHandler* m_ModeHandler;  // 0x600
@@ -32,7 +33,5 @@ public:
     bool m_InMatinee;                   // 0x616
     int Unknown618;
 };
-
-float GetBaseFOV(); // the player's BaseFOV, or 75
 
 #endif // GAME_CAMERA_CT3CAMERA_H

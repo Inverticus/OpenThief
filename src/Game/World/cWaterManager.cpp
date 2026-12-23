@@ -5,7 +5,7 @@
 #include "Game/Core/CoreExtra.h"
 #include "Game/Core/Messages.h"
 #include "Game/Core/cString.h"
-#include "Game/Rendering/Class_10939570.h"
+#include "Game/Rendering/cMaterialLibrary.h"
 #include "Game/World/ActorExtra.h"
 #include "Game/World/SpawnActor.h"
 

@@ -1,5 +1,6 @@
 // The doors on the AIs' navigation mesh: who may pass them, and closing them behind.
 
+#include "Game/AI/AIEnums.h"
 #include "Game/AI/AIGeometry.h"
 #include "Game/AI/cAIDoors.h"
 #include "Game/AI/cNavPoly.h"
@@ -111,7 +112,7 @@ void cAIDoors::CloseBehind(AActor* Actor)
         if (m_Opened[i].m_Door == Actor)
         {
             AActor* Opener = m_Opened[i].m_Opener;
-            if (Opener && Virtuals(Opener)->GetHealthState() == 0)
+            if (Opener && Virtuals(Opener)->GetHealthState() == HealthState_Alive)
             {
                 Door->Close();
                 if (m_Opened[i].m_WasLocked > 0)

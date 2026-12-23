@@ -15,5 +15,5 @@ cTriggerCondition* cMapArrivalConditionFactory::Create()
 void cMapArrivalCondition::HandleEvent(int Message, UObject* Sender, cMessageKey* Key, void* Data)
 {
     if (!GIsLoadingSave)
-        GetScript()->Virtual3(GetMessage(), GetParameters());
+        GetScript()->RunIfMet(GetMessage(), GetParameters());
 }

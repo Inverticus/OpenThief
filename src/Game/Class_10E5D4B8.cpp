@@ -11,9 +11,3 @@ int Class_10E5D4B8::FUN_10a12dc0()
 {
     return Field40->Field04;
 }
-
-// FUNCTION: 0x10C62A30 ?FUN_10c62a30@Class_10E5D4B8@@UAEXH@Z
-void Class_10E5D4B8::FUN_10c62a30(int param)
-{
-    Unknown44 = param;
-}

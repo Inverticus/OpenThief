@@ -1,6 +1,7 @@
 #include "Game/Player/GState.h"
 
 #include "Core/Core.h"
+#include "Game/AI/AIEnums.h"
 #include "Game/Animation/USkeletalMeshInstance.h"
 #include "Game/Camera/cT3Camera.h"
 #include "Game/Core/Angles.h"
@@ -18,7 +19,7 @@
 #include "Game/Player/PlayerMovement.h"
 #include "Game/Player/cPlayerAnimator.h"
 #include "Game/Player/cPlayerTurner.h"
-#include "Game/World/cHighlightKey.h"
+#include "Game/World/cActorValueKey.h"
 #include "T3Player/T3PlayerClasses.h"
 #include <math.h>
 
@@ -26,11 +27,6 @@
 const float GWallReach = 64.0f;
 // What faces up more than this is a slope, no wall.
 const float GMaxWallNormalZ = 0.01f;
-
-inline float Dot(const FVector& A, const FVector& B)
-{
-    return A.X * B.X + A.Y * B.Y + A.Z * B.Z;
-}
 
 // FUNCTION: 0x10B3ACB0
 GState::GState()
@@ -97,10 +93,10 @@ int __stdcall GState::GetArmsState(unsigned char WeaponStance)
 {
     switch (WeaponStance)
     {
-    case STANCE_Blackjack:
-    case STANCE_Dagger:
+    case eWS_BLACKJACK:
+    case eWS_DAGGER:
         return PSTATE_ArmsDagger;
-    case STANCE_Bow:
+    case eWS_BOW:
         return PSTATE_ArmsBowDraw;
     }
     return PSTATE_None;
@@ -255,7 +251,7 @@ void GState::DisableItemSearch(AGarrett* Garrett)
     if (Garrett->curTarget)
     {
         int Result = 0;
-        cHighlightKey Key(0);
+        cActorValueKey Key(0);
         GMessageRouter->Send(MSG_Unhighlighted, Garrett->curTarget, &Key, &Result);
         Garrett->curTarget = 0;
     }
@@ -270,7 +266,7 @@ void __stdcall GState::FrobTarget(AGarrett* Garrett)
         if (Garrett->curTarget)
         {
             int Result = 0;
-            cHighlightKey Key(0);
+            cActorValueKey Key(0);
             GMessageRouter->Send(MSG_Unhighlighted, Garrett->curTarget, &Key, &Result);
         }
         Garrett->curTarget = 0;
@@ -428,6 +424,9 @@ bool GState::CanCrouchMoveBy(AGarrett* Garrett, const FVector& Offset, bool Need
 }
 
 // Vaults the railing in front of a jumping Garrett who moves: he walks up to it and plays the vault.
+// Inline in GState.h: most states read no input before they update.
+// FUNCTION: 0x10B3E160 ?CheckInput@GState@@UAEHPAVAGarrett@@@Z
+
 // FUNCTION: 0x10B4FAC0
 int GState::TryVault(AGarrett* Garrett, bool Jumping, float Speed)
 {

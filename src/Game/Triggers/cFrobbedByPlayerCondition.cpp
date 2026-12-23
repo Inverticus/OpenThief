@@ -19,5 +19,5 @@ void cFrobbedByPlayerCondition::HandleEvent(int Message, UObject* Sender, cMessa
 {
     if (Key && GEngineSystems->m_PlayerPawn
         && ((cFrobKey*)Key)->m_Frobber == GEngineSystems->m_PlayerPawn)
-        GetScript()->Virtual3(GetMessage(), GetParameters());
+        GetScript()->RunIfMet(GetMessage(), GetParameters());
 }

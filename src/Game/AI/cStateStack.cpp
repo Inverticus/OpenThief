@@ -8,6 +8,7 @@
 #include "Game/AI/cAIBrain.h"
 #include "Game/AI/cAIModels.h"
 #include "Game/AI/cAIStateFactory.h"
+#include "Game/AI/cMotionInfo.h"
 #include "Game/AI/cSpeechList.h"
 #include "Game/AI/cStateKey.h"
 #include "Game/AI/cStateStack.h"
@@ -37,11 +38,17 @@ void cStateStack::SetFactory(cAIStateFactory* Factory)
     m_Factory = Factory;
 }
 
+// FUNCTION: 0x10B9C9F0
+PawnWrapper* cStateStack::GetAIPawn()
+{
+    return m_Brain->m_Pawn;
+}
+
 // FUNCTION: 0x10B9CA00
 void cStateStack::FUN_10b9ca00()
 {
-    if (m_Brain->FUN_10bb85e0())
-        m_Brain->FUN_10bb8ee0(false);
+    if (m_Brain->IsInforming())
+        m_Brain->StopInforming(false);
 }
 
 // FUNCTION: 0x10B9CA20
@@ -107,16 +114,14 @@ void cStateStack::FUN_10b9cbe0()
 // FUNCTION: 0x10B9CC00
 int cStateStack::GetFallMotion(cHitInfo* Hit)
 {
-    enum { MOTION_Fall = 0x28, MOTION_BackstabFall = 0x4C, MOTION_BlackjackFall = 0x7B };
-
     if (Hit)
     {
         switch (Hit->m_StimulusType)
         {
         case StimulusType_Backstab:
-            return MOTION_BackstabFall;
+            return MOTION_Backstabbed;
         case StimulusType_UnbindingBlackjack:
-            return MOTION_BlackjackFall;
+            return MOTION_Unbinded;
         case StimulusType_Fall:
         case StimulusType_T3Explosive:
             break;
@@ -127,7 +132,7 @@ int cStateStack::GetFallMotion(cHitInfo* Hit)
             {
                 PawnWrapper* Pawn = m_Brain->m_Pawn;
                 if (appFrand() < Pawn->GetModels()->GetBehaviorFloat(PROP_ChanceToPlayDeathAnimBeforeRagdoll))
-                    return MOTION_Fall;
+                    return MOTION_DieBackward;
             }
             break;
         }
@@ -574,7 +579,7 @@ void cStateStack::PatrolFrom(const cString& PathPoint)
             State* Patrol = NewState;
             if (NewState)
             {
-                m_Brain->FUN_10bb8d60();
+                m_Brain->ForgetPost();
                 ((State_Patrol*)NewState)->SetStart(Point);
                 if (m_States.m_Count == 1)
                 {
@@ -639,7 +644,7 @@ void cStateStack::StartConversation()
 }
 
 // FUNCTION: 0x10B9E410
-void cStateStack::GetFatigued()
+void cStateStack::BecomeFatigued()
 {
     PushState(GetFactory()->CreateFatigued(GetBrain()));
 }

@@ -36,15 +36,3 @@ void Class_10941F40::Free()
         ::operator delete(m_Buffer);
     m_Buffer = 0;
 }
-
-// FUNCTION: 0x10942000 ?FUN_10942000@Class_10E4A668@@UAEXH@Z
-void Class_10E4A668::FUN_10942000(int A)
-{
-    if (Unknown5C & 1)
-    {
-        FUN_10948960(0);
-        Virtual23();
-    }
-    Unknown60 &= ~0x800;
-    Unknown5C = 0;
-}

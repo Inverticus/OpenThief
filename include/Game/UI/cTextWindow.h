@@ -39,6 +39,8 @@ public:
     virtual void FUN_10a56c30();
     virtual void FUN_10a56c40();
 
+    void RestartFade();                 // the one of the text's alpha, from LoadConfig
+
     char Unknown150[8];                 // 0x150
     FString m_Text;                     // 0x158
     FColor m_TextColor;                 // 0x164

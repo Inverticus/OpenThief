@@ -12,6 +12,7 @@ public:
     virtual void LoadConfig(const FString& File, const FString& Section);
     virtual void Update(float DeltaTime);
 
+    void AddMessage(const cString& Text, const FColor& Color); // unless it shows or waits already
     void ShowNextMessage();             // or hides the window
 
     cIndexedList<cOverlayMessage*> m_Messages; // 0x1B8, waiting

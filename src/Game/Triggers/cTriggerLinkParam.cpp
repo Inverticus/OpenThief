@@ -31,7 +31,7 @@ void GetLinkFlavorName(UObject* LinkData, char* Buffer)
 }
 
 // FUNCTION: 0x10A7F220
-cTriggerParam* cTriggerLinkParamFactory::Create(int Unknown, const cString& Options)
+cTriggerParam* cTriggerLinkParamFactory::Create(cTriggerSystem* System, const cString& Options)
 {
     cTriggerLinkParam* Param;
     EnterMemoryScope();
@@ -61,7 +61,7 @@ void cTriggerLinkParam::WriteValue(int Version, void* Stream)
     WriteString(Stream, GetFlavorClassName());
     WriteByte(Stream, m_IsMyself);
     WriteByte(Stream, m_LinksFrom);
-    WriteString(Stream, Unknown10);
+    WriteString(Stream, m_LinkName);
     WriteByte(Stream, m_IsPlayer);
 }
 
@@ -76,7 +76,7 @@ bool cTriggerLinkParam::ReadValue(int Version, void* Stream)
     if (Version > 12)
         ReadByte(Stream, &m_LinksFrom);
     if (Version > 14)
-        ReadString(Stream, &Unknown10);
+        ReadString(Stream, &m_LinkName);
     if (Version > 15)
         ReadByte(Stream, &m_IsPlayer);
     if (m_IsMyself)

@@ -6,6 +6,7 @@ class Class_10D3D020
 {
 public:
     Class_10D3D020();
+    Class_10D3D020(void* Data, int Size);   // reads from the bytes
     ~Class_10D3D020();
     int GetSize();
     void* GetData();

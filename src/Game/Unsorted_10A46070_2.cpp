@@ -105,77 +105,12 @@ void Class_10A4EB50::FUN_10a4eb50()
     Field1c.FUN_10a4e580();
 }
 
-// FUNCTION: 0x10A50750 ?Init@Class_10A50750@@QAEPAV1@XZ
-Class_10A50750* Class_10A50750::Init()
-{
-    Unknown00 = 0;
-    Unknown04 = 0;
-    Unknown0C = 0;
-    Unknown10 = 0;
-    Unknown14 = 0;
-    Unknown18 = 0;
-    Unknown1C = 0;
-    Unknown20 = -1.0f;
-    Unknown08 = 0;
-    return this;
-}
-
-// FUNCTION: 0x10A50DE0 ?FUN_10a50de0@@YAXXZ
-void FUN_10a50de0()
-{
-    FUN_10a51ab0();
-}
-
 // FUNCTION: 0x10A51D60 ?FUN_10a51d60@Class_10E67DF0@@QAEXXZ
 void Class_10E67DF0::FUN_10a51d60() {
     *(void**)this = &DAT_10e67df0;
 }
 
-// FUNCTION: 0x10A52110 ?FUN_10a52110@Class_10A52110@@QAE_NXZ
-bool Class_10A52110::FUN_10a52110()
-{
-    bool HasData = Unknown10C != 0;
-    if (HasData)
-    {
-        Unknown10C = 0;
-        Unknown110 = 0;
-        Unknown114 = 0;
-    }
-    return HasData;
-}
-
-// FUNCTION: 0x10A52460 ?FUN_10a52460@Class_10A52460@@QAEPAXXZ
-void* Class_10A52460::FUN_10a52460() {
-    return &Unknown58;
-}
-
-// FUNCTION: 0x10A53BD0 ?FUN_10a53bd0@Class_10A53BD0@@QAE?AVcString@@H@Z
-cString Class_10A53BD0::FUN_10a53bd0(int A)
-{
-    return cString(DAT_10e47660);
-}
-
 // FUNCTION: 0x10A53D80 ?FUN_10a53d80@Class_10E67FB8@@QAEXXZ
 void Class_10E67FB8::FUN_10a53d80() {
     *(void**)this = &DAT_10e67fb8;
-}
-
-// FUNCTION: 0x10A54CC0 ?FUN_10a54cc0@Class_10A54CC0@@QAEEXZ
-unsigned char Class_10A54CC0::FUN_10a54cc0()
-{
-    return Field120;
-}
-
-// FUNCTION: 0x10A54D20 ??0cFMVWindow@@QAE@XZ
-cFMVWindow::cFMVWindow() : m_Stream(0), Unknown120(0), Unknown121(1)
-{
-}
-
-// FUNCTION: 0x10A54DF0 ??_GcFMVWindow@@UAEPAXI@Z
-// Compiler-generated: emitted with the class's vtable by 0x10A54D20's definition in this unit.
-
-// FUNCTION: 0x10A55080 ?FUN_10a55080@Class_10A55080@@QAEXE@Z
-void Class_10A55080::FUN_10a55080(unsigned char param)
-{
-    Field119 = param;
 }

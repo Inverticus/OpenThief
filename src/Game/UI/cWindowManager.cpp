@@ -24,8 +24,6 @@ struct tagPOINT
 
 extern "C" __declspec(dllimport) int __stdcall ClientToScreen(void* Window, tagPOINT* Point);
 
-extern bool GBlackScreen;
-
 // FUNCTION: 0x109E3C40
 bool cWindowManager::UsesMouse()
 {
@@ -67,8 +65,8 @@ void cWindowManager::DeleteActor(AActor* Actor)
 FVector cWindowManager::ScreenToUIPosition(int X, int Y)
 {
     FVector Position;
-    Position.X = X / (m_ScreenWidth * 0.5f) - 1.0f;
-    Position.Y = 1.0f - Y / (m_ScreenHeight * 0.5f);
+    Position.X = X / (m_ScreenSize.m_X * 0.5f) - 1.0f;
+    Position.Y = 1.0f - Y / (m_ScreenSize.m_Y * 0.5f);
     Position.Z = 0.0f;
     return Position;
 }
@@ -76,8 +74,8 @@ FVector cWindowManager::ScreenToUIPosition(int X, int Y)
 // FUNCTION: 0x109E4300
 void cWindowManager::UIPositionToScreen(FVector* Position, int* X, int* Y)
 {
-    *X = (int)((Position->X + 1.0f) * (m_ScreenWidth * 0.5f));
-    *Y = (int)((1.0f - Position->Y) * (m_ScreenHeight * 0.5f));
+    *X = (int)((Position->X + 1.0f) * (m_ScreenSize.m_X * 0.5f));
+    *Y = (int)((1.0f - Position->Y) * (m_ScreenSize.m_Y * 0.5f));
 }
 
 // FUNCTION: 0x109E4350
@@ -88,7 +86,7 @@ FVector cWindowManager::UIPositionToWorld(const FVector* Position, float Distanc
     FVector World;
     World.X = 0;
     World.Y = Distance * Position->X * 0.5f;
-    float Aspect = m_ScreenWidth / m_ScreenHeight;
+    float Aspect = m_ScreenSize.m_X / m_ScreenSize.m_Y;
     World.Z = (Distance * Position->Y) / (Aspect + Aspect);
     return World;
 }
@@ -99,7 +97,7 @@ FVector cWindowManager::WorldToUIPosition(const FVector* Position)
     FVector Result;
     Result.Z = 0.0f;
     Result.X = (1.0f / m_CameraDistance) * Position->X * 2.0f;
-    Result.Y = (m_ScreenWidth / m_ScreenHeight) * Position->Z * (1.0f / m_CameraDistance) * 2.0f;
+    Result.Y = (m_ScreenSize.m_X / m_ScreenSize.m_Y) * Position->Z * (1.0f / m_CameraDistance) * 2.0f;
     return Result;
 }
 
@@ -117,24 +115,23 @@ FMatrix* cWindowManager::GetScreenMatrix()
 }
 
 // FUNCTION: 0x109E47E0
-void cWindowManager::GetUIScreenSize(FVector* Size)
+cVector2 cWindowManager::GetUIScreenSize()
 {
-    Size->X = m_ScreenWidth;
-    Size->Y = m_ScreenHeight;
+    return m_ScreenSize;
 }
 
 // FUNCTION: 0x109E4800
 int cWindowManager::GetCursorX()
 {
     float Fraction = (float)GetInputInterface()->GetMouseX() / m_ViewportWidth;
-    return (int)(Fraction * m_ScreenWidth);
+    return (int)(Fraction * m_ScreenSize.m_X);
 }
 
 // FUNCTION: 0x109E4830
 int cWindowManager::GetCursorY()
 {
     float Fraction = (float)GetInputInterface()->GetMouseY() / m_ViewportHeight;
-    return (int)(Fraction * m_ScreenHeight);
+    return (int)(Fraction * m_ScreenSize.m_Y);
 }
 
 // FUNCTION: 0x109E4860
@@ -147,8 +144,8 @@ void cWindowManager::OnDisplayEvent(int Event, int A, int B)
 // FUNCTION: 0x109E4880
 void cWindowManager::GetUIScreenScale(float* X, float* Y)
 {
-    *X = m_ViewportWidth / m_ScreenWidth;
-    *Y = m_ViewportHeight / m_ScreenHeight;
+    *X = m_ViewportWidth / m_ScreenSize.m_X;
+    *Y = m_ViewportHeight / m_ScreenSize.m_Y;
 }
 
 // FUNCTION: 0x109E4FB0
@@ -193,7 +190,7 @@ void cWindowManager::ShowCursor()
 }
 
 // FUNCTION: 0x109E50F0
-void cWindowManager::CollectFlesh(cPtrArray<cFleshObject>* Objects, cPtrArray<cFleshLight>* Lights,
+void cWindowManager::CollectFlesh(cPtrArray<cSceneObject>* Objects, cPtrArray<cSceneLight>* Lights,
                                   cWindow* Window, bool OnlyVisible)
 {
     if (Window && (!OnlyVisible || Window->IsVisible() || Window->IsActive()))
@@ -232,10 +229,10 @@ void cWindowManager::Init(cWindowManager* Manager, UEngine* Engine, UViewport* V
     GWindowManager->m_Factory = Factory;
     GWindowManager->m_ViewportWidth = (float)Viewport->m_Width;
     GWindowManager->m_ViewportHeight = (float)Viewport->m_Height;
-    if (GWindowManager->m_ScreenWidth == -1.0f)
-        GWindowManager->m_ScreenWidth = GWindowManager->m_ViewportWidth;
-    if (GWindowManager->m_ScreenHeight == -1.0f)
-        GWindowManager->m_ScreenHeight = GWindowManager->m_ViewportHeight;
+    if (GWindowManager->m_ScreenSize.m_X == -1.0f)
+        GWindowManager->m_ScreenSize.m_X = GWindowManager->m_ViewportWidth;
+    if (GWindowManager->m_ScreenSize.m_Y == -1.0f)
+        GWindowManager->m_ScreenSize.m_Y = GWindowManager->m_ViewportHeight;
     FVector Scale;
     Scale.X = GWindowManager->m_ViewportWidth * 0.5f;
     Scale.Y = GWindowManager->m_ViewportHeight * -0.5f;
@@ -301,26 +298,26 @@ void cWindowManager::PlaySound(const cString& Sound, bool Force)
 }
 
 // FUNCTION: 0x109E5660
-void cWindowManager::DrawText(cFont* Font, float X, float Y, const cString& Text, DWORD Color, float Size,
-                              float A, int B)
+void cWindowManager::DrawText(cFont* Font, float X, float Y, const cString& Text, DWORD Color, float Width,
+                              float Height, int Flags)
 {
     if (Font)
     {
-        float ScaleX = m_ViewportWidth / m_ScreenWidth;
-        float ScaleY = m_ViewportHeight / m_ScreenHeight;
+        float ScaleX = m_ViewportWidth / m_ScreenSize.m_X;
+        float ScaleY = m_ViewportHeight / m_ScreenSize.m_Y;
         X *= ScaleX;
         Y *= ScaleY;
         if (ScaleX > ScaleY)
         {
-            Size *= ScaleX;
-            A *= ScaleX;
+            Width *= ScaleX;
+            Height *= ScaleX;
         }
         else
         {
-            Size *= ScaleY;
-            A *= ScaleY;
+            Width *= ScaleY;
+            Height *= ScaleY;
         }
-        Font->Draw(X, Y, Text, Color, Size, A, B);
+        Font->Draw(X, Y, Text, Color, Width, Height, Flags);
     }
 }
 

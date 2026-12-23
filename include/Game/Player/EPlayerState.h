@@ -46,13 +46,4 @@ enum EPlayerState
     PSTATE_Count = 34
 };
 
-// AGarrett::WeaponStanceTypeHolding.
-enum EWeaponStance
-{
-    STANCE_None = 0,
-    STANCE_Blackjack = 2,
-    STANCE_Bow = 3,
-    STANCE_Dagger = 10
-};
-
 #endif // GAME_PLAYER_EPLAYERSTATE_H

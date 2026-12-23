@@ -41,6 +41,7 @@ public:
     cString& operator=(const cString& Other);
     cString& operator=(const char* Text);
     cString& operator+=(const cString& Other);
+    cString operator+(const cString& Other) const;
     bool operator==(const char* Text) const { return m_Text && Text && strcmp(m_Text, Text) == 0; }
     bool operator!=(const char* Text) const;
 
@@ -56,6 +57,7 @@ public:
     cString Trim(char Character) const;     // without Character at both ends
     cString TrimWhitespace() const;
     cString GetDirectory() const;           // of a path, without the last slash
+    cString GetBaseName() const;            // the file's name without folders and extension
     cString TakeUntil(char Separator);      // cuts the text before Separator off and returns it
     void ReplaceChar(char Old, char New);
 
@@ -63,6 +65,11 @@ public:
 };
 
 cString FormatString(const char* Format, ...); // printf into a new string, up to 4096 characters
+// The same into Text, which keeps what it had when nothing comes out.
+void FormatString(cString* Text, const char* Format, ...);
+
+// The text, or "" when there is none.
+inline const char* TextOf(const cString& Text) { return !Text.m_Text ? "" : Text.m_Text; }
 
 // Whether the two texts are the same; no block and empty text are alike. Neither of the two can throw.
 bool IsSameText(const cString& A, const cString& B) throw();

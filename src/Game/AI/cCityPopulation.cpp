@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "AICore/AICoreClasses.h"
+#include "Game/AI/AIEnums.h"
 #include "Game/AI/cAIGlobals.h"
 #include "Game/AI/cCityPopulation.h"
 #include "Game/AI/Class_10E97BEC.h"
@@ -23,7 +24,7 @@ static inline void SetTarget(short& Target, int Number)
 int IsPawnUp(AActor* Pawn)
 {
     int State = Virtuals(Pawn)->GetHealthState();
-    if (State == 1 || State == 2)
+    if (State == HealthState_Dead || State == HealthState_Disabled)
         return 0;
     return 1;
 }
@@ -142,7 +143,7 @@ void cCityPopulation::HandleEvent(int Message, UObject* Sender, cMessageKey* Key
             {
                 int State = ((cHealthStateKey*)Key)->m_State;
                 // What Data points to is unknown.
-                if ((State == 1 || State == 2) && ((int*)Data)[1] == 0)
+                if ((State == HealthState_Dead || State == HealthState_Disabled) && ((int*)Data)[1] == 0)
                 {
                     if (FindMember(Actor, &Group, &Index))
                         --m_ActiveCounts[Group];

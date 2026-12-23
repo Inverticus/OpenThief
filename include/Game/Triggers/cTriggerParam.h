@@ -4,6 +4,7 @@
 #include "Game/Core/cString.h"
 
 class cTriggerParameters;
+class cTriggerSystem;
 
 // What a parameter of a trigger script holds. The editor shows these names.
 enum ETriggerParamType
@@ -92,7 +93,7 @@ public:
 class cTriggerParamFactory
 {
 public:
-    virtual cTriggerParam* Create(int Unknown, const cString& Options) = 0;
+    virtual cTriggerParam* Create(cTriggerSystem* System, const cString& Options) = 0;
 };
 
 #endif // GAME_TRIGGERS_CTRIGGERPARAM_H

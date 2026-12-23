@@ -2,15 +2,11 @@
 #define GAME_AI_STRUCT_10C24BC0_H
 
 #include "Core/Core.h"
+#include "Game/AI/cWallSegment.h"
 #include "Game/Core/cArray.h"
 #include "Game/Core/cObjectArray.h"
 
-struct Struct_10C22AD0
-{
-    char Unknown00[0x24];
-};
-
-class Class_10BAEC80 : public cArray<Struct_10C22AD0>
+class Class_10BAEC80 : public cArray<cWallSegment>
 {
 public:
     Class_10BAEC80& operator=(const Class_10BAEC80& Other)

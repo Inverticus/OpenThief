@@ -1,5 +1,6 @@
 // Game/Unsorted_109412F0.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+
 #include "Core/Core.h"
 #include "Game/Class_10948250.h"
 #include "Game/Class_1094AEC0.h"
@@ -78,90 +79,6 @@ public:
     float Field158;
 };
 
-// FUNCTION: 0x109421A0 ?FUN_109421a0@Class_10E4A668@@QAEXHH@Z
-void Class_10E4A668::FUN_109421a0(int param1, int param2)
-{
-    if (param1 >= FieldF0)
-        return;
-
-    void** ptr = (void**)Field130;
-    int index = param1 * 9;
-    ptr[index + 1] = (void*)param2;
-}
-
-// FUNCTION: 0x109421C0 ?FUN_109421c0@Class_10E4A668@@QAEXHH@Z
-void Class_10E4A668::FUN_109421c0(int param1, int param2)
-{
-    if (param1 >= FieldF0)
-        return;
-
-    void** ptr = (void**)Field130;
-    int index = param1 * 9;
-    ptr[index + 2] = (void*)param2;
-}
-
-// FUNCTION: 0x10943700 ?Get@Class_10E4A668@@QAEPAXXZ
-void* Class_10E4A668::Get()
-{
-    return Field0F0;
-}
-
-// FUNCTION: 0x10943710 ?FUN_10943710@Class_10E4A668@@QAEPAHH@Z
-int* Class_10E4A668::FUN_10943710(int Index)
-{
-    if (Index < UnknownF0)
-        return &Unknown130[Index].Unknown04;
-    return 0;
-}
-
-// FUNCTION: 0x109437C0 ?FUN_109437c0@Class_10E4A668@@QAEMXZ
-float Class_10E4A668::FUN_109437c0()
-{
-    return Field11c;
-}
-
-// FUNCTION: 0x109437D0 ?FUN_109437d0@Class_10E4A668@@QAE?AUStruct_109437D0@@XZ
-Struct_109437D0 Class_10E4A668::FUN_109437d0()
-{
-    return Unknown17C;
-}
-
-// FUNCTION: 0x10943800 ?FUN_10943800@Class_10E4A668@@QAE?AUStruct_10943800@@XZ
-Struct_10943800 Class_10E4A668::FUN_10943800()
-{
-    return Unknown188;
-}
-
-// FUNCTION: 0x10943970 ?FUN_10943970@Class_10E4A668@@QAEHXZ
-int Class_10E4A668::FUN_10943970()
-{
-    return (UnknownFC + (Unknown104 + UnknownE4 * 2) * 8 + UnknownEC) * 2 + 0x1ac;
-}
-
-// FUNCTION: 0x10947420 ?FUN_10947420@@YAHXZ
-int FUN_10947420()
-{
-    return 0x13;
-}
-
-// FUNCTION: 0x109474F0 ?FUN_109474f0@@YAHXZ
-int FUN_109474f0()
-{
-    return 0x2;
-}
-
-// FUNCTION: 0x10948220 ?FUN_10948220@Class_10948220@@QAE?AUStruct_10948220@@XZ
-Struct_10948220 Class_10948220::FUN_10948220()
-{
-    return UnknownCC;
-}
-
-// FUNCTION: 0x10948250 ?FUN_10948250@Class_10948250@@QAEMXZ
-float Class_10948250::FUN_10948250()
-{
-    return FieldD8;
-}
-
 // FUNCTION: 0x10948E70 ?FUN_10948e70@@YAHXZ
 int FUN_10948e70()
 {
@@ -175,70 +92,8 @@ void Class_1094AEC0::Reset()
     Field04 = 0;
 }
 
-// FUNCTION: 0x1094C700 ?FUN_1094c700@Class_10E4AA80@@QAEMXZ
-float Class_10E4AA80::FUN_1094c700()
-{
-    return Field78;
-}
-
-// FUNCTION: 0x1094D950 ?Reset@Class_1094D950@@QAEPAV1@XZ
-Class_1094D950* Class_1094D950::Reset()
-{
-    Unknown00 = 0;
-    Unknown04 = 0;
-    Unknown08 = 0;
-    Unknown0C = 0xff000000;
-    Unknown10 = true;
-    Unknown11 = false;
-    Unknown14 = 0;
-    Unknown18 = 0;
-    Unknown1C = 0;
-    Unknown12 = true;
-    return this;
-}
-
-// FUNCTION: 0x1094D980 ?SetValues@Struct_1094D980@@QAEXHHH@Z
-void Struct_1094D980::SetValues(int Param1, int Param2, int Param3)
-{
-    Unknown0C = Param3;
-    Unknown10 = (char)Param1;
-    Unknown11 = (char)Param2;
-    Unknown04 = 0;
-    Unknown08 = 0;
-}
-
 // FUNCTION: 0x1094DA60 ?FUN_1094da60@Class_1094DA60@@QAEEXZ
 unsigned char Class_1094DA60::FUN_1094da60()
 {
     return Field150;
-}
-
-// FUNCTION: 0x1094DFA0 ?FUN_1094dfa0@Class_1094DFA0@@QAEHXZ
-int Class_1094DFA0::FUN_1094dfa0()
-{
-    return Field110;
-}
-
-// FUNCTION: 0x1094E0F0 ?FUN_1094e0f0@Class_10E4AB88@@QAE?AUStruct_1094E0F0@@XZ
-Struct_1094E0F0 Class_10E4AB88::FUN_1094e0f0()
-{
-    return Unknown134;
-}
-
-// FUNCTION: 0x1094E120 ?FUN_1094e120@Class_10E4AB88@@QAE?AUStruct_1094E120@@XZ
-Struct_1094E120 Class_10E4AB88::FUN_1094e120()
-{
-    return Unknown140;
-}
-
-// FUNCTION: 0x1094EF90 ?FUN_1094ef90@Class_1094EF90@@QAEHH@Z
-int Class_1094EF90::FUN_1094ef90(int Index)
-{
-    return (Unknown108[Index].Unknown20 + (Unknown108[Index].Unknown20 & 1) + Unknown108[Index].Unknown00 * 2) * 16;
-}
-
-// FUNCTION: 0x1094F9B0 ?FUN_1094f9b0@Class_10E4AB88@@QAEMXZ
-float Class_10E4AB88::FUN_1094f9b0()
-{
-    return Field158;
 }

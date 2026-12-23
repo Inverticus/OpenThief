@@ -13,10 +13,10 @@ public:
     virtual void LoadConfig(const FString& File, const FString& Section);
     virtual void Draw();
     virtual void SpawnActor(int State);
-    virtual void PlayAnimation(const cString& Name, int, int);
-    virtual void Unknown112(const cString& Name, int); // about an animation, as its mesh has it
-    virtual void Unknown113();
-    virtual void Unknown114(int);               // on message 0x2C of the actor
+    virtual void PlayAnimation(const cString& Name, float Rate, int);
+    virtual void ShowAnimationFrame(const cString& Name, float Frame);
+    virtual void StopAnimation();
+    virtual void OnAnimationEnded(int);
     virtual bool Unknown115(int, int, int);
 
     virtual void HandleEvent(int Message, UObject* Sender, cMessageKey* Key, void* Data);

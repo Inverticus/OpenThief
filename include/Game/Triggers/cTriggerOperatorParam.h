@@ -28,7 +28,7 @@ public:
 class cTriggerOperatorParamFactory : public cTriggerParamFactory
 {
 public:
-    virtual cTriggerParam* Create(int Unknown, const cString& Options);
+    virtual cTriggerParam* Create(cTriggerSystem* System, const cString& Options);
 };
 
 extern cString GTriggerOperatorNames[4]; // 0x10F3A1F8

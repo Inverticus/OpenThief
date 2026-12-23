@@ -11,13 +11,14 @@
 #include "Game/Core/cIntArray.h"
 #include "Game/Core/cStlAllocator.h"
 #include "Game/Core/cString.h"
+#include "Game/Core/cVector2.h"
 #include "Game/Input/InputInterface.h"
 #include "Game/Rendering/cDisplayListener.h"
 
 class AActor;
 class UEngine;
-class cFleshLight;
-class cFleshObject;
+class cSceneLight;
+class cSceneObject;
 class cFont;
 class cWindow;
 class cWindowFactory;
@@ -55,6 +56,11 @@ public:
     void LoadConfig(const FString& File);
 
     cWindow* FindWindowByName(const cString& Name);
+    // The child of Parent of that name, else as above.
+    cWindow* FindWindowByName(const cString& Name, cWindow* Parent);
+    // Makes the window that a section of a UI file describes, or returns the one of that name.
+    cWindow* LoadWindow(cWindow* Parent, const FString& File, const FString& Section);
+    cPtrArray<cWindow> FindWindowsByType(int Type); // EWindowType
     cWindow* GetCurrentWindow();        // the front one of the open windows
     bool IsCurrentWindow(cWindow* Window);
     void OpenPendingWindow();
@@ -63,13 +69,15 @@ public:
     void DeleteWindow(cWindow* Window);
     void DeleteAllWindows();
     void UpdatePause();                 // pauses the game when an open window asks for it
+    void SetExclusiveWindows(const cPtrArray<cWindow>& Windows); // while there are any, only these update
 
     bool HandleKey(int Key, int Action, float Delta);
     int Exec(const char* Command);      // as if typed in the console
+    int Exec(const char* Command, FOutputDevice& Out); // asks the visible windows until one takes it
     void PlaySound(const cString& Sound, bool Force);
 
     // The assumed screen, in its own pixels or from -1 to 1.
-    void GetUIScreenSize(FVector* Size);
+    cVector2 GetUIScreenSize();
     void GetUIScreenScale(float* X, float* Y); // real pixels for each assumed one
     FVector ScreenToUIPosition(int X, int Y);
     void UIPositionToScreen(FVector* Position, int* X, int* Y);
@@ -89,18 +97,20 @@ public:
     void DeleteActor(AActor* Actor);
 
     cFont* FindFont(cString& Name, int* Found); // or SMALL_FONT, MEDIUM_FONT, DEFAULT_FONT
-    void DrawText(cFont* Font, float X, float Y, const cString& Text, DWORD Color, float Size, float A, int B);
+    // As cFont::Draw, in pixels of the assumed screen.
+    void DrawText(cFont* Font, float X, float Y, const cString& Text, DWORD Color, float Width, float Height,
+                  int Flags);
 
     void DeleteTasks();
     void UpdateTasks(float DeltaTime);
-    void CollectFlesh(cPtrArray<cFleshObject>* Objects, cPtrArray<cFleshLight>* Lights, cWindow* Window,
+    void CollectFlesh(cPtrArray<cSceneObject>* Objects, cPtrArray<cSceneLight>* Lights, cWindow* Window,
                       bool OnlyVisible);
     void DrawWindow(cWindow* Window, cIntArray* Unused);
     void FUN_109e55c0(cWindow* Window);
     void UpdateProjection();
 
     cPtrArray<cWindow> m_Windows;       // 0x008, all but those inside another
-    cPtrArray<cWindow> Unknown14;       // 0x014, while it holds any, only these update
+    cPtrArray<cWindow> m_ExclusiveWindows; // 0x014
     cHashTable<cString, cWindow*> m_WindowsByFullName; // 0x020, "Parent.Child"
     cHashTable<cString, cWindow*> m_WindowsByName; // 0x03C
     cHashTable<cString, cWindow*> Unknown58; // 0x058, where FindWindowByName looks first
@@ -115,8 +125,7 @@ public:
     float m_ViewportWidth;              // 0x0B0
     float m_ViewportHeight;             // 0x0B4
     char UnknownB8[0x14];
-    float m_ScreenWidth;                // 0x0CC, AssumedUIScreenWidth
-    float m_ScreenHeight;               // 0x0D0, AssumedUIScreenHeight
+    cVector2 m_ScreenSize;              // 0x0CC, AssumedUIScreenWidth and AssumedUIScreenHeight
     float m_FieldOfView;                // 0x0D4, of the camera that shows the actors
     char UnknownD8[0x40];
     FMatrix Unknown118;                 // 0x118
@@ -141,6 +150,7 @@ public:
 };
 
 extern cWindowManager* GWindowManager;  // 0x10F35DC4, really a cT3WindowManager
+extern bool GBlackScreen;                // the world is not drawn
 
 // Opens a window, or closes it when it is in front already.
 inline void ToggleWindow(cWindow* Window)

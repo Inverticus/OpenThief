@@ -40,11 +40,11 @@ void State_Search::UnknownVirtual6a()
 }
 
 // FUNCTION: 0x10BD3830
-int State_Search::FindPlaceBehind(FVector* Place, Class_10BFF460* Evidence, float Range, cMoveParams* Params)
+int State_Search::FindPlaceBehind(FVector* Place, cEvidence* Evidence, float Range, cMoveParams* Params)
 {
     FVector Location(0.0f, 0.0f, 0.0f);
-    int Count = 0;
-    if (Evidence && Evidence->GetLocation(&Location, &Count) == 1)
+    float Radius = 0.0f;
+    if (Evidence && Evidence->GetLocation(&Location, &Radius) == 1)
     {
         const FVector& From = m_Brain->m_Pawn->GetPawn()->Location;
         FVector Direction;
@@ -82,29 +82,29 @@ int State_Search::FindPlaceAtAngle(FVector* Place, const FVector& Start, const F
 State_Search::~State_Search()
 {
     m_Brain->ClearLookTarget();
-    m_Brain->FUN_10bb8300();
+    m_Brain->StopAiming();
     ReleaseSharedSearchMap();
     GAIGlobals->m_Searchers->Remove(m_Brain->m_Pawn->GetPawn());
-    m_Brain->FUN_10bb86b0(0.5f);
+    m_Brain->ClearFacialExpression(0.5f);
 }
 
 // FUNCTION: 0x10BD4600
-int State_Search::FUN_10bd4600(FVector* Place, Class_10BFF460* Evidence, cMoveParams* Params)
+int State_Search::FUN_10bd4600(FVector* Place, cEvidence* Evidence, cMoveParams* Params)
 {
     FVector Location(0.0f, 0.0f, 0.0f);
-    int Count = 0;
-    if (Evidence && Evidence->GetLocation(&Location, &Count) == 1)
-        return FUN_10bd39e0(Place, Location, Params, Count);
+    float Radius = 0.0f;
+    if (Evidence && Evidence->GetLocation(&Location, &Radius) == 1)
+        return FUN_10bd39e0(Place, Location, Params, Radius);
     return 0;
 }
 
 // FUNCTION: 0x10BD4670
-int State_Search::FUN_10bd4670(FVector* Place, Class_10BFF460* Evidence, cMoveParams* Params)
+int State_Search::FUN_10bd4670(FVector* Place, cEvidence* Evidence, cMoveParams* Params)
 {
     FVector Location(0.0f, 0.0f, 0.0f);
-    int Count = 0;
-    if (Evidence && Evidence->GetLocation(&Location, &Count) == 1)
-        return FUN_10bd36d0(Place, Location, Params, Count);
+    float Radius = 0.0f;
+    if (Evidence && Evidence->GetLocation(&Location, &Radius) == 1)
+        return FUN_10bd36d0(Place, Location, Params, Radius);
     return 0;
 }
 
@@ -112,7 +112,7 @@ int State_Search::FUN_10bd4670(FVector* Place, Class_10BFF460* Evidence, cMovePa
 int State_Search::FindEvidencePlace(FVector* Place, bool* Unknown8, cMoveParams* Params)
 {
     FUN_10bd6430();
-    Class_10BFF460* Evidence = m_Brain->GetSearchEvidence();
+    cEvidence* Evidence = m_Brain->GetSearchEvidence();
     return FindPlaceFor(Place, Evidence, Params);
 }
 

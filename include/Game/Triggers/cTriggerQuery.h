@@ -7,12 +7,12 @@
 class cTriggerQuery : public cTriggerCondition
 {
 public:
-    virtual bool Virtual1() { return false; }
+    virtual bool IsMessageCondition() { return false; }
     virtual void StartListening() {}
-    virtual void Virtual3() {}
+    virtual void Reset() {}
     virtual int GetMessage() = 0;       // its ETriggerCondition
     virtual int WaitsFor(int Message);
-    virtual int IsMetBy(int Message, cTriggerParameterTest* Test) = 0;
+    virtual int IsMetBy(int Message, cTriggerParameters* Brought) = 0;
 };
 
 #endif // GAME_TRIGGERS_CTRIGGERQUERY_H

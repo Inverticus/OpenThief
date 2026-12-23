@@ -9,7 +9,7 @@ int cT3ItemCycleWindow::GetSelectionState()
 }
 
 // FUNCTION: 0x10B2BA10
-int cT3ItemCycleWindow::PeekSelection(int Offset)
+UObject* cT3ItemCycleWindow::PeekSelection(int Offset)
 {
     return GetSelection()->PeekItem(Offset);
 }

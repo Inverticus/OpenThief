@@ -45,16 +45,40 @@ public:
     float m_EyeHeight;                  // 0x118
 };
 
+enum { PHYSICS_Body = 1, PHYSICS_Rigid = 3 }; // cPhysicsObject::m_Type
+
+class Class_10B8B760;
+
 // What AActor::m_physicsObjectPadding points to: the physics of one actor.
 class cPhysicsObject
 {
 public:
-    UNKNOWN_VIRTUALS(0, 6);
+    UNKNOWN_VIRTUALS(0, 4);
+    virtual void GetBounds(FVector* Min, FVector* Max);
+    UNKNOWN_VIRTUALS(5, 1);
     virtual cCharacterBody* GetCharacterBody();
     UNKNOWN_VIRTUALS(7, 1);
     virtual cCharacterBody* Virtual8(); // another way to its body; may answer 0
-    UNKNOWN_VIRTUALS(9, 8);
+    UNKNOWN_VIRTUALS(9, 3);
+    virtual void Virtual12(int Unknown);    // takes FUN_10da0400's value
+    virtual void Virtual13(int Unknown);
+    UNKNOWN_VIRTUALS(14, 3);
     virtual void Virtual17();           // after a scripted animation
+    virtual void Virtual18(float Unknown);
+
+    AActor* m_Actor;                    // 0x04
+    int m_Type;                         // 0x08, PHYSICS_Body when it has a body that GetCharacterBody answers
+    char Unknown0C[4];
+    Class_10B8B760* m_RigidBody;        // 0x10
+    char Unknown14[0x14];
+    bool Unknown28;                     // 0x28
+
+    void SetActive(bool Active, int Unknown);   // wakes its rigid body or puts it to sleep
+    void SetFixed(bool Fixed);          // whether its rigid body stays where it is
+    void ApplyImpulse(const FVector& Impulse, const FVector& Point);
+    void ApplyCentralImpulse(const FVector& Impulse);
+    int FUN_10da0400();
+    bool FUN_10d9fd70();
 };
 
 inline cPhysicsObject* GetPhysicsObject(AActor* Actor)

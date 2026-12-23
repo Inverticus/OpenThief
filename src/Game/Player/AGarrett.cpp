@@ -41,7 +41,7 @@ FsGoal* AGarrett::FindGoal(const FName& Name)
 // FUNCTION: 0x10B21380
 void* AGarrett::Virtual122()
 {
-    return GetSelection()->GetSelected();
+    return GetSelection()->GetSelectedWeapon();
 }
 
 // FUNCTION: 0x10B215B0

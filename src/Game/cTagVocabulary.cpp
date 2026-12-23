@@ -20,23 +20,9 @@ struct Struct_10C62D90
     Class_10C62D90_Member* Unknown08;
 };
 
-// FUNCTION: 0x10C62D70 ?GetSlot@cTagVocabulary@@UAEPAHH@Z
-int* cTagVocabulary::GetSlot(int Index)
-{
-    if (Index < 0 || Index >= 6)
-        Index = 0;
-    return &m_Slots[Index];
-}
-
 // FUNCTION: 0x10C62D90 ?Apply@cTagVocabulary@@UAEXPAPAUStruct_10C62D90@@H@Z
 void cTagVocabulary::Apply(Struct_10C62D90** P, int B)
 {
     (*P)->Unknown08->Virtual48(B);
     (*P)->Unknown08->Virtual5(m_Index);
-}
-
-// FUNCTION: 0x10C635A0 ?SetString@cTagVocabulary@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
-void cTagVocabulary::SetString(const std::string& A)
-{
-    m_Text = A;
 }

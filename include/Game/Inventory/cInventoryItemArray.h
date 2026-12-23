@@ -14,6 +14,7 @@ struct cInventoryItem
         m_Object = 0;
         m_Count = 0;
     }
+    cInventoryItem(UObject* Object, int Count);
 
     UObject* m_Object;                  // 0x00: the default object of the class, or an actor of it
     int m_Count;                        // 0x04

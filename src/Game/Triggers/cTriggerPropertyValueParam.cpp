@@ -61,7 +61,7 @@ int cTriggerPropertyValueParam::IsValid()
 template UByteProperty* Cast<UByteProperty>(UObject* Src);
 
 // FUNCTION: 0x10A8A620
-cTriggerParam* cTriggerPropertyValueParamFactory::Create(int Unknown, const cString& Options)
+cTriggerParam* cTriggerPropertyValueParamFactory::Create(cTriggerSystem* System, const cString& Options)
 {
     EnterMemoryScope();
     cTriggerPropertyValueParam* Param = GAME_NEW cTriggerPropertyValueParam;

@@ -15,7 +15,7 @@ public:
     virtual void Refresh(bool Recursive);
     virtual FVector GetContentSize();
     virtual void Draw();
-    virtual void GetFlesh(cPtrArray<cFleshObject>* Objects, cPtrArray<cFleshLight>* Lights);
+    virtual void GetFlesh(cPtrArray<cSceneObject>* Objects, cPtrArray<cSceneLight>* Lights);
     virtual void OnVisibilityChanged(bool Visible);
     virtual void FUN_10aa6dd0();                    // slot 109
     virtual void SetBorderWidth(float Width);

@@ -3,6 +3,11 @@
 #include "Game/Core/Streams.h"
 #include "Game/Triggers/cTriggerFlagParam.h"
 
+FName cTriggerFlagParam::GetFlag() const
+{
+    return m_Flag;
+}
+
 // FUNCTION: 0x10A8BFC0
 void cTriggerFlagParam::WriteValue(int Version, void* Stream)
 {
@@ -10,7 +15,7 @@ void cTriggerFlagParam::WriteValue(int Version, void* Stream)
 }
 
 // FUNCTION: 0x10A8C030
-cTriggerParam* cTriggerFlagParamFactory::Create(int Unknown, const cString& Options)
+cTriggerParam* cTriggerFlagParamFactory::Create(cTriggerSystem* System, const cString& Options)
 {
     EnterMemoryScope();
     cTriggerParam* Param = GAME_NEW cTriggerFlagParam;
@@ -61,3 +66,5 @@ void cTriggerFlagParam::CopyFrom(const cTriggerParam* Other)
 {
     m_Flag = ((const cTriggerFlagParam*)Other)->GetFlag();
 }
+
+// FUNCTION: 0x10A8D160 ?GetCurrentValue@cTriggerFlagParam@@UAE?AVcString@@XZ

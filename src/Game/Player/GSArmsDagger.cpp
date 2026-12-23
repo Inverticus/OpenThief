@@ -2,6 +2,7 @@
 
 #include "Game/Animation/USkeletalMeshInstance.h"
 #include "Game/Core/cString.h"
+#include "Game/Player/cPlayerAnimTable.h"
 #include "Game/Player/GarrettExtra.h"
 #include "Game/Player/GarrettHands.h"
 #include "Game/Player/cPlayerAnimator.h"
@@ -37,7 +38,7 @@ void GSArmsDagger::OnExit(AGarrett* Garrett)
         m_Anim = ANIM_NONE;
     }
     GetAnimator()->Play(GetClosedHandAnim(m_WeaponStance), -1.0f, 1.0f, ANIM_NONE, 0, 0, -1.0f);
-    GetAnimator()->FUN_10b398b0(0);
+    GetAnimator()->FUN_10b398b0(BONE_Root);
     USkeletalMeshInstance* Mesh = Extra(Garrett)->GetMeshInstance();
     Mesh->RemoveBoneRotator(Garrett->rightArmBoneNumber, "garrett");
     m_Anim = ANIM_NONE;

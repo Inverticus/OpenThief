@@ -21,5 +21,8 @@ bool LineCrossesSegment(const cLineSegment* Line, const cLineSegment* Segment, F
                         bool Inclusive);
 // The same, but only within both segments.
 bool SegmentsCross(const cLineSegment* A, const cLineSegment* B, FVector* Crossing, bool Inclusive);
+// The line through LineStart and LineEnd against the segment from Start to End, ends counted.
+bool LineCrossesSegment(const FVector& LineStart, const FVector& LineEnd, const FVector& Start,
+                        const FVector& End, FVector* Crossing);
 
 #endif // GAME_AI_CLINESEGMENT_H

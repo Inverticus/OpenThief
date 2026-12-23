@@ -34,28 +34,20 @@ void cMarkupText::SetColor(const FColor& Color)
     m_Color = Color;
 }
 
+// The index of the first Character, -1 without one.
+inline int FindFirst(const cString& Text, char Character)
+{
+    if (!Text.m_Text)
+        return -1;
+    const char* Found = strchr(Text.m_Text, Character);
+    return Found ? Found - Text.m_Text : -1;
+}
+
 // FUNCTION: 0x10A25580
 cString TakeThroughTag(cString* Text)
 {
-    int Open;
-    if (Text->m_Text)
-    {
-        const char* Found = strchr(Text->m_Text, '<');
-        Open = Found ? (int)(Found - Text->m_Text) : -1;
-    }
-    else
-        Open = -1;
-
-    int Close;
-    if (Text->m_Text)
-    {
-        const char* Found = strchr(Text->m_Text, '>');
-        Close = Found ? (int)(Found - Text->m_Text) : -1;
-    }
-    else
-        Close = -1;
-
-    int End = Close + 1;
+    int Open = FindFirst(*Text, '<');
+    int End = FindFirst(*Text, '>') + 1;
     if (Open == -1)
         return cString("");
     if (End == 0)
@@ -100,4 +92,10 @@ void DefineString(cString* Tag, cString* Text)
     if (Tag->m_Text)
         _strlwr(Tag->m_Text);
     GDefinedStrings.Set(*Tag, Definition);
+}
+
+// FUNCTION: 0x10B30190
+cString cMarkupText::GetPageText(int Page)
+{
+    return m_PageTexts[Page];
 }

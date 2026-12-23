@@ -1,6 +1,7 @@
 #ifndef GAME_AI_CMOTIONINFO_H
 #define GAME_AI_CMOTIONINFO_H
 
+#include "Core/Core.h"
 #include "Game/Core/cString.h"
 
 // The motions that the code asks about, by the names the game gives them.
@@ -25,6 +26,8 @@ enum EMotion
     MOTION_MoveStepBackward = 0x1B,
     MOTION_LookNervous = 0x24,
     MOTION_Cower = 0x27,
+    MOTION_DieBackward = 0x28,
+    MOTION_Backstabbed = 0x4C,
     MOTION_SpineTurnLeft = 0x4D,
     MOTION_SpineTurnRight = 0x4E,
     MOTION_Slip = 0x51,
@@ -38,7 +41,8 @@ enum EMotion
     MOTION_ChokeStop = 0x66,
     MOTION_BlindStart = 0x67,
     MOTION_BlindLoop = 0x68,
-    MOTION_BlindStop = 0x69
+    MOTION_BlindStop = 0x69,
+    MOTION_Unbinded = 0x7B              // the game's own spelling
 };
 
 enum EMotionFlag
@@ -65,5 +69,7 @@ struct cMotionInfo
 const int NUM_MOTIONS = 124;
 
 extern cMotionInfo GMotions[];
+
+int __stdcall FindMotion(FString Name); // the number of the motion of this name, whatever its case; 0 for none
 
 #endif // GAME_AI_CMOTIONINFO_H

@@ -11,7 +11,7 @@ class FArchive;
 class Class_10E97BEC
 {
 public:
-    UNKNOWN_VIRTUALS(0, 1);
+    virtual ~Class_10E97BEC();
     virtual void SerializeActor(FArchive& Ar, AActor** Actor);
 };
 

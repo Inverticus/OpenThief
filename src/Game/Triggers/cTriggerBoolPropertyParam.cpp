@@ -36,7 +36,7 @@ cTriggerBoolPropertyParam::cTriggerBoolPropertyParam()
 }
 
 // FUNCTION: 0x10A8B7D0
-cTriggerParam* cTriggerBoolPropertyParamFactory::Create(int Unknown, const cString& Options)
+cTriggerParam* cTriggerBoolPropertyParamFactory::Create(cTriggerSystem* System, const cString& Options)
 {
     EnterMemoryScope();
     cTriggerParam* Param = GAME_NEW cTriggerBoolPropertyParam;

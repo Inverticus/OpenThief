@@ -44,32 +44,6 @@ public:
 
 Class_10D393D0 FUN_10d39cf0(char const* File, int Line, char const* Name, int A, Class_10B88900_Arg1* B, int C, int D, int E, int F, unsigned G);
 
-// FUNCTION: 0x10B88900 ?WriteBlockData@@YGXPAVClass_10B88900_Arg1@@PAVClass_10B88900_Arg2@@H@Z
-void __stdcall WriteBlockData(Class_10B88900_Arg1* A, Class_10B88900_Arg2* B, int C)
-{
-    if (B)
-    {
-        char const* Name = A->Unknown00;
-        if (!Name)
-            Name = (char const*)&DAT_10e47660;
-        Class_10D393D0 Writer = FUN_10d39cf0(".\\RagdollBlockDataManager.cpp", 300, Name, -1, A, 6, C, 2, 0, 0xdeadbeef);
-        for (int i = 0; i < 4; i++)
-        {
-            int Count = B->Unknown00[i].Unknown00;
-            void* Data = B->Unknown00[i].Unknown04;
-            if (DAT_10ffc854)
-            {
-                Writer.FUN_10d393d0(&Count, 4, "uint32");
-                if (DAT_10ffc854)
-                    Writer.FUN_10d393d0(Data, Count, 0);
-            }
-        }
-        if (DAT_10ffc854)
-            Writer.FUN_10d393b0();
-        B->Unknown30 = true;
-    }
-}
-
 // FUNCTION: 0x10B89820 ?Free@Class_10B89820@@QAEXXZ
 void Class_10B89820::Free()
 {

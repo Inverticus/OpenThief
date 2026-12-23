@@ -24,13 +24,15 @@ public:
     virtual bool ReadValue(int Version, void* Stream);
     virtual void CopyFrom(const cTriggerParam* Other);
 
+    UClass* GetValue();
+
     UClass* m_Class;                    // 0x04
 };
 
 class cTriggerClassParamFactory : public cTriggerParamFactory
 {
 public:
-    virtual cTriggerParam* Create(int Unknown, const cString& Options);
+    virtual cTriggerParam* Create(cTriggerSystem* System, const cString& Options);
 };
 
 // Walks the classes for FirstValue and the rest; shared by all class parameters.

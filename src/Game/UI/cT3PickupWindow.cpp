@@ -38,3 +38,10 @@ void cT3PickupWindow::Update(float DeltaTime)
 {
     RemoveHiddenItems();
 }
+
+// FUNCTION: 0x10B40780
+cT3PickupWindow::cT3PickupWindow()
+{
+}
+
+// FUNCTION: 0x10B40A40 ??_GcT3PickupWindow@@UAEPAXI@Z

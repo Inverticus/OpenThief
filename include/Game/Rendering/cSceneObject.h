@@ -4,70 +4,76 @@
 #include "Core/CoreClasses.h"
 #include "Core/VTable.h"
 #include "Game/Core/Matrix.h"
+#include "Game/Core/cArray.h"
 #include "Game/Core/cIntArray.h"
+#include "Game/Rendering/cSceneNode.h"
 #include "Game/World/cScene.h"
 
 class cMaterial;
 class cMaterialOverride;
+class cSceneLight;
+class cTexture;
+
+// A light that reaches an object.
+struct cObjectLight
+{
+    cSceneLight* m_Light;               // 0x00
+    int Unknown04;                      // 0x04
+};
 
 // Something the scene draws: a mesh, a swoosh.
-class cSceneObject
+class cSceneObject : public cSceneNode
 {
 public:
-    // m_Flags. An object with one of the last two is hidden.
-    enum { FLAG_Static = 0x20, FLAG_Hidden08 = 0x08, FLAG_Hidden40 = 0x40 };
-    // m_Changes: what happened since the last update
-    enum { CHANGE_Added = 0x01, CHANGE_Unknown04 = 0x04, CHANGE_Unknown10 = 0x10, CHANGE_Unknown20 = 0x20 };
     // m_State. After a move the scene looks up again where the object is and what lights it.
     enum { STATE_StaticMoved = 0x80, STATE_Moved = 0x100, STATE_Hidden = 0x400, STATE_Unknown800 = 0x800 };
 
     cSceneObject();
-    virtual void Update(int A) = 0;     // the scene calls it for each object before it draws
-    virtual void Virtual1(int A) = 0;
-    virtual bool IsVisible();
-    virtual FVector GetCenter() = 0;
-    virtual float GetRadius() = 0;
     virtual ~cSceneObject();
     virtual int GetPartCount() = 0;     // a part has one material
     virtual cMaterial** GetMaterial(int Part) = 0;
     virtual void SetTransform() = 0;    // hands the object's to the device
     virtual void DrawPart(int A, int Part) = 0;
-    virtual void Virtual10() = 0;
-    virtual void Virtual11() = 0;
-    virtual void Virtual12() = 0;
+    virtual void SetMaterial(int Part, cMaterial* Material) = 0;
+    virtual void Virtual11(int Part, int Value) = 0; // keeps Value with the part
+    virtual void DrawParts() = 0;
     virtual void DrawInColor(float R, float G, float B, int D, bool Wireframe) = 0;
-    virtual void Virtual14() = 0;
-    virtual void Virtual15() = 0;
-    virtual bool Virtual16() = 0;
-    virtual bool Virtual17();
+    virtual void DrawShadowVolume(int Unknown) = 0; // into the stencil buffer
+    virtual void Virtual15(int Unknown) = 0;
+    virtual bool IsOpaque() = 0;
+    virtual bool IsTranslucent();       // something of it has to be blended
     virtual bool IsDrawnInPass(int Pass, int B) = 0;
     virtual void Virtual19();
-    virtual void Virtual20() = 0;
+    virtual int GetMemoryUsage() = 0;
     virtual FVector GetBoundsMin() = 0;
     virtual FVector GetBoundsMax() = 0;
     virtual void UpdateBounds() = 0;
     virtual bool UpdateGridBounds();    // whether the box, in steps of 16 units, changed
+    virtual FVector GetGridCenter();    // of the box in steps of 16 units
+    virtual float GetGridRadius();
+    virtual void GetTextures(cPtrArray<cTexture>* Textures, int Layer) {} // those of its materials
+    virtual void Virtual28(int Unknown) {} // the meshes call slot 6 of each of their materials
 
     void UpdatePlacement();
     cMaterialOverride* GetMaterialOverride(bool Create); // the material override
+    bool HasOverrideFlag(int Flag);     // one of m_MaterialOverride's
+    void UpdateAmbient();               // from the ambient lights that reach it, and the level's
     void Unlink(int FreeLists);         // takes it out of the lists the scene and its lights keep
+    void FUN_10948680();                // at the origin again, and no light reaches it
 
-    FMatrix m_Transform;                // 0x04
-    int m_Kind;                         // 0x44
-    bool Unknown48;                     // 0x48
-    char Unknown4C[0xC];
-    int m_Flags;                        // 0x58
-    int m_Changes;                      // 0x5C
-    int m_State;                        // 0x60
-    char Unknown64[0xC];                // the lights that reach it
+    cArray<cObjectLight> m_Lights;      // 0x64, those that reach it
     cIntArray Unknown70;                // the parts of the scene that list it
-    char Unknown7C[0x34];
+    cIntArray Unknown7C;
+    FVector m_Ambient;                  // 0x88, a color: the ambient light on it
+    int Unknown94;
+    char Unknown98[0x18];
     cMaterialOverride* m_MaterialOverride; // 0xB0, 0 without one
     FVector m_GridMin;                  // 0xB4, the box in steps of 16 units
     FVector m_GridMax;                  // 0xC0
     FVector m_GridCenter;               // 0xCC
     float m_GridRadius;                 // 0xD8
-    char UnknownDC[8];
+    int UnknownDC;
+    bool UnknownE0;
 };
 
 #endif // GAME_RENDERING_CSCENEOBJECT_H

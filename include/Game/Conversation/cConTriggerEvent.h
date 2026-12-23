@@ -19,8 +19,8 @@ public:
     virtual int WriteLines(FILE* File, int Version) { return 1; }
 
     // Instances of the script; cConCheckEvent has the same layout and shares Instantiate.
-    void Instantiate(Class_10F46D9C* Manager, AActor* Actor);
-    void RemoveInstance(Class_10F46D9C* Manager, AActor* Actor);
+    void Instantiate(cTriggerSystem* Manager, AActor* Actor);
+    void RemoveInstance(cTriggerSystem* Manager, AActor* Actor);
     int IsRunning();
     void Run();
     void ResetInstance();

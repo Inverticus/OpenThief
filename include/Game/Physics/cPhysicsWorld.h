@@ -34,10 +34,14 @@ class cPhysicsWorld
 public:
     unsigned char Trace(const FVector& Start, const FVector& End, int Unknown1, cTraceHit* Hit, int Unknown2);
     void FUN_10d9d270(cPhysicsObject* Body, Class_10DA91B0* Contacts); // what Body touches
-    void FUN_10d9e490(cPhysicsObject* Body);
-    void FUN_10d9e5e0(cPhysicsObject* Body);
+    void AddBody(cPhysicsObject* Body); // both wait while UnknownB8 is set
+    void RemoveBody(cPhysicsObject* Body);
+    void FUN_10d9afc0(cPhysicsObject* Body);
+    void RemoveJoint(class cPhysicsJoint* Joint);   // does not delete it
 
-    char Unknown00[0xB8];
+    char Unknown00[4];
+    class Class_10CAFD00* Unknown04;    // the physics engine's world
+    char Unknown08[0xB0];
     bool UnknownB8;                     // a dead AI does not start its fall while it is set
 };
 

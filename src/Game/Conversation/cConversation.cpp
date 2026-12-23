@@ -12,6 +12,12 @@
 #include "Game/Core/FNameExtra.h"
 #include "Game/Core/TimeManager.h"
 
+// FUNCTION: 0x10919B80
+void cConversation::SetKey(int Key)
+{
+    m_Key = Key;
+}
+
 // FUNCTION: 0x10A80BC0
 int cConversation::CanStart(int SkipOwnerCheck)
 {
@@ -30,7 +36,7 @@ int cConversation::CanStart(int SkipOwnerCheck)
 // FUNCTION: 0x10A80C10
 int cConversation::MayPlayAgain()
 {
-    if ((GetFlags() & 2) && HasPlayed())
+    if ((GetFlags() & FLAG_PlaysOnce) && HasPlayed())
         return 0;
     return 1;
 }
@@ -157,7 +163,7 @@ void cConversation::InsertConEvent(cConEvent* Before, cConEvent* Event)
 // FUNCTION: 0x10A824D0
 bool cConversation::MatchesName(const cString& Name)
 {
-    if (m_Flags & 0x80)
+    if (m_Flags & FLAG_AnyName)
         return true;
     for (int i = 0; i < m_Names.m_Count; i++)
     {

@@ -10,7 +10,7 @@ public:
     cT3WeaponCycleWindow();
 
     virtual int GetSelectionState();
-    virtual int PeekSelection(int Offset);
+    virtual UObject* PeekSelection(int Offset);
     virtual int GetSelectedQuantity();
     virtual int GetEntryCount();
 };

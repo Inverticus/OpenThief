@@ -30,8 +30,9 @@ evidence in T3Main.exe (orig/) and symbols.txt:
   * Libraries: from configure.py's LIBRARY_START on, except game evidence.
   * instances.txt: library and engine code found by hand among Ion Storm's
     functions while matching (STL and TArray instances, Epic's inlines
-    compiled out of line). Each takes its category without being evidence
-    for its neighbours: it sits inside the object of the code that uses it.
+    compiled out of line), and game functions among the libraries that no
+    rule above finds. Each takes its category without being evidence for its
+    neighbours: it sits inside the object of the code that uses it.
 
 The functions of one object file are contiguous, and so are the object files
 of one library, so the functions between two evidence points of one category
@@ -85,9 +86,9 @@ ION_CLASSES = {
     },
 }
 # Ion Storm's own systems that symbols.txt names (docs/engine.md: the INI layer, options, the
-# loading screen, UI windows, the clock).
-ION_NAMED = re.compile(r"^(?:\?[^@]+@|\?\?[0-9A-Z_])(Window|WindowManager|Options|Config|LoadingScreen|TimeManager"
-                       r"|T3[A-Za-z]\w*)@@|^(?:Window|WindowManager|Options|Config|LoadingScreen|TimeManager)::")
+# loading screen, UI windows, the clock). A class renamed in a clean file keeps its place here.
+ION_SYSTEMS = r"(?:Window|WindowManager|cWindow|cWindowManager|cT3WindowManager|Options|Config|LoadingScreen|TimeManager)"
+ION_NAMED = re.compile(rf"^(?:\?[^@]+@|\?\?[0-9A-Z_])(?:{ION_SYSTEMS}|T3[A-Za-z]\w*)@@|^{ION_SYSTEMS}::")
 # C++ classes of Epic's Core and Engine that symbols.txt names (not UObject classes).
 EPIC_NAMED = re.compile(r"^(?:\?[^@]+@|\?\?[0-9A-Z_])(U|A|F)(Object|Name|String|Array|Frame|OutputDevice\w*|Archive"
                         r"|WindowsViewport|D3DRenderDevice|Malloc\w*|Canvas\w*|URL)@@")
@@ -350,11 +351,12 @@ def evidence(img: Image) -> Tuple[Dict[int, Set[str]], Dict[int, List[str]]]:
 
 def instances(img: Image) -> Dict[int, Tuple[str, str]]:
     """address -> (category, what) from instances.txt: library and engine code found by hand among Ion Storm's
-    functions (template instances and inline copies its objects carry, Epic's methods in its files)."""
+    functions (template instances and inline copies its objects carry, Epic's methods in its files), and the
+    other way round."""
     path = img.config / "instances.txt"
     out = {}
     for line in path.read_text(encoding="utf-8").splitlines() if path.is_file() else []:
-        m = re.match(r"(0x[0-9A-Fa-f]{8})\s+(libs|engine)\s+(.*)", line)
+        m = re.match(r"(0x[0-9A-Fa-f]{8})\s+(libs|engine|game)\s+(.*)", line)
         if m:
             out[int(m.group(1), 16)] = (m.group(2), m.group(3).strip())
     return out

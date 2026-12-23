@@ -5,6 +5,7 @@
 #include "Game/Triggers/cTriggerCondition.h"
 #include "Game/Triggers/cTriggerLinkParam.h"
 #include "Game/Triggers/cTriggerParameters.h"
+#include "Game/Triggers/cTriggerScript.h"
 
 // FUNCTION: 0x10A0FFC0
 Class_10E5D42C* FUN_10a0ffc0()
@@ -13,18 +14,18 @@ Class_10E5D42C* FUN_10a0ffc0()
 }
 
 // FUNCTION: 0x10A0FFD0
-bool Class_10E5D42C::FUN_10a0ffd0(UObject* Object, int B, Class_10A10070_Arg3* Script, cMessageCondition* Condition)
+bool Class_10E5D42C::FUN_10a0ffd0(UObject* Object, int B, cTriggerScriptInstance* Script, cTriggerCondition* Condition)
 {
     cTriggerParameters* Parameters = Condition->GetParameters();
-    for (int i = 0; i < Parameters->Virtual3(); i++)
+    for (int i = 0; i < Parameters->GetCount(); i++)
     {
         cTriggerParam* Param = Parameters->GetParameter(i);
         if (Param->GetType() == kTPT_LinkFlavor && !((cTriggerLinkParam*)Param)->HasLinks(Object))
         {
-            if (Condition->Virtual1())
+            if (Condition->IsMessageCondition())
             {
                 FUN_10a11cf0(Object, Condition);
-                GMessageRouter->UnregisterAll(Condition);
+                GMessageRouter->UnregisterAll((cMessageCondition*)Condition);
             }
             return false;
         }
@@ -33,15 +34,15 @@ bool Class_10E5D42C::FUN_10a0ffd0(UObject* Object, int B, Class_10A10070_Arg3* S
 }
 
 // FUNCTION: 0x10A10070
-void Class_10E5D42C::FUN_10a10070(UObject* Object, int B, Class_10A10070_Arg3* Script)
+void Class_10E5D42C::FUN_10a10070(UObject* Object, int B, cTriggerScriptInstance* Script)
 {
     bool CheckLinks = false;
     Config::Instance()->GetBool("TriggerScript", "bCheckLinks", &CheckLinks, 0);
     if (Script && CheckLinks)
     {
-        for (int i = 0; i < Script->Virtual19(); i++)
+        for (int i = 0; i < Script->GetConditionCount(); i++)
         {
-            cMessageCondition* Condition = Script->Virtual20(i);
+            cTriggerCondition* Condition = Script->GetCondition(i);
             FUN_10a0ffd0(Object, B, Script, Condition);
         }
     }

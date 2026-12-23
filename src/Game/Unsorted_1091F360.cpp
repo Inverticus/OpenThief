@@ -31,16 +31,3 @@ void Class_109241E0::SetTexture(unsigned long Stage, IDirect3DBaseTexture8* Text
         m_Textures[Stage] = Texture;
     }
 }
-
-// FUNCTION: 0x10924210 ?FUN_10924210@Class_10924210@@QAEXABUStruct_10924210@@@Z
-void Class_10924210::FUN_10924210(const Struct_10924210& Value)
-{
-    Unknown18 = Value;
-    DAT_10f31be0->Unknown7FC = Value;
-}
-
-// FUNCTION: 0x109243D0 ?FUN_109243d0@Class_109243D0@@QAEXH@Z
-void Class_109243D0::FUN_109243d0(int p1)
-{
-    Unknown30.FUN_1094d740(Unknown14, p1, 0);
-}

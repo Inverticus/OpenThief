@@ -85,7 +85,7 @@ void State_Patrol::FUN_10bed1c0()
 {
     if (m_LookTargets.m_Count == 0)
     {
-        AActor* Actor = m_Brain->FUN_10bb85d0();
+        AActor* Actor = m_Brain->GetFocusPoint();
         if (Actor)
             m_Brain->SetLookTarget(Actor, 0.5f, 0.0f);
     }

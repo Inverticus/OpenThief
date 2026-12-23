@@ -34,6 +34,12 @@ cLineSegment::cLineSegment(const FVector& A, const FVector& B)
         m_Slope = FLT_MAX;
 }
 
+// -1, 0 or 1. Values are equal when they differ by little for their size.
+inline int Compare(float A, float B)
+{
+    return IsNearlyEqual(A, B, FLT_MAX) ? 0 : (A < B ? -1 : 1);
+}
+
 // FUNCTION: 0x10C05F10
 bool LineCrossesSegment(const cLineSegment* Line, const cLineSegment* Segment, FVector* Crossing,
                         bool Inclusive)
@@ -50,11 +56,9 @@ bool LineCrossesSegment(const cLineSegment* Line, const cLineSegment* Segment, F
             Crossing->Z = (Segment->m_End.Z - Segment->m_Start.Z) * T + Segment->m_Start.Z;
         }
         int Flag = Inclusive ? 1 : 0;
-        int Start = IsNearlyEqual(T, 0.0f, FLT_MAX) ? 0 : (T < 0.0f ? -1 : 1);
-        if (Start > -Flag)
+        if (Compare(T, 0.0f) > -Flag)
         {
-            int End = IsNearlyEqual(T, 1.0f, FLT_MAX) ? 0 : (T < 1.0f ? -1 : 1);
-            if (End < Flag)
+            if (Compare(T, 1.0f) < Flag)
                 return true;
         }
     }
@@ -79,11 +83,9 @@ bool SegmentsCross(const cLineSegment* A, const cLineSegment* B, FVector* Crossi
         Crossing->Z = (A->m_End.Z - A->m_Start.Z) * T + A->m_Start.Z;
     }
     int Flag = Inclusive ? 1 : 0;
-    int Start = IsNearlyEqual(T, 0.0f, FLT_MAX) ? 0 : (T < 0.0f ? -1 : 1);
-    if (Start > -Flag)
+    if (Compare(T, 0.0f) > -Flag)
     {
-        int End = IsNearlyEqual(T, 1.0f, FLT_MAX) ? 0 : (T < 1.0f ? -1 : 1);
-        if (End < Flag && CompareWithTolerance(U, 0.0f, FLT_MAX) > -Flag
+        if (Compare(T, 1.0f) < Flag && CompareWithTolerance(U, 0.0f, FLT_MAX) > -Flag
             && CompareWithTolerance(U, 1.0f, FLT_MAX) < Flag)
             return true;
     }

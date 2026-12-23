@@ -29,6 +29,12 @@ void cBoneInfoController::SetEnabled(bool Enabled)
     }
 }
 
+// FUNCTION: 0x10C266A0
+FRotator cBoneInfoController::MakeRotation(int X, int Y, int Z)
+{
+    return FRotator(Z, 0xFFFF - X, Y);
+}
+
 // FUNCTION: 0x10C266D0
 void cBoneInfoController::SyncRegistration()
 {

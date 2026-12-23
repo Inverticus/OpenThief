@@ -8,6 +8,8 @@
 
 extern float GLookSpeedBeforeBow;
 
+// FUNCTION: 0x10947420 ?GetState@GSGroundBow@@UAEHXZ
+
 // FUNCTION: 0x10B3D380
 GSGroundBow::GSGroundBow()
 {
@@ -17,9 +19,9 @@ GSGroundBow::GSGroundBow()
 void GSGroundBow::OnEnter(AGarrett* Garrett)
 {
     if (Garrett->isCrouching)
-        GetAnimator()->Play(ANIM_MainIdleCrouching, -1.0f, 1.0f, ANIM_NONE, 0, 0, -1.0f);
+        GetAnimator()->Play(ANIM_MainIdleCrouching, -1.0f, 1.0f, ANIM_NONE, 0.0f, false, -1.0f);
     else
-        GetAnimator()->Play(ANIM_MainIdle, -1.0f, 1.0f, ANIM_NONE, 0, 0, -1.0f);
+        GetAnimator()->Play(ANIM_MainIdle, -1.0f, 1.0f, ANIM_NONE, 0.0f, false, -1.0f);
     m_MoveDirection = MOVE_None;
     Garrett->InputSpeed = GSP_IDLE;
     GLookSpeedBeforeBow = GetBaseLookSpeed();

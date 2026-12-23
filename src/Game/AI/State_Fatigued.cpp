@@ -12,8 +12,8 @@ void State_Fatigued::NotifyActivated(bool Resumed)
     Movement->SetCommand(0, true);
 
     BarkLine Line("+fatigue:episode");
-    Class_10BFF460* Evidence = m_Brain->FUN_10bbb410();
-    if (Evidence && Evidence->FUN_10bff330())
+    cAITarget* Target = m_Brain->GetTarget();
+    if (Target && Target->IsVisible())
         Line += BarkLine(",?evidence:clearly_seen");
 
     {
@@ -25,14 +25,14 @@ void State_Fatigued::NotifyActivated(bool Resumed)
 // FUNCTION: 0x10BCBDE0
 void State_Fatigued::NotifyDeactivated()
 {
-    m_Brain->FUN_10bb86b0(0.5f);
+    m_Brain->ClearFacialExpression(0.5f);
 }
 
 // FUNCTION: 0x10BCBDF0
 void State_Fatigued::NotifyDamaged(FVector* Location, FVector* Direction, int Unknown, int StimulusType,
     float Damage)
 {
-    m_Brain->FUN_10bb7e30();
+    m_Brain->ResetFatigue();
     State::NotifyDamaged(Location, Direction, Unknown, StimulusType, Damage);
     PopState();
 }

@@ -5,6 +5,7 @@
 #include "Game/Player/GarrettExtra.h"
 #include "Game/Player/cPlayerAnimChannel.h"
 #include "Game/Player/cPlayerAnimTable.h"
+#include "Game/World/ActorExtra.h"
 
 // FUNCTION: 0x10B394C0
 cPlayerAnimator::~cPlayerAnimator()
@@ -20,12 +21,26 @@ cPlayerAnimator::~cPlayerAnimator()
     Extra(m_Garrett)->RemoveAnimListener(this);
 }
 
+// FUNCTION: 0x10B39500
+void cPlayerAnimator::OnAnimEnd(int MeshChannel)
+{
+    for (int i = 0; i < CHANNEL_Count; i++)
+        m_Channels[i]->OnAnimEnd(MeshChannel);
+}
+
 // FUNCTION: 0x10B39530
 void cPlayerAnimator::Play(int Anim, float Start, float TweenScale, int BlendAnim, float BlendWeight, bool Now,
                            float BlendStart)
 {
     int Bone = GetPlayerAnimTable()->GetAnim(Anim)->m_Bone;
     m_Channels[Bone]->Play(Anim, Start, TweenScale, BlendAnim, BlendWeight, false, Now, BlendStart);
+}
+
+// FUNCTION: 0x10B39580
+void cPlayerAnimator::ShowFrame(int Anim, float Time)
+{
+    int Bone = GetPlayerAnimTable()->GetAnim(Anim)->m_Bone;
+    m_Channels[Bone]->ShowFrame(Anim, Time);
 }
 
 // FUNCTION: 0x10B395B0
@@ -165,4 +180,13 @@ void cPlayerAnimator::AttachToMesh()
         m_Mesh->m_RootLocked = true;
         Play(ANIM_MainIdle, -1.0f, 1.0f, ANIM_NONE, 0.0f, false, -1.0f);
     }
+}
+
+// FUNCTION: 0x10B39A70
+void cPlayerAnimator::Tick(float DeltaTime)
+{
+    AttachToMesh();
+    for (int i = 0; i < CHANNEL_Count; i++)
+        m_Channels[i]->Tick(DeltaTime);
+    Virtuals((AActor*)m_Garrett)->Virtual55(DeltaTime);
 }

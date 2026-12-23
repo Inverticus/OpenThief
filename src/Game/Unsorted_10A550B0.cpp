@@ -72,16 +72,6 @@ public:
     int Unknown148;
 };
 
-// FUNCTION: 0x10A55150 ??0Class_10E684A8@@QAE@XZ
-Class_10E684A8::Class_10E684A8()
-    : Unknown118(false), Unknown119(false), Unknown11C(0), m_Dirty(false), Unknown130(0), Unknown134(0),
-      Unknown138(0), Unknown13C(0), Unknown140(0), Unknown144(false), Unknown148(0)
-{
-}
-
-// FUNCTION: 0x10A55FF0 ??_GClass_10E684A8@@UAEPAXI@Z
-// Compiler-generated: emitted with the class's vtable by 0x10A55150's definition in this unit.
-
 // FUNCTION: 0x10A56130 ?Init@cOptionToggle@@QAEPAV1@XZ
 cOptionToggle* cOptionToggle::Init()
 {

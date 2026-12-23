@@ -7,9 +7,12 @@
 class cT3PickupWindow : public cWindow
 {
 public:
+    cT3PickupWindow();
+
     virtual void LoadConfig(const FString& File, const FString& Section);
     virtual void Update(float DeltaTime);
 
+    void AddItem(UObject* Item, int Count); // for loot it also shows how much there is in the mission
     void LayoutItems();                 // puts them in the places of the first children
     void RemoveHiddenItems();
 

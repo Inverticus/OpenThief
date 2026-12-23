@@ -11,7 +11,7 @@ class cHasLinkQuery : public cTriggerQuery
 public:
     virtual int GetMessage() { return CONDITION_HasLinkQuery; }
     virtual int WaitsFor(int Message);
-    virtual int IsMetBy(int Message, cTriggerParameterTest* Test);
+    virtual int IsMetBy(int Message, cTriggerParameters* Brought);
 };
 
 class cHasLinkQueryFactory : public cTriggerConditionFactory

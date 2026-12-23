@@ -13,7 +13,7 @@ void State_PatrolLook::CheckTransitions()
         if (FUN_10bc4af0())
             return;
         if (m_PreviousState == STATE_RETURNING)
-            m_Brain->FUN_10bb8d60();
+            m_Brain->ForgetPost();
     }
     if (m_MaxCount < 1 && GetTimeSeconds() > m_EndTime)
         PopState();
@@ -49,11 +49,11 @@ void State_PatrolLook::Update()
 {
     if (m_Motion == MOTION_Idle || m_Motion == 0)
     {
-        m_Brain->FUN_10bb7ff0();
-        if (m_Brain->FUN_10bb8070())
+        m_Brain->UpdateIdleActionDelay();
+        if (m_Brain->IsIdleActionDue())
         {
             if (FUN_10bcb600())
-                m_Brain->RollInterval();
+                m_Brain->RollIdleActionDelay();
             return;
         }
     }

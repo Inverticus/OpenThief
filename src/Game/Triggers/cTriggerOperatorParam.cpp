@@ -16,6 +16,9 @@ int cTriggerOperatorParam::IsRelated(int Relation, cTriggerParam* Other)
     return 0;
 }
 
+// FUNCTION: 0x10A8D310 ?FirstValue@cTriggerOperatorParam@@UAEXXZ
+// FUNCTION: 0x10A8D320 ?NextValue@cTriggerOperatorParam@@UAEXXZ
+
 // FUNCTION: 0x10A8D330
 int cTriggerOperatorParam::IsAtEnd()
 {
@@ -44,7 +47,7 @@ bool cTriggerOperatorParam::ReadValue(int Version, void* Stream)
 }
 
 // FUNCTION: 0x10A8D440
-cTriggerParam* cTriggerOperatorParamFactory::Create(int Unknown, const cString& Options)
+cTriggerParam* cTriggerOperatorParamFactory::Create(cTriggerSystem* System, const cString& Options)
 {
     EnterMemoryScope();
     cTriggerParam* Param = GAME_NEW cTriggerOperatorParam;

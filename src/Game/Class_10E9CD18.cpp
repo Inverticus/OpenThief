@@ -7,12 +7,6 @@
 #include "Game/Class_10A2EE50.h"
 #include "Game/Class_10A33EC0.h"
 
-// FUNCTION: 0x10A33ED0 ?FUN_10a33ed0@Class_10E9CD18@@QAEXXZ
-void Class_10E9CD18::FUN_10a33ed0()
-{
-    Unknown3C = 0;
-}
-
 // FUNCTION: 0x10C63990 ??1Class_10E9CD18@@QAE@XZ
 Class_10E9CD18::~Class_10E9CD18()
 {

@@ -21,6 +21,16 @@ enum EBehaviorProperty
     PROP_StateEnabled_Approach = 0x1006D0,
     PROP_StateEnabled_Choking = 0x10082F,
 
+    // How many reprimands of a WarnReason it takes before the AI turns hostile. Whole numbers.
+    PROP_WarningsBeforeHostility_Damage = 0x200689,
+    PROP_WarningsBeforeHostility_Hacking = 0x2006D4,
+    PROP_WarningsBeforeHostility_Stealing = 0x200768,
+    PROP_WarningsBeforeHostility_Trespass = 0x200769,
+    PROP_WarningsBeforeHostility_Vandalism = 0x20076A,
+    PROP_WarningsBeforeHostility_HurtFriend = 0x20076B,
+    PROP_WarningsBeforeHostility_Threatened = 0x2007CD,
+    PROP_WarningsBeforeHostility_HitByJunk = 0x2007D0,
+
     // The alert levels at which an AI enters the alert states, and the shortest time it stays.
     PROP_StateYellowAlert_MinDuration = 0x40100240, // seconds
     PROP_StateRedAlert_MinDuration = 0x40100241,
@@ -28,6 +38,17 @@ enum EBehaviorProperty
     PROP_StateYellowAlert_AlertThreshold = 0x40100243,
     PROP_StateRedAlert_AlertThreshold = 0x40100244,
     PROP_AlertState_RampDownThreshold = 0x40100577,
+
+    PROP_WarnPlayer_MinDelay = 0x10024D,        // seconds between reprimands
+    PROP_WarnPlayer_MaxDelay = 0x10024E,
+    PROP_WarnPlayer_DecayTime = 0x10024F,       // seconds until it forgets its warnings
+    PROP_IdleStateAction_MinDelay = 0x100251,   // seconds between idle actions
+    PROP_IdleStateAction_MaxDelay = 0x100252,
+    PROP_FrustrationThreshold = 0x1004B6,
+    PROP_MinTimeBetweenFlinches = 0x1006DF,     // seconds
+    PROP_MaxTimeBetweenFlinches = 0x1006E0,
+    PROP_Reprimand_TimeAfterConversationBeforeBark = 0x10070A,
+    PROP_FrustrationWarningBarksThreshold = 0x100838,
 
     PROP_SearchYellowMaxTravelDistance = 0x100491,
     PROP_SearchYellowGridFillDistance = 0x100492,

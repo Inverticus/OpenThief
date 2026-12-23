@@ -29,6 +29,8 @@ public:
 
     // Whether Object has links of the flavor, that way. True for MYSELF and PLAYER.
     bool HasLinks(UObject* Object);
+    bool GetLinksFrom() const;          // m_LinksFrom
+    int GetFlavorId() const;
     // The actors that Actor is linked to by the chosen flavor, or Actor or the player for MYSELF and PLAYER.
     cPtrArray<AActor> GetLinkedObjects(AActor* Actor, int Unknown);
     // The flavor is saved as the name of its link data class.
@@ -41,14 +43,14 @@ public:
     bool m_LinksFrom;                   // 0x07, the links from the object; else those to it, shown as "~Flavor"
     cString m_Flavor;                   // 0x08, "LinkFlavor" until one is chosen
     int m_FlavorId;                     // 0x0C, the link manager's number of it
-    cString Unknown10;                  // 0x10
+    cString m_LinkName;                  // 0x10
 };
 
 // Its parameters offer MYSELF and PLAYER unless the option is "NoSelf".
 class cTriggerLinkParamFactory : public cTriggerParamFactory
 {
 public:
-    virtual cTriggerParam* Create(int Unknown, const cString& Options);
+    virtual cTriggerParam* Create(cTriggerSystem* System, const cString& Options);
 };
 
 extern cObjectIterator* GTriggerLinkValues; // for FirstValue and NextValue

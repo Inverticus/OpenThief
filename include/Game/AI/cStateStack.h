@@ -25,6 +25,8 @@ public:
 
     State* GetCurrentState();
     cPtrArray<State>* GetStates();
+    cAIBrain* GetAIBrain();             // the AI's, for the code outside this class, as is GetAIPawn
+    PawnWrapper* GetAIPawn();
     bool Contains(int Type);            // an EStateType
     bool IsSearching();
     bool CanConverse(APawn* Other);
@@ -71,9 +73,14 @@ public:
     void Sleep(AActor* Bed);
     void FleeTo(const cString& PathPoint);
     void PatrolFrom(const cString& PathPoint);
+    // Starts the EStateType of that name for the object that the pawn's link leads to: a patrol, a flight or
+    // guarding. Ends it if it is the current state.
+    void ToggleState(const cString& StateName, const cString& LinkName);
     void FUN_10b9cf20();
-    void GetFatigued();
+    void BecomeFatigued();
+    void PlayPossum();                  // for the property PlayingPossumInertSeconds
     void GuardPlayer();
+    void StopGuarding();                // and goes back to idling
     void PlayBarkScript(int Script);
     void StartConversation();
     void EndConversation();

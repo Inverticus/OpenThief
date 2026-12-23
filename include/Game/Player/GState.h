@@ -87,7 +87,7 @@ protected:
 
     bool ToggleCrouch(AGarrett* Garrett); // on the crouch command; true when it changed
     // On the jump command: jumps off what he is on if there is room. True when it did.
-    bool TryJump(AGarrett* Garrett, bool Unknown1, float Unknown2);
+    bool TryJump(AGarrett* Garrett, bool Unused1, float Unused2);
     int TryVault(AGarrett* Garrett, bool Jumping, float Speed); // the state to go to, or PSTATE_None
 
     char Unknown04[4];

@@ -53,7 +53,7 @@ bool State_GreenAlert::Unknown128()
 // FUNCTION: 0x10BE8F70
 bool State_GreenAlert::FUN_10be8ee0()
 {
-    m_Brain->m_Pawn->FUN_10baab60();
+    m_Brain->m_Pawn->ResetDispositions();
     return State_Alert::FUN_10be8ee0();
 }
 

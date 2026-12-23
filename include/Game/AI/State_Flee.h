@@ -23,7 +23,7 @@ public:
     virtual void Unknown64();
     virtual void NotifyHitWall(FVector* Unknown);
     virtual void Unknown80();
-    virtual void UnknownVirtual37aa(Class_10BFF460* Evidence);
+    virtual void UnknownVirtual37aa(cEvidence* Evidence);
     virtual void NotifyFrobbed(AActor* Other);
     virtual void NotifyActorDestroyed(AActor* Actor);
     virtual bool UnknownVirtual50b();

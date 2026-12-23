@@ -72,7 +72,7 @@ void cTriggerByteEnumParam::CopyFrom(const cTriggerParam* Other)
 }
 
 // FUNCTION: 0x10A8C470
-cTriggerParam* cTriggerByteEnumParamFactory::Create(int Unknown, const cString& Options)
+cTriggerParam* cTriggerByteEnumParamFactory::Create(cTriggerSystem* System, const cString& Options)
 {
     EnterMemoryScope();
     cTriggerParam* Param = GAME_NEW cTriggerByteEnumParam;

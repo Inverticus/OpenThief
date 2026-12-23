@@ -69,11 +69,15 @@ public:
     static cSoundSimulator* Instance(); // creates it on first use
 
     virtual void SetEar(cRefPtr<cSoundEar> Ear);
-    UNKNOWN_VIRTUALS(1, 5);
+    UNKNOWN_VIRTUALS(1, 1);
+    // Plays a schema from a source, or in the listener's head.
+    virtual cRefPtr<cSoundHandle> Play(cRefPtr<cRefCounted> Source, const Class_10A036A0& Schema, int A, int B);
+    virtual cRefPtr<cSoundHandle> Play2D(const Class_10A036A0& Schema, int A, int B);
+    UNKNOWN_VIRTUALS(4, 2);
     virtual void UnregisterFromSounds();
     virtual void StopSounds(const Class_10A036A0& Source);
-    virtual void FUN_10c547b0(bool All);
-    virtual void FUN_10c547d0();
+    virtual void DisableSounds(bool All);
+    virtual void EnableSounds();
     UNKNOWN_VIRTUALS(10, 2);
     virtual void FUN_10c547f0(int Value);
     virtual void FUN_10c547e0();

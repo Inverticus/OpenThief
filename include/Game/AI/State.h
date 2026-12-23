@@ -9,7 +9,7 @@
 
 class State;
 class cAIBrain;
-class Class_10BFF460;
+class cEvidence;
 class cAIStateFactory;
 class BarkLine;
 class MovementController;
@@ -64,7 +64,7 @@ public:
     virtual void NotifyExposureEnded(); // out of the gas, or no longer shocked
     virtual int Say(const cString& Speech, bool Unknown);
     virtual bool RestartSearch();       // false while the AI still has a place to look at
-    virtual void UnknownVirtual37aa(Class_10BFF460* Evidence); // new evidence
+    virtual void UnknownVirtual37aa(cEvidence* Evidence); // new evidence
     virtual void UnknownVirtual37ab();
     virtual void UnknownVirtual37ba();
     virtual void UnknownVirtual37bb();

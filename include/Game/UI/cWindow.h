@@ -9,8 +9,8 @@
 #include "Game/UI/EWindowType.h"
 
 class AActor;
-class cFleshLight;
-class cFleshObject;
+class cSceneLight;
+class cSceneObject;
 
 // Whether a window shows, and whether it also takes input: Active in T3UI.ini.
 enum EWindowVisibility
@@ -33,10 +33,12 @@ enum EWindowFlag
     WINFLAG_TakesInput = 0x2,           // its parents get it too
     WINFLAG_SelectPressesHovered = 0x4, // the select command presses the hovered child
     WINFLAG_SecondCamera = 0x8,         // drawn by the window manager's other camera
+    WINFLAG_ChildrenHaveDepth = 0x10,   // its children's Z moves them towards the middle of the screen
     WINFLAG_PlacesOwnActors = 0x40,     // the window manager leaves its actors alone
     WINFLAG_IgnoreParentPosition = 0x80,
     WINFLAG_OthersKeepUpdating = 0x100, // the other windows go on while it is the open one
     WINFLAG_OwnMatrix = 0x200,          // m_Matrix places it, not its position, rotation and scale
+    WINFLAG_OpensAtOnce = 0x400,        // the window manager does not wait before it opens it as the pending one
     WINFLAG_ListenForMouseClicks = 0x800,
     WINFLAG_Modal = 0x1000
 };
@@ -102,7 +104,7 @@ public:
 
     virtual void Tick(float DeltaTime);
     virtual void Draw();                            // texts draw themselves, actors are the renderer's
-    virtual void GetFlesh(cPtrArray<cFleshObject>* Objects, cPtrArray<cFleshLight>* Lights);
+    virtual void GetFlesh(cPtrArray<cSceneObject>* Objects, cPtrArray<cSceneLight>* Lights);
     virtual void GetActors(cPtrArray<AActor>* Actors);
 
     virtual int GetType();
@@ -173,7 +175,7 @@ public:
     virtual void FinishPositionMotion();
     virtual void FinishRotationMotion();
     virtual void FinishScaleMotion();
-    virtual void ClearLink();
+    virtual bool ClearLink();                       // whether it had one
     virtual void OnStateChanged(int State);
     virtual void SetHovered(cWindow* Child);
     virtual cWindow* GetHovered();
@@ -190,6 +192,9 @@ public:
     void DeletePositionMotion();
     void DeleteRotationMotion();
     void DeleteScaleMotion();
+    void UpdateMotions(float DeltaTime);            // of its place, and the fade: ends those that are finished
+
+    int ParsePlacement(const FString& Text);        // a word of T3UI.ini to an EWindowPlacement
 
     FVector Unknown04;                  // 0x04, moves its actors before they are scaled and turned
     FVector m_InitialPosition;          // 0x10

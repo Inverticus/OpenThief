@@ -1,5 +1,6 @@
 // Game/Unsorted_10A95B80.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+
 #include "Game/Class_10905A90_Member.h"
 #include "Game/Class_10E5D824.h"
 #include "Game/Class_10E5D9AC.h"
@@ -18,18 +19,6 @@ Class_10E6CE78* Class_10E5D824::Create()
 {
     GetAllocator()->Virtual8(0, 0);
     Class_10E6CE78* Result = new(0, 0, 0, 0, 0) Class_10E6CE78;
-    GetAllocator()->Virtual9();
-    return Result;
-}
-
-// FUNCTION: 0x10A95C50 ?Create@Class_10E5D9AC@@UAEPAVClass_10E6CE94@@XZ
-Class_10E6CE94* Class_10E5D9AC::Create()
-{
-    GetAllocator()->Virtual8(0, 0);
-    Class_10E6CE94* Result = 0;
-    void* Memory = operator new(sizeof(Class_10E6CE94), 0, 0, 0, 0, 0);
-    if (Memory)
-        Result = static_cast<Class_10E6CE94*>(Memory)->Construct();
     GetAllocator()->Virtual9();
     return Result;
 }

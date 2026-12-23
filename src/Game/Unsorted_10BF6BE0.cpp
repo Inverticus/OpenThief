@@ -66,20 +66,6 @@ extern const char DAT_10e47660[];
 
 extern Struct_10FF66B0 DAT_10ff66b0[];
 
-// FUNCTION: 0x10BF6E10 ?FindNameIndex@@YGHVFString@@@Z
-int __stdcall FindNameIndex(FString Name)
-{
-    for (int i = 0; i < 124; i++)
-    {
-        const char* Text = DAT_10e47660;
-        if (DAT_10ff66b0[i].Unknown00)
-            Text = DAT_10ff66b0[i].Unknown00;
-        if (FUN_10af36e0(Text, Name.FUN_10af7f80()) == 0)
-            return i;
-    }
-    return 0;
-}
-
 // FUNCTION: 0x10BF70E0 ?Reset@Class_10BF70E0@@QAEXXZ
 void Class_10BF70E0::Reset()
 {
@@ -87,26 +73,8 @@ void Class_10BF70E0::Reset()
     Unknown5C = FUN_10bf6d70();
 }
 
-// FUNCTION: 0x10BFB8C0 ?GetTime@Class_10BFB8C0@@QAEMH@Z
-float Class_10BFB8C0::GetTime(int Index)
-{
-    return Unknown00[Index * 3 + 3];
-}
-
-// FUNCTION: 0x10BFB910 ?ClearTime@Class_10BFB910@@QAEXH@Z
-void Class_10BFB910::ClearTime(int Index)
-{
-    Unknown00[(Index + 1) * 3] = 0;
-}
-
 // FUNCTION: 0x10BFBB50 ?FUN_10bfbb50@Class_10E6D8F0@@UAEXH@Z
 void Class_10E6D8F0::FUN_10bfbb50(int param)
 {
     Unknown18 = param;
-}
-
-// FUNCTION: 0x10BFBB80 ?SetPosition@cMemoryStream@@UAEXH@Z
-void cMemoryStream::SetPosition(int param)
-{
-    m_Position = param;
 }

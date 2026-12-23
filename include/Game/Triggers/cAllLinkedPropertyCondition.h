@@ -16,7 +16,7 @@ public:
     cAllLinkedPropertyCondition();
     virtual void HandleEvent(int Message, UObject* Sender, cMessageKey* Key, void* Data);
     virtual void StartListening();
-    virtual void Virtual3();            // every linked actor is still to come again
+    virtual void Reset();               // every linked actor is still to come again
 
     std::vector<AActor*> m_Targets;     // 0x14, the linked actors
     std::vector<AActor*> m_Remaining;   // 0x24, those that have not had the value yet

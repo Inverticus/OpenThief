@@ -14,6 +14,7 @@ class SoundSchema : public cRefCounted
 {
 public:
     SoundSchema();
+    virtual void Release();              // does not delete it: the schema files keep it
     virtual const std::string& GetName();
     virtual void SetName(const std::string& Name);
     virtual int GetId();
@@ -25,7 +26,9 @@ public:
     virtual MetaSound* GetMetaSound(int Index);
     UNKNOWN_VIRTUALS(12, 1);
     virtual void RemoveByName(const std::string& Name);
-    UNKNOWN_VIRTUALS(14, 3);
+    UNKNOWN_VIRTUALS(14, 1);
+    virtual Class_10C66610_Unknown70* FUN_10c665a0();
+    virtual int GetAINoiseType();
     virtual bool FUN_10c66790(int A);
     virtual void SetAINoiseType(int Type);
     virtual void SetVolume(int Volume);
@@ -38,7 +41,11 @@ public:
     virtual void GetPitchRange(int* Min, int* Max);
     virtual void GetPanRange(int* Min, int* Max);
     virtual void SetInnerRadius(float Radius);
-    UNKNOWN_VIRTUALS(29, 7);
+    virtual float GetInnerRadius();
+    UNKNOWN_VIRTUALS(30, 1);
+    virtual float GetOuterRadius();
+    UNKNOWN_VIRTUALS(32, 3);
+    virtual int GetFinishStyle();
     virtual void SetLoopDelayRange(int Min, int Max);
     virtual void GetLoopDelayRange(int* Min, int* Max);
     virtual void SetStreamType(int Type);
@@ -49,8 +56,9 @@ public:
     void FUN_10c66610(int Id); // takes the tags and the id
     void FUN_10c682d0();
     void FUN_10c685f0();       // FUN_10c682d0 and marks both flags
+    bool FUN_10c663e0();       // Unknown74
 
-    char Unknown04[4];
+    int m_RefCount;                        // 0x04
     std::vector<MetaSound*> m_MetaSounds;  // 0x08
     int m_Id;                              // 0x18
     std::string m_Name;                    // 0x1C

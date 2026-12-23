@@ -20,6 +20,8 @@ void UpdateConversationPlayers(float DeltaTime);
 void DeleteConversationPlayers();
 void SerializeConversationPlayers(FArchive* Ar);
 bool IsConversationPlaying(cConversation* Conversation); // by one of GConversationPlayers
+// Plays it on a new player of its own, unless it plays already.
+bool PlayOnOwnPlayer(cConversation* Conversation);
 void EndConversation(cConversation* Conversation);
 
 #endif // GAME_CONVERSATION_CONVERSATIONPLAYERS_H

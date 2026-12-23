@@ -125,6 +125,7 @@ public:
     }
 
     T& operator[](int Index) { return m_Items[Index]; }
+    int Num() const { return m_Count; }
 
     int m_Count;                        // 0x00
     int m_AllocatedBytes;               // 0x04

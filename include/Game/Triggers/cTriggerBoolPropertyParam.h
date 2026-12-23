@@ -37,7 +37,7 @@ private:
 class cTriggerBoolPropertyParamFactory : public cTriggerParamFactory
 {
 public:
-    virtual cTriggerParam* Create(int Unknown, const cString& Options);
+    virtual cTriggerParam* Create(cTriggerSystem* System, const cString& Options);
 };
 
 // Walks the properties for FirstValue and the rest; shared by all these parameters.

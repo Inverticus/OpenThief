@@ -20,7 +20,7 @@ void cPhysicsSound::SetDebug(bool Enabled, bool Advanced)
             Font = GFontManager->FindFont(Name);
         }
         if (Font)
-            Font->FUN_1091ca00(m_Manager->Unknown0C);
+            Font->RemoveText(m_Manager->Unknown0C);
     }
 }
 

@@ -18,7 +18,7 @@ public:
     virtual void NotifyDeactivated();
     virtual void Unknown64();
     virtual void Unknown80();
-    virtual void UnknownVirtual37aa(Class_10BFF460* Evidence);
+    virtual void UnknownVirtual37aa(cEvidence* Evidence);
     virtual void Serialize(FArchive& Ar);
     UNKNOWN_VIRTUALS(70, 1);
 

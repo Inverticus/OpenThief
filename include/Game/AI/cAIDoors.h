@@ -36,6 +36,8 @@ struct cOpenedDoor
 class cAIDoors : public cMessageListener
 {
 public:
+    ~cAIDoors();
+
     AActor* FindNearestDoor(cNavPoly* Poly, cPtrArray<AActor>* Doors);
     AActor* FindDoor(cNavPoly* Poly);   // 0 when no door stands on it
     bool IsShut(AActor* Actor);         // a door that is closed or closing

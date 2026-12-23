@@ -22,7 +22,7 @@ public:
     cMotionController* GetMotionController();
 
     MoveCommand* GetCommand();
-    bool FUN_10bf7990(FVector* Destination); // where the order leads; false without one
+    bool GetCurrentPoint(FVector* Destination); // where the order leads; false without one
     cMoveParams GetDefaultParams();      // the parameters its orders start from
     int FUN_10bf79d0();                 // the motion the pawn walks with
     void SetCommand(MoveCommand* Command, int Unknown); // deletes the old one; 0 to stop

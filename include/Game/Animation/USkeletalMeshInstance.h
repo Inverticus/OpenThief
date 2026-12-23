@@ -4,6 +4,7 @@
 #include "Core/Core.h"
 #include "Core/VTable.h"
 
+class FCoords;
 class ULodMeshInstance;
 class cString;
 
@@ -22,8 +23,9 @@ class USkeletalMeshInstance
 public:
     UNKNOWN_VIRTUALS(0, 44);
     virtual void PlayAnim(int Anim, float Rate, int Unknown1, int Unknown2, float Unknown3,
-        int Unknown4, int Unknown5, int Unknown6);
-    UNKNOWN_VIRTUALS(45, 3);
+        int Unknown4, float Unknown5, int Unknown6);
+    UNKNOWN_VIRTUALS(45, 2);
+    virtual int GetAnimNamed(FName Name);
     virtual FName AnimGetName(int Anim);
     UNKNOWN_VIRTUALS(49, 11);
     virtual void SetActiveChannel(int Channel); // the one SetBlendParams works on
@@ -31,6 +33,8 @@ public:
     virtual float GetAnimFrame(int Channel);
     UNKNOWN_VIRTUALS(68, 7);
 
+    int FindBone(FName Name);           // its number, or -1
+    FCoords GetBoneCoords(int Bone);    // where the pose puts it
     int ValidateChannel(int Channel);   // adds channels up to it; 0 for a bad number
     void StopChannel(int Channel);
     void SetBlendParams(float Alpha, float InTime, float OutTime, FName Bone);
@@ -41,9 +45,13 @@ public:
     int IsRootBoneOnly();
     void GetAnimMovement(int Anim, FVector* Movement); // of the root bone, from start to end
 
+    // Expression 0 ends the one that plays. A negative Duration keeps it until then.
+    void PlayFacialExpression(int Expression, float Alpha, float BlendInTime, float Duration, float BlendOutTime);
     int SetSkin(FString Name);          // one of the mesh's; whether it is the skin now
     void SetNoiseEnabled(int Enabled);
+    void SetUpdatesWhilePaused(int Updates); // for the actors of a menu, which stops the game's time
     void FUN_109c1760(); // deletes what the array at 0x508 holds
+    void FUN_109bdf20();
     void FUN_109b3640(const FVector& Offset); // stored at 0x4B4
     FVector GetRootOffset();
     int FUN_109b2980();                 // the byte at 0x204: AIs with it set run at full detail
@@ -58,12 +66,15 @@ public:
     bool HasBoneBlend(int Bone);
     void RemoveBoneBlend(int Bone);
 
-    char Unknown04[0xE8];
+    char Unknown04[0xE4];
+    int m_UpdatesWhilePaused;           // 0xE8
     int m_NoiseEnabled;                 // 0xEC
     char Unknown0F0[0x2B0];
     int m_ActiveChannel;                // 0x3A0
     cAnimChannel* m_Channels;           // 0x3A4
-    char Unknown3A8[0xF9];
+    char Unknown3A8[0xF4];
+    int Unknown49C;                     // 0x49C
+    bool Unknown4A0;                    // 0x4A0
     bool m_RootLocked;                  // 0x4A1, the animation does not move the root bone
     char Unknown4A2[2];
     FVector m_RootPosition;             // 0x4A4

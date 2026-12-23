@@ -1,5 +1,6 @@
 // cConversationPlayer: plays one conversation, one event after the other.
 #include "Game/Conversation/ConversationPlayers.h"
+#include "Game/AI/AIEnums.h"
 #include "Game/Audio/CadenceManager.h"
 #include "Game/Camera/cConCameraController.h"
 #include "Game/Camera/cT3Camera.h"
@@ -333,7 +334,8 @@ void cConversationPlayer::Update(float DeltaTime)
         {
             AActor* Actor = (*Actors)[i];
             if (Actor && Actor->bIsPawn &&
-                (Virtuals(Actor)->GetHealthState() == 1 || Virtuals(Actor)->GetHealthState() == 2))
+                (Virtuals(Actor)->GetHealthState() == HealthState_Dead ||
+                 Virtuals(Actor)->GetHealthState() == HealthState_Disabled))
             {
                 if (!GEngineSystems->UnknownBC->Virtual17(this))
                 {

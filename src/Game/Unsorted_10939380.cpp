@@ -44,11 +44,3 @@ Class_109394C0* Class_109394C0::Reset()
     Unknown10 = 0;
     return this;
 }
-
-// FUNCTION: 0x1093BCB0 ?FUN_1093bcb0@Class_1093BCB0@@QAEHPAUStruct_1093BCB0@@@Z
-int Class_1093BCB0::FUN_1093bcb0(Struct_1093BCB0* Info)
-{
-    if (FUN_1093b260(Info->Unknown04, &Info))
-        return Info->Unknown54;
-    return -1;
-}

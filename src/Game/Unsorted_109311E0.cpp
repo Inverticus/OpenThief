@@ -14,18 +14,6 @@ extern int DAT_10f340ac;
 
 extern int DAT_10f340c0;
 
-// FUNCTION: 0x109333A0 ?FUN_109333a0@Class_109333A0@@QAEHXZ
-int Class_109333A0::FUN_109333a0()
-{
-    return Field10 - Field38;
-}
-
-// FUNCTION: 0x10934DD0 ?FUN_10934dd0@@YAHXZ
-int FUN_10934dd0()
-{
-    return 0x80;
-}
-
 // FUNCTION: 0x10937510 ?FUN_10937510@@YAXXZ
 void FUN_10937510()
 {

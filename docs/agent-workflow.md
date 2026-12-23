@@ -755,12 +755,15 @@ again in each. Matching stopped until that is undone, one game system at a time.
   classes every system shares, then Sonnet on one system each, then Opus
   reviewers who try to prove the names wrong.
 
-| | Before | After the first round (2026-12-23) |
-|---|---|---|
-| Functions in clean files | 12 | 1,879, in 301 files |
-| Functions readable (function and class named) | 1,683 of 7,828 (21.5%) | 3,084 of 7,834 (39.4%) |
-| Classes named | 217 | 598 |
-| Files in `src/Game` | 4,247 | 3,412 |
+| | Before | First round | Second round (2026-12-23) |
+|---|---|---|---|
+| Functions in clean files | 12 | 1,879, in 301 files | 4,521, in 747 files |
+| Functions readable (function and class named) | 1,683 of 7,828 (21.5%) | 3,084 of 7,834 (39.4%) | 4,873 of 7,843 (62.1%) |
+| Classes named | 217 | 598 | 1,026 |
+| Files in `src/Game` | 4,247 | 3,412 | 2,717 |
+
+The 666 functions between the rounds are the script classes' registrations,
+which macros write (`include/Game/Core/RegisterClass.h`).
 
 What the lead does after a round, beyond `land`:
 
@@ -772,6 +775,14 @@ What the lead does after a round, beyond `land`:
   code (`GWallReach` in `GState.cpp`).
 - A constructor or destructor used for two addresses means that a class
   between the two is missing (`cTriggerScriptPart`).
+- Run `python tools/classify.py write` and read its diff: the classifier takes
+  Ion Storm's systems by name (`ION_SYSTEMS`), so a renamed class has to be in
+  that list, or its functions turn "unknown" and leave the report.
+
+A hand-over also checks the files of other tasks that use its headers. With 16
+agents editing at once, that took 10 to 30 minutes in the second round. Now one
+hand-over at a time does it, the next one finds those files checked, and a file
+known to be broken is not compiled again until something it uses changes.
 
 The example is `src/Game/Player/cLockPickController.cpp`: nine files and six
 conflicting copies of one class became one file, and an unknown argument turned

@@ -41,7 +41,10 @@ bool IsInsidePolygon(const cArray<FVector>& Corners, const FVector& Point, float
 // The height at Point of the straight line from Start to End.
 float HeightOnLine(const FVector& Start, const FVector& Point, const FVector& End);
 
+float Distance(const FVector& A, const FVector& B);
 float Distance2D(const FVector& A, const FVector& B);
+// The point Distance from Origin along the rotation's forward axis.
+FVector GetPointAlongRotation(const FRotator& Rotation, const FVector& Origin, float Distance);
 float DistanceSquared2D(const FVector& A, const FVector& B);
 float DistanceSquared3D(const FVector& A, const FVector& B);
 

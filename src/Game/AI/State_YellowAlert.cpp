@@ -10,10 +10,10 @@
 bool State_YellowAlert::React()
 {
     cAIBrain* Brain = m_Brain;
-    Class_10BFF460* Evidence = Brain->m_Evidence.FUN_10c88610();
+    cEvidence* Evidence = Brain->m_Evidence.GetSearchEvidence();
     FVector Location;
-    int Unknown;
-    if (Evidence && Evidence->GetLocation(&Location, &Unknown) == true)
+    float Radius;
+    if (Evidence && Evidence->GetLocation(&Location, &Radius) == true)
     {
         m_LastLookTime = (float)GetTimeSeconds();
         m_LookTarget = Location;

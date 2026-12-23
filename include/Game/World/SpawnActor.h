@@ -12,5 +12,7 @@ AActor* SpawnActor(ULevel* Level, UClass* Class, int, int, FVector Location, FVe
                    FRotator RotationRate, bool);
 
 UClass* FindClassByName(const cString* Name); // whatever the case of its letters
+// A package of classes, by the name of its file or of the one it belongs to.
+UObject* LoadPackage(UObject* Outer, const char* FileName, int Flags, int Unknown);
 
 #endif // GAME_WORLD_SPAWNACTOR_H

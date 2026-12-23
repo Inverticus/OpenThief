@@ -4,6 +4,9 @@
 #include "Core/CoreClasses.h"
 #include "Core/VTable.h"
 
+// UObject::ObjectFlags that Core/Core.h does not declare.
+enum { RF_Destroyed = 0x00800000 };      // an actor that has been destroyed
+
 // What the game calls of Unreal's core and Core/Core.h does not declare.
 
 INT appStrlen(const TCHAR* String);
@@ -12,6 +15,7 @@ void appSprintf(TCHAR* Buffer, const TCHAR* Format, ...); // up to 1024 characte
 TCHAR* appStrncpy(TCHAR* Dest, const TCHAR* Src, INT MaxLength);    // ends Dest with a 0
 FLOAT appFrand();                       // a random number from 0 to 1
 INT appRand();
+void AppendToLogBuffer(const ANSICHAR* Line); // the last 8 KB of the log
 
 // Reads the next word or quoted string at Buffer into String and returns the text behind it.
 const TCHAR* ReadToken(const TCHAR* Buffer, TCHAR* String, INT MaxLength, UBOOL DottedNames = 0);
@@ -29,11 +33,54 @@ public:
     static UObject* StaticFindObject(UClass* Class, UObject* Outer, const TCHAR* Name, UBOOL ExactClass = 0);
 };
 
+// UClass's members that Core/Core.h does not declare.
+class UClassExtra : public UObjectExtra
+{
+public:
+    // The object that holds the class's property values, 0 while it has none.
+    UObject* GetDefaultObject() { return !Defaults().Num() ? 0 : AsClass()->ClassDefaultObject; }
+    TArray<BYTE>& Defaults() { return *(TArray<BYTE>*)&AsClass()->ClassDefaultObject; } // the same object's bytes
+
+private:
+    UClass* AsClass() { return (UClass*)(UObject*)this; }
+};
+
+inline UClassExtra* Extra(UClass* Class)
+{
+    return (UClassExtra*)Class;
+}
+
+// FString's members that Core/Core.h does not declare.
+class FStringExtra : public FString
+{
+public:
+    bool operator==(const FString& Other) const; // ignores case
+};
+
+inline const FStringExtra& Extra(const FString& String)
+{
+    return (const FStringExtra&)String;
+}
+
+// FRotator's members that Core/Core.h does not declare: Extra(Rotation).Vector().
+class FRotatorExtra : public FRotator
+{
+public:
+    FVector Vector() const;             // of length 1, the way it points
+};
+
+inline const FRotatorExtra& Extra(const FRotator& Rotation)
+{
+    return (const FRotatorExtra&)Rotation;
+}
+
 // UObject's virtual functions whose signature Core/Core.h does not know: ObjectVirtuals(Object)->...
 class cObjectVirtuals
 {
 public:
-    UNKNOWN_VIRTUALS(0, 25);
+    UNKNOWN_VIRTUALS(0, 22);
+    virtual int IsOfClass(UClass* Class); // IsA
+    UNKNOWN_VIRTUALS(23, 2);
     virtual cString GetNameString();    // the name, with the number of an instance
 };
 
@@ -157,13 +204,21 @@ class FVectorExtra : public FVector
 public:
     FVectorExtra Minus(const FVector& Other) const;
     FLOAT SizeSquared() const;
+    UBOOL IsZero() const;
+    UBOOL IsNearlyZero() const;         // each coordinate is within 0.0001
     FRotator Rotation() const;          // the direction the vector points in
     FVector Reflect(const FVector& Normal); // off a surface with that normal
+    FVector GetNormalized() const;      // a copy of length 1
 };
 
 inline const FVectorExtra& Extra(const FVector& Vector)
 {
     return (const FVectorExtra&)Vector;
+}
+
+inline float Dot(const FVector& A, const FVector& B)
+{
+    return A.X * B.X + A.Y * B.Y + A.Z * B.Z;
 }
 
 // Whether each coordinate of the two points differs by less than Distance.

@@ -91,6 +91,7 @@ public:
         First();
     }
     void First();
+    void Next();
 
     typename TABLE::cNode* m_Node;      // 0x00, null at the end
     TABLE* m_Table;                     // 0x04
@@ -245,17 +246,38 @@ void cHashTable<KEY, VALUE, TRAITS>::Rehash(int BucketCount)
     delete OldBuckets;
 }
 
+template <class TABLE> void cHashIterator<TABLE>::Next()
+{
+    if (m_Node)
+    {
+        m_Node = m_Node->m_Next;
+        if (m_Node)
+            return;
+    }
+    do
+    {
+        if (++m_Bucket >= m_Table->m_BucketCount)
+        {
+            m_Bucket = -1;
+            return;
+        }
+        m_Node = m_Table->m_Buckets[m_Bucket];
+    } while (!m_Node);
+}
+
 template <class TABLE> void cHashIterator<TABLE>::First()
 {
     m_Bucket = -1;
     m_Node = 0;
-    while (++m_Bucket < m_Table->m_BucketCount)
+    do
     {
-        m_Node = m_Table->m_Buckets[m_Bucket];
-        if (m_Node)
+        if (++m_Bucket >= m_Table->m_BucketCount)
+        {
+            m_Bucket = -1;
             return;
-    }
-    m_Bucket = -1;
+        }
+        m_Node = m_Table->m_Buckets[m_Bucket];
+    } while (!m_Node);
 }
 
 #endif // GAME_CORE_CHASHTABLE_H

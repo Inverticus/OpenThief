@@ -9,3 +9,9 @@ cTriggerCondition* cMapSimStartConditionFactory::Create()
     LeaveMemoryScope();
     return Condition;
 }
+
+// FUNCTION: 0x10B35450
+void cMapSimStartCondition::StartListening()
+{
+    GMessageRouter->Register(this, MSG_MapStarted, ANY_SENDER, ANY_KEY);
+}

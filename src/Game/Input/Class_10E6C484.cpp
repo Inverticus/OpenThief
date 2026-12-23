@@ -25,6 +25,12 @@ void Class_10E6C484::CreateDevice()
     m_Device = m_Gamepad;
 }
 
+// FUNCTION: 0x10A88F70
+void Class_10E6C484::Update(float DeltaTime)
+{
+    InputInterface::Update(DeltaTime);
+}
+
 // FUNCTION: 0x10A88FF0
 int Class_10E6C484::GetMouseX()
 {
@@ -46,4 +52,10 @@ void Class_10E6C484::SetMouse(int X, int Y)
 {
     m_Gamepad->SetMouseX(X);
     m_Gamepad->SetMouseY(Y);
+}
+
+// FUNCTION: 0x10A89060
+void Class_10E6C484::SetMotors(int LowMotor, int HighMotor)
+{
+    m_Gamepad->SetMotors(LowMotor, HighMotor);
 }

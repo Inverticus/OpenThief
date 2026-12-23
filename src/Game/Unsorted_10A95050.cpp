@@ -69,66 +69,6 @@ public:
     }
 };
 
-// FUNCTION: 0x10A95050 ?Create@Class_10E5D96C@@UAEPAVClass_10E6CDC4@@XZ
-Class_10E6CDC4* Class_10E5D96C::Create()
-{
-    GetAllocator()->Virtual8(0, 0);
-    Class_10E6CDC4* Result = 0;
-    void* Memory = operator new(sizeof(Class_10E6CDC4), 0, 0, 0, 0, 0);
-    if (Memory)
-        Result = static_cast<Class_10E6CDC4*>(Memory)->Construct();
-    GetAllocator()->Virtual9();
-    return Result;
-}
-
-// FUNCTION: 0x10A950A0 ?Create@Class_10E5D970@@UAEPAVClass_10E6CDD0@@XZ
-Class_10E6CDD0* Class_10E5D970::Create()
-{
-    GetAllocator()->Virtual8(0, 0);
-    Class_10E6CDD0* Result = 0;
-    void* Memory = operator new(sizeof(Class_10E6CDD0), 0, 0, 0, 0, 0);
-    if (Memory)
-        Result = static_cast<Class_10E6CDD0*>(Memory)->Construct();
-    GetAllocator()->Virtual9();
-    return Result;
-}
-
-// FUNCTION: 0x10A950F0 ?Create@Class_10E5D974@@UAEPAVClass_10E6CDDC@@XZ
-Class_10E6CDDC* Class_10E5D974::Create()
-{
-    GetAllocator()->Virtual8(0, 0);
-    Class_10E6CDDC* Result = 0;
-    void* Memory = operator new(sizeof(Class_10E6CDDC), 0, 0, 0, 0, 0);
-    if (Memory)
-        Result = static_cast<Class_10E6CDDC*>(Memory)->Construct();
-    GetAllocator()->Virtual9();
-    return Result;
-}
-
-// FUNCTION: 0x10A95140 ?Create@Class_10E5D978@@UAEPAVClass_10E6CDE8@@XZ
-Class_10E6CDE8* Class_10E5D978::Create()
-{
-    GetAllocator()->Virtual8(0, 0);
-    Class_10E6CDE8* Result = 0;
-    void* Memory = operator new(sizeof(Class_10E6CDE8), 0, 0, 0, 0, 0);
-    if (Memory)
-        Result = static_cast<Class_10E6CDE8*>(Memory)->Construct();
-    GetAllocator()->Virtual9();
-    return Result;
-}
-
-// FUNCTION: 0x10A95190 ?Create@Class_10E5D97C@@UAEPAVClass_10E6CDF4@@XZ
-Class_10E6CDF4* Class_10E5D97C::Create()
-{
-    GetAllocator()->Virtual8(0, 0);
-    Class_10E6CDF4* Result = 0;
-    void* Memory = operator new(sizeof(Class_10E6CDF4), 0, 0, 0, 0, 0);
-    if (Memory)
-        Result = static_cast<Class_10E6CDF4*>(Memory)->Construct();
-    GetAllocator()->Virtual9();
-    return Result;
-}
-
 // FUNCTION: 0x10A951E0 ?Create@Class_10E5D808@@UAEPAVClass_10E6CE00@@XZ
 Class_10E6CE00* Class_10E5D808::Create()
 {

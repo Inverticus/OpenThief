@@ -1,5 +1,6 @@
 // Game/Unsorted_10947670.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+
 #include "Core/VTable.h"
 #include "Game/Class_10948190.h"
 #include "Game/Class_109475E0.h"
@@ -26,33 +27,6 @@ extern Struct_109480B0* DAT_10f340fc;
 extern Struct_109480B0* DAT_10f340f8;
 
 extern int DAT_10f34100;
-
-// FUNCTION: 0x109480B0 ?Free@Class_109480B0@@QAEXXZ
-void Class_109480B0::Free()
-{
-    if (Unknown4C)
-        delete[] Unknown4C;
-    if (Unknown54)
-        delete[] Unknown54;
-    if (Unknown50)
-        delete[] Unknown50;
-    if (DAT_10f340f4)
-    {
-        delete[] DAT_10f340f4;
-        DAT_10f340f4 = 0;
-    }
-    if (DAT_10f340fc)
-    {
-        delete DAT_10f340fc;
-        DAT_10f340fc = 0;
-    }
-    if (DAT_10f340f8)
-    {
-        delete DAT_10f340f8;
-        DAT_10f340f8 = 0;
-    }
-    DAT_10f34100 = 0;
-}
 
 // FUNCTION: 0x10948190 ?IsDifferent@Class_10948190@@QAEHPAV1@@Z
 int Class_10948190::IsDifferent(Class_10948190* A)

@@ -1,5 +1,6 @@
 #include "Game/Player/GSArmsFatal.h"
 
+#include "Game/Player/cPlayerAnimTable.h"
 #include "Game/Player/GarrettHands.h"
 #include "Game/Player/cPlayerAnimator.h"
 #include "T3Player/T3PlayerClasses.h"
@@ -27,7 +28,7 @@ void GSArmsFatal::OnExit(AGarrett* Garrett)
     GetAnimator()->Play(GetClosedHandAnim(m_WeaponStance), -1.0f, 1.0f, ANIM_NONE, 0, 0, -1.0f);
     Garrett->AIToAttack = 0;
     Garrett->closestAIInRange = 0;
-    GetAnimator()->FUN_10b398b0(0);
+    GetAnimator()->FUN_10b398b0(BONE_Root);
 }
 
 // FUNCTION: 0x10B4D9B0

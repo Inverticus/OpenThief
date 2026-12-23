@@ -77,6 +77,19 @@ public:
         return -1;
     }
 
+    // AddUnique, compiled into its caller.
+    void AppendUnique(const int& Item)
+    {
+        int Count = m_Count;
+        for (int i = 0; i < Count; i++)
+        {
+            if (m_Items[i] == Item)
+                return;
+        }
+        SetCount(Count + 1);
+        m_Items[Count] = Item;
+    }
+
     bool Contains(int Item);
     int Add(int* Item);                 // returns its index
     void AddUnique(int Item);
@@ -130,6 +143,19 @@ public:
         int Index = m_Count;
         SetCount(Index + 1);
         ((T**)m_Items)[Index] = Item;
+    }
+
+    // AddUnique, compiled into its caller.
+    void AppendUnique(T* const& Item)
+    {
+        int Count = m_Count;
+        for (int i = 0; i < Count; i++)
+        {
+            if ((*this)[i] == Item)
+                return;
+        }
+        SetCount(Count + 1);
+        (*this)[Count] = Item;
     }
 
     // RemoveAt, compiled into its caller.

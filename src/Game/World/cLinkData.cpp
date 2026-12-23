@@ -1,8 +1,6 @@
 #include "Game/Core/CoreExtra.h"
 #include "Game/World/cUObjectLinkManager.h"
 
-const DWORD RF_Destroyed = 0x800000;
-
 // FUNCTION: 0x10B0F4A0
 int ULinkDataObject::Virtual24()
 {

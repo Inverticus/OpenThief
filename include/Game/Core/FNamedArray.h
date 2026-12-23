@@ -14,6 +14,7 @@ public:
     void Realloc(INT ElementSize);      // to ArrayMax elements
     INT Add(INT Count, INT ElementSize); // returns the first new index
     void Remove(INT Index, INT Count, INT ElementSize);
+    INT AddZeroed(INT ElementSize, INT Count); // returns the first new index
 };
 
 #endif // GAME_CORE_FNAMEDARRAY_H

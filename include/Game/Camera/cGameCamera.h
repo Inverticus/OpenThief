@@ -137,6 +137,8 @@ public:
 
     void FUN_10a38b50();
     void FadeScreen(const FColor& From, const FColor& To, float Duration); // no Duration: ends the fade
+    void TintScreen(const FColor& Color);   // a color without alpha takes a tint off
+    void RemoveScreenTint();
     cCameraOverlay* FindOverlay(const cString& Name);
     cString GetOverlayName();           // of the oldest one shown
 

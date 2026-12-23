@@ -16,6 +16,7 @@ class cHealthManager;
 class cNavMesh;
 class cRadiusPinger;
 class cRigidAttachmentManager;
+class cRotatingActorManager;
 class cStimulusManager;
 class cT3Camera;
 class cVolumeManager;
@@ -64,8 +65,8 @@ struct cEngineSystems
     class Class_10E6B598* m_PlayedTimer; // 0x70, how long the mission was played
     cActorManager* Unknown74;
     cActorManager* m_StickingActors;    // 0x78, arrows and the like, stuck to what they hit
-    cActorManager* m_RotatingActors;    // 0x7C
-    class Class_10E678F0* Unknown80;
+    cRotatingActorManager* m_RotatingActors; // 0x7C
+    class cCollisionFilterLists* Unknown80;
     cActorManager* Unknown84;
     cFootstepListener* m_FootstepListener; // 0x88
     cActorManager* m_LightManager;      // 0x8C, actors with a LightingBehavior

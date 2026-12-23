@@ -8,6 +8,8 @@
 #include "Game/Player/cPlayerTurner.h"
 #include "T3Player/T3PlayerClasses.h"
 
+// FUNCTION: 0x109474F0 ?GetState@GSAirNoReact@@UAEHXZ
+
 // FUNCTION: 0x10B3D0F0
 GSAirNoReact::GSAirNoReact()
 {

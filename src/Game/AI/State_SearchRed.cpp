@@ -61,7 +61,7 @@ void State_SearchRed::CheckTransitions()
 void State_SearchRed::UpdateMoveSpeed()
 {
     FVector Destination;
-    if (!GetMovement()->FUN_10bf7990(&Destination))
+    if (!GetMovement()->GetCurrentPoint(&Destination))
         return;
     if (GetMovement()->GetCommand()->GetParams().m_Flags == cMoveParams::MOVE_Run)
         return;
@@ -91,7 +91,7 @@ float State_SearchRed::GetGridFillCosine()
 // FUNCTION: 0x10BD2E80
 void State_SearchRed::SetMoveFlags(cMoveParams* Params, const FVector& Target)
 {
-    Class_10BFF460* Evidence = m_Brain->GetSearchEvidence();
+    cEvidence* Evidence = m_Brain->GetSearchEvidence();
     if (m_GoesToEvidence)
     {
         if (Evidence && IsUrgent(Evidence))
@@ -110,8 +110,8 @@ void State_SearchRed::SetMoveFlags(cMoveParams* Params, const FVector& Target)
         }
     }
     {
-        int Unknown = 0;
-        if (m_Brain->FUN_10bb8510(&Unknown) == 2)
+        AActor* AlertTarget = 0;
+        if (m_Brain->GetAlertAction(&AlertTarget) == 2)
         {
             if (DistanceSquared3D(Target, m_Brain->m_Pawn->GetPawn()->Location) > 16384.0f)
                 Params->m_Flags = cMoveParams::MOVE_Run;
@@ -120,7 +120,7 @@ void State_SearchRed::SetMoveFlags(cMoveParams* Params, const FVector& Target)
             return;
         }
     }
-    if (m_GoesToEvidence && m_Brain->FUN_10bb96f0())
+    if (m_GoesToEvidence && m_Brain->IsArmed())
     {
         float Range = m_Brain->m_Pawn->GetModels()->GetBehaviorFloat(PROP_SearchRedRunDistanceMin) * 16.0f;
         if (DistanceSquared3D(Target, m_Brain->m_Pawn->GetPawn()->Location) > Range * Range)

@@ -2,7 +2,6 @@
 #define GAME_AI_CAILOD_H
 
 #include "Core/Core.h"
-#include "Core/VTable.h"
 #include "Game/AI/AIEnums.h"
 
 class PawnWrapper;
@@ -11,7 +10,11 @@ class PawnWrapper;
 class cAILOD
 {
 public:
-    UNKNOWN_VIRTUALS(0, 1);
+    cAILOD(PawnWrapper* Pawn);
+
+    virtual void Serialize(FArchive& Ar);
+
+    void Update();                      // chooses the level by the distance to the player
 
     // False when the level had to be raised, or the AI is off.
     bool SetLevel(int Level, bool TurnOff);
@@ -19,11 +22,17 @@ public:
     bool IsAtLeastBasic();
     bool IsAtLeastMinimal();
     bool IsOff();
+    int IsReduced();                    // on, but not running
+    int IsRunningOrBasic();
     bool IsOn();
+    bool IsAtMostBasic();
+    bool FUN_10bb7600();                // the same as IsAtLeastBasic
+    bool FUN_10bb7610();                // the same as IsRunning
+    bool IsRunningOrBusy();             // or on, and in another state than the idle one
     bool IsRunning();
 
     int m_Level;                        // 0x04
-    int Unknown08;
+    float m_PlayerDistance;             // 0x08
     PawnWrapper* m_Pawn;                // 0x0C
 };
 

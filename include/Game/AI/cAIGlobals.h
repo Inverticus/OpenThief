@@ -2,9 +2,14 @@
 #define GAME_AI_CAIGLOBALS_H
 
 #include "Core/Core.h"
+#include "Core/VTable.h"
 
+class AActor;
+class FArchive;
+class PawnWrapper;
 class cAIManager;
 class cAIPathPoints;
+class cContextVolumeList;
 class cAITimers;
 
 // What all AIs share.
@@ -12,18 +17,27 @@ class cAIGlobals
 {
 public:
     cAIGlobals();
+    virtual ~cAIGlobals();
+    virtual void Serialize(FArchive& Ar);
+    virtual void Create();              // makes what is shared
+    virtual void Destroy();             // deletes it
+    virtual void SetUpPawns();          // SetUpPawn for the pawn of each controller
+    virtual void FUN_10ba1010(AActor* Pawn); // begins with SetUpPawn for its wrapper
+    virtual void SetUpPawn(PawnWrapper* Pawn);
+    virtual void EndConversation(PawnWrapper* Pawn);
 
-    char Unknown00[0xC];
+    class Class_10E97CC0* Unknown04;
+    cContextVolumeList* m_ContextVolumes; // 0x08
     cAIPathPoints* m_PathPoints;        // 0x0C
-    int Unknown10;
+    class Class_10E97CA8* Unknown10;
     cAIManager* m_Manager;              // 0x14
     class Class_10E97BEC* Unknown18;    // saves and restores pointers to actors
-    class cAIDoors* Unknown1C;
-    int Unknown20;
+    class cAIDoors* m_Doors;            // 0x1C
+    class Class_10E97BC8* Unknown20;
     class cBarkScripts* m_BarkScripts; // 0x24
     cAITimers* m_Timers;                // 0x28
     class cSearchers* m_Searchers;      // 0x2C
-    class cCityPopulation* Unknown30;
+    class cCityPopulation* m_CityPopulation; // 0x30
     FName m_AimPistol;                  // 0x34
     FName m_AimRifle;                   // 0x38
     FName m_AimBot;                     // 0x3C

@@ -21,15 +21,3 @@ public:
 Class_10A4CB00::~Class_10A4CB00()
 {
 }
-
-// FUNCTION: 0x10A4CB40 ?FUN_10a4cb40@@YAXHH@Z
-void FUN_10a4cb40(int A, int B)
-{
-    FUN_10a4c7b0(A, B, true);
-}
-
-// FUNCTION: 0x10A4CB60 ?FUN_10a4cb60@@YAXHH@Z
-void FUN_10a4cb60(int A, int B)
-{
-    FUN_10a4c7b0(A, B, false);
-}

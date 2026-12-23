@@ -20,7 +20,7 @@ void cTriggerSoundSchemaParam::CopyFrom(const cTriggerParam* Other)
 }
 
 // FUNCTION: 0x10A8B0B0
-cTriggerParam* cTriggerSoundSchemaParamFactory::Create(int Unknown, const cString& Options)
+cTriggerParam* cTriggerSoundSchemaParamFactory::Create(cTriggerSystem* System, const cString& Options)
 {
     EnterMemoryScope();
     cTriggerParam* Param = GAME_NEW cTriggerSoundSchemaParam;

@@ -11,13 +11,15 @@ public:
     virtual ~cLightWindow();
 
     virtual void LoadConfig(const FString& File, const FString& Section);
-    virtual void GetFlesh(cPtrArray<cFleshObject>* Objects, cPtrArray<cFleshLight>* Lights);
+    virtual void GetFlesh(cPtrArray<cSceneObject>* Objects, cPtrArray<cSceneLight>* Lights);
     virtual void Update(float DeltaTime);
+
+    void UpdateLight();                 // gives the light what T3UI.ini says
 
     FColor m_Color;                     // 0x118
     float m_MinRange;                   // 0x11C
     float m_MaxRange;                   // 0x120
-    cFleshLight* m_Light;               // 0x124
+    cSceneLight* m_Light;               // 0x124
     float m_Intensity;                  // 0x128
 };
 

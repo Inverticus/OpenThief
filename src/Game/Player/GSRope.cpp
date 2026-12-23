@@ -5,6 +5,8 @@
 #include "Game/World/cClimbables.h"
 #include "T3Player/T3PlayerClasses.h"
 
+// FUNCTION: 0x10B2FC00 ?GetState@GSRope@@UAEHXZ
+
 // FUNCTION: 0x10B3D150
 GSRope::GSRope()
 {

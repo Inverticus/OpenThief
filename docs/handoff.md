@@ -49,12 +49,12 @@ decompilation** worked mostly by Claude agents under the strict gate in
   compiles against. Matching runs as the [agent
   workflow](agent-workflow.md): a swarm of up to 20 sub-agents at a time
   (Haiku or Sonnet on functions under 160 bytes, Opus on bigger ones), from the one-file protocol `tools/agent/worker.md`. Since 2026-12-23
-  matching waits for a cleanup: 1,879 functions are readable code by game system
+  matching waits for a cleanup: 4,521 functions are readable code by game system
   (`src/Game/<System>/<Class>.cpp`; agent-workflow.md, "Clean files"), and the
   rest follows system by system before new functions are matched. The other
-  5,955 are in 3,111 units, one per auto unit of the split
+  3,322 are in 1,970 units, one per auto unit of the split
   (`Unsorted_<start>.cpp`, chunks of up to 64 KB; `_2`, `_3`, ... hold
-  functions whose classes clash with their unit's); 1,484 of them are named
+  functions whose classes clash with their unit's); 944 of them are named
   after the class most of their code is. 3,361 classes are declared once, in
   `include/Game/<Class>.h`, and the placeholders the exe shows to be one
   class are folded (`config/PC_20040610/classmap.txt`; agent-workflow.md,

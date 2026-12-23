@@ -42,6 +42,7 @@ public:
 
     FName GetPropertyName() const { return m_PropertyName; }
     int GetPropertyId() const;
+    const cString& GetField() const;    // m_Field
     cPropertyType* GetProperty();       // 0 without one
     // The member m_Field names when the property is a structure, else the property itself.
     cPropertyType* GetFieldProperty();

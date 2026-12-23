@@ -16,6 +16,13 @@ public:
     int m_Property;                     // 0x04
 };
 
+// What MSG_PropertyChanged carries.
+struct cPropertyChange
+{
+    int Unknown00;
+    int* m_Value;                       // 0x04, of the property; null when it was removed
+};
+
 // The key of MSG_LinkAdded and MSG_LinkRemoved: the type of the link.
 class cLinkKey : public cMessageKey
 {

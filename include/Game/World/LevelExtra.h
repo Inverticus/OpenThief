@@ -10,6 +10,8 @@ class ULevel : public UObject
 public:
     UNKNOWN_VIRTUALS(31, 10);
     virtual void SetActorRotation(AActor* Actor, const FRotator* Rotation); // announces MSG_ActorMoved
+    UNKNOWN_VIRTUALS(42, 2);
+    virtual int DestroyActor(AActor* Actor, int Unknown);
 
     ALevelInfo* GetLevelInfo();
 

@@ -50,18 +50,6 @@ void Class_10E6F388::FUN_10aba190()
     Field00 = (void*)DAT_10e6f388;
 }
 
-// FUNCTION: 0x10ABC120 ?FUN_10abc120@@YAPAXXZ
-void* FUN_10abc120()
-{
-    return DAT_10f3a3e4;
-}
-
-// FUNCTION: 0x10ABC130 ?FUN_10abc130@@YAXPAX@Z
-void FUN_10abc130(void* p)
-{
-    DAT_10f3a3e4 = p;
-}
-
 // FUNCTION: 0x10AC1830 ?FUN_10ac1830@Class_10AC1830@@QAE?AUStruct_10AC1830@@XZ
 Struct_10AC1830 Class_10AC1830::FUN_10ac1830()
 {

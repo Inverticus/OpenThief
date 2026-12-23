@@ -2,7 +2,7 @@
 #include "Game/Triggers/cAllLinkedPropertyCondition.h"
 
 // FUNCTION: 0x10A8F430
-cAllLinkedPropertyCondition::cAllLinkedPropertyCondition() : cMessageCondition(CONDITION_AllLinkedPropertyIs)
+cAllLinkedPropertyCondition::cAllLinkedPropertyCondition() : cMessageCondition(CONDITION_AllLinkedProperty)
 {
 }
 
@@ -16,7 +16,7 @@ cTriggerCondition* cAllLinkedPropertyConditionFactory::Create()
 }
 
 // FUNCTION: 0x10A8F590
-void cAllLinkedPropertyCondition::Virtual3()
+void cAllLinkedPropertyCondition::Reset()
 {
     m_Remaining = m_Targets;
 }

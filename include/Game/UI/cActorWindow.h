@@ -18,7 +18,7 @@ public:
     virtual void LoadConfig(const FString& File, const FString& Section);
     virtual FBox GetBounds();
     virtual void Draw();
-    virtual void GetFlesh(cPtrArray<cFleshObject>* Objects, cPtrArray<cFleshLight>* Lights);
+    virtual void GetFlesh(cPtrArray<cSceneObject>* Objects, cPtrArray<cSceneLight>* Lights);
     virtual void GetActors(cPtrArray<AActor>* Actors);
     virtual void OnVisibilityChanged(bool Visible);
     virtual void OnStateChanged(int State);
@@ -27,6 +27,7 @@ public:
 
     virtual void HandleEvent(int Message, UObject* Sender, cMessageKey* Key, void* Data);
 
+    UClass* FindActorClass(const cString& Name);
     void DeleteActor(int State);
     void SetActorClass(int State, UClass* Class);
 

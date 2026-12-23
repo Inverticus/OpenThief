@@ -9,13 +9,13 @@
 extern cSoundSimulator* GSoundSimulator;
 
 // FUNCTION: 0x10C547B0
-void cSoundSimulator::FUN_10c547b0(bool All)
+void cSoundSimulator::DisableSounds(bool All)
 {
     GetSoundBufferPool()->FUN_10c41ab0(All);
 }
 
 // FUNCTION: 0x10C547D0
-void cSoundSimulator::FUN_10c547d0()
+void cSoundSimulator::EnableSounds()
 {
     GetSoundBufferPool()->FUN_10c41b10();
 }

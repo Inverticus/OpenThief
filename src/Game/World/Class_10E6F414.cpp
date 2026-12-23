@@ -32,7 +32,7 @@ void Class_10E6F414::FUN_10ac0830(AActor* Weapon, AActor* Holder)
         GetPhysicsWorld()->FUN_10d9d270(Body, &Contacts);
         cPhysicsContactArray* Array = Contacts.FUN_10aaaeb0();
         if (Array->m_Count > 0)
-            GetPhysicsWorld()->FUN_10d9e5e0(Body);
+            GetPhysicsWorld()->RemoveBody(Body);
 
         int Count = Array->m_Count;
         for (int i = 0; i < Count; i++)
@@ -43,11 +43,11 @@ void Class_10E6F414::FUN_10ac0830(AActor* Weapon, AActor* Holder)
             if (HolderBody != Other)
             {
                 MoveTo(Weapon, &Holder->Location);
-                GetPhysicsWorld()->FUN_10d9e490(Body);
+                GetPhysicsWorld()->AddBody(Body);
                 return;
             }
         }
         if (Count > 0)
-            GetPhysicsWorld()->FUN_10d9e490(Body);
+            GetPhysicsWorld()->AddBody(Body);
     }
 }

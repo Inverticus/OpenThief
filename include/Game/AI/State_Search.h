@@ -7,7 +7,7 @@
 #include "Game/Core/cIntArray.h"
 
 class AActor;
-class Class_10BFF460;
+class cEvidence;
 class cMoveParams;
 
 // Looking for whoever left the evidence. The search moves, turns and looks around in states of its own.
@@ -63,12 +63,12 @@ public:
     // The same with the direction turned by a random angle, in degrees.
     int FindPlaceAtAngle(FVector* Place, const FVector& Start, const FVector& Direction, float Range,
         cMoveParams* Params, float MinAngle, float MaxAngle);
-    int FindPlaceBehind(FVector* Place, Class_10BFF460* Evidence, float Range, cMoveParams* Params);
-    int FindPlaceFor(FVector* Place, Class_10BFF460* Evidence, cMoveParams* Params); // by the kind of evidence
-    int FUN_10bd36d0(FVector* Place, const FVector& Location, cMoveParams* Params, int Count);
-    int FUN_10bd39e0(FVector* Place, const FVector& Location, cMoveParams* Params, int Count);
-    int FUN_10bd4600(FVector* Place, Class_10BFF460* Evidence, cMoveParams* Params); // FUN_10bd39e0 for evidence
-    int FUN_10bd4670(FVector* Place, Class_10BFF460* Evidence, cMoveParams* Params); // FUN_10bd36d0 for evidence
+    int FindPlaceBehind(FVector* Place, cEvidence* Evidence, float Range, cMoveParams* Params);
+    int FindPlaceFor(FVector* Place, cEvidence* Evidence, cMoveParams* Params); // by the kind of evidence
+    int FUN_10bd36d0(FVector* Place, const FVector& Location, cMoveParams* Params, float Radius);
+    int FUN_10bd39e0(FVector* Place, const FVector& Location, cMoveParams* Params, float Radius);
+    int FUN_10bd4600(FVector* Place, cEvidence* Evidence, cMoveParams* Params); // FUN_10bd39e0 for evidence
+    int FUN_10bd4670(FVector* Place, cEvidence* Evidence, cMoveParams* Params); // FUN_10bd36d0 for evidence
     void FUN_10bd6430();
 
     // A scan looks from the pawn in one direction after the other and keeps the places it could go to.

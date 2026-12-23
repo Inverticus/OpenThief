@@ -33,7 +33,7 @@ public:
 class cTriggerPropertyValueParamFactory : public cTriggerParamFactory
 {
 public:
-    virtual cTriggerParam* Create(int Unknown, const cString& Options);
+    virtual cTriggerParam* Create(cTriggerSystem* System, const cString& Options);
 };
 
 #endif // GAME_TRIGGERS_CTRIGGERPROPERTYVALUEPARAM_H

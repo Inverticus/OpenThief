@@ -23,7 +23,7 @@ bool State::ShopOwnerNoCash()
 // FUNCTION: 0x10BCA4F0
 void State::InformArrival()
 {
-    if (!m_Brain->FUN_10bb8600())
+    if (!m_Brain->IsBeingInformed())
     {
         cString Text("redalert");
         Speak(&BarkLine("+Inform:arrive,+ArrivalStatus:present"), 0x28, 4, &Text, true);

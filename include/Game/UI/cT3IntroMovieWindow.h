@@ -9,6 +9,14 @@ class Class_10E7AD44;
 class cT3IntroMovieWindow : public cWindow
 {
 public:
+    cT3IntroMovieWindow();
+    virtual ~cT3IntroMovieWindow();
+
+    virtual void LoadConfig(const FString& File, const FString& Section);
+    virtual bool HandleKey(int Key, int Action, float Delta);
+    virtual void SetVisibility(int Visibility);
+    virtual void Update(float DeltaTime);
+
     void SetListener(Class_10E7AD44* Listener);
     void Reset();                       // back to the text
 
@@ -18,7 +26,10 @@ public:
     float m_Elapsed;                    // 0x124
     float m_IntroTime;                  // 0x128, Intro_Time: seconds until the movie
     cString m_Video;                    // 0x12C, Video
-    char Unknown130[4];                 // 0x130
+    bool m_CursorWasVisible;            // 0x130, before the window hid it
+    char Unknown131[3];                 // 0x131
 };
+
+void OnIntroMovieEnded(void* Window);   // Window is the cT3IntroMovieWindow
 
 #endif // GAME_UI_CT3INTROMOVIEWINDOW_H

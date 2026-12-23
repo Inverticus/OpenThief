@@ -34,6 +34,8 @@ public:
         MOVE_StepRight = 0x8000
     };
 
+    cMoveParams(int Radius, int Unknown08, int MaxFall, unsigned int Flags, float ProximityThreshold, float Height,
+        bool Unknown1C, int DoorStyle, int BeamTriggerStyle, const cObjectArray<cCarriedKey>* Keys); // Keys may be 0
     cMoveParams(const cMoveParams& Other);
 
     virtual void Serialize(FArchive& Ar);

@@ -1,6 +1,7 @@
 #include "Game/UI/cWindow.h"
 
-
+#include "Game/Input/InputActions.h"
+#include "Game/UI/cWindowManager.h"
 
 // FUNCTION: 0x109E3650
 void cWindow::SetInitialPosition(const FVector& Position)
@@ -306,6 +307,155 @@ void cWindow::SetName(const cString& Name)
     m_Name = Name;
 }
 
+// FUNCTION: 0x10A51DF0
+int cWindow::ParsePlacement(const FString& Text)
+{
+    if (!appStricmp(*Text, "CENTER"))
+        return WINPLACE_Center;
+    if (!appStricmp(*Text, "TOP"))
+        return WINPLACE_Top;
+    if (!appStricmp(*Text, "BOTTOM"))
+        return WINPLACE_Bottom;
+    if (!appStricmp(*Text, "LEFT"))
+        return WINPLACE_Left;
+    if (!appStricmp(*Text, "RIGHT"))
+        return WINPLACE_Right;
+    return WINPLACE_None;
+}
+
+// FUNCTION: 0x10A52110
+bool cWindow::ClearLink()
+{
+    bool Linked = m_LinkSource != 0;
+    if (Linked)
+    {
+        m_LinkSource = 0;
+        m_LinkTarget = 0;
+        Unknown114 = 0;
+    }
+    return Linked;
+}
+
+// FUNCTION: 0x10A523E0
+const FRotator& cWindow::GetRotation()
+{
+    if (m_RotationMotion)
+        m_Rotation = m_RotationMotion->GetValue();
+    return m_Rotation;
+}
+
+// FUNCTION: 0x10A52420
+void cWindow::SetRotation(const FRotator& Rotation)
+{
+    m_Rotation = Rotation;
+}
+
+// FUNCTION: 0x10A52440
+void cWindow::ResetRotation()
+{
+    m_Rotation = m_InitialRotation;
+}
+
+// FUNCTION: 0x10A52460
+const FMatrix& cWindow::GetMatrix()
+{
+    return m_Matrix;
+}
+
+// FUNCTION: 0x10A52470
+void cWindow::SetMatrix(const FMatrix& Matrix)
+{
+    m_Matrix = Matrix;
+}
+
+// FUNCTION: 0x10A52490
+FVector cWindow::GetCenter()
+{
+    int AbsoluteLayout = GWindowManager->m_AbsoluteLayout;
+    FVector Position = GetPlacedPosition();
+    FVector Center;
+    Center.X = GetSize().X * 0.5f + Position.X;
+    if (!AbsoluteLayout)
+        Center.Y = Position.Y - GetSize().Y * 0.5f;
+    else
+        Center.Y = GetSize().Y * 0.5f + Position.Y;
+    Center.Z = Position.Z;
+    return Center;
+}
+
+// FUNCTION: 0x10A52780
+FVector cWindow::GetScreenPosition()
+{
+    bool FromCenter = !GWindowManager->m_AbsoluteLayout;
+    FVector Position = GetPlacedPosition();
+    if (!HasFlag(WINFLAG_IgnoreParentPosition))
+    {
+        for (cWindow* Parent = m_Parent; Parent; Parent = Parent->GetParent())
+            Position += FromCenter ? Parent->GetCenter() : Parent->GetContentPosition();
+    }
+    return Position;
+}
+
+// FUNCTION: 0x10A52890
+bool cWindow::AreParentsVisible()
+{
+    for (cWindow* Parent = GetParent(); Parent; Parent = Parent->GetParent())
+    {
+        if (!Parent->IsVisible())
+            return false;
+    }
+    return true;
+}
+
+// FUNCTION: 0x10A528D0
+void cWindow::PassInputFlagToParents()
+{
+    if (HasFlag(WINFLAG_TakesInput) && GetParent())
+    {
+        GetParent()->SetFlag(WINFLAG_TakesInput);
+        GetParent()->PassInputFlagToParents();
+    }
+}
+
+// FUNCTION: 0x10A52920
+void cWindow::SetState(int State)
+{
+    ApplyState(State, m_State);
+    OnStateChanged(State);
+}
+
+// FUNCTION: 0x10A529E0
+bool cWindow::HandleCommand(int Command, bool Down, bool Pressed)
+{
+    if (IsActive() && HasFlag(WINFLAG_SelectPressesHovered) && Down)
+    {
+        switch (Command)
+        {
+        case COMMAND_MenuSelect:
+            if (Pressed)
+            {
+                if (m_Hovered)
+                    m_Hovered->SetState(WINSTATE_Pressed);
+                return true;
+            }
+            break;
+        case COMMAND_MenuBack:
+            return false;
+        }
+    }
+    return false;
+}
+
+// FUNCTION: 0x10A52A40
+void cWindow::SetHovered(cWindow* Child)
+{
+    if (m_Hovered && m_Hovered != Child && m_Hovered->IsSelectable())
+        m_Hovered->SetState(WINSTATE_Normal);
+    m_Hovered = Child;
+    if (Child)
+        Child->SetState(WINSTATE_Selected);
+}
+
 // FUNCTION: 0x10A52A90
 void cWindow::SetVisibility(int Visibility)
 {
@@ -313,6 +463,221 @@ void cWindow::SetVisibility(int Visibility)
     m_Visibility = Visibility;
     if (IsVisible() != WasVisible)
         NotifyVisibilityChanged(IsVisible());
+}
+
+// FUNCTION: 0x10A52B30
+void cWindow::DeleteChildren()
+{
+    for (int i = 0; i < m_Children.m_Count; i++)
+    {
+        if (m_Children[i])
+            GWindowManager->DeleteWindow(m_Children[i]);
+    }
+    m_Children.m_Count = 0;
+}
+
+// FUNCTION: 0x10A52B80
+FBox cWindow::GetBounds()
+{
+    FBox Bounds;
+    Bounds.Min = Bounds.Max = FVector(0, 0, 0);
+    Bounds.IsValid = 0;
+    return Bounds;
+}
+
+// FUNCTION: 0x10A52BE0
+void cWindow::Refresh(bool Recursive)
+{
+    if (Recursive && IsVisible())
+    {
+        for (int i = 0; i < m_Children.m_Count; i++)
+            m_Children[i]->Refresh(Recursive);
+    }
+}
+
+// FUNCTION: 0x10A52D00
+void cWindow::NotifyVisibilityChanged(bool Visible)
+{
+    OnVisibilityChanged(Visible);
+    for (int i = 0; i < m_Children.m_Count; i++)
+    {
+        cWindow* Child = m_Children[i];
+        if (Child)
+        {
+            if (Visible)
+            {
+                if (Child->GetParent() != this)
+                    Child->SetParent(this);
+            }
+            Child->NotifyVisibilityChanged(Visible);
+        }
+    }
+}
+
+// FUNCTION: 0x10A52D70
+void cWindow::TickChildren(float DeltaTime)
+{
+    for (int i = 0; i < m_Children.m_Count; i++)
+    {
+        cWindow* Child = m_Children[i];
+        if (Child->IsVisible())
+            Child->Tick(DeltaTime);
+    }
+}
+
+// FUNCTION: 0x10A52DD0
+bool cWindow::DispatchCommand(int Command, bool Down, bool Pressed)
+{
+    if (HandleCommand(Command, Down, Pressed))
+        return true;
+    for (int i = 0; i < m_Children.m_Count; i++)
+    {
+        cWindow* Child = m_Children[i];
+        if (Child && Child->IsActive() && Child->HasFlag(WINFLAG_TakesInput)
+            && Child->DispatchCommand(Command, Down, Pressed))
+            return true;
+    }
+    return false;
+}
+
+// FUNCTION: 0x10A52E70
+bool cWindow::HandleKey(int Key, int Action, float Delta)
+{
+    for (int i = 0; i < m_Children.m_Count; i++)
+    {
+        cWindow* Child = m_Children[i];
+        if (Child && Child->IsActive() && Child->HandleKey(Key, Action, Delta))
+            return true;
+    }
+    return false;
+}
+
+// FUNCTION: 0x10A52EE0
+cWindow* cWindow::GetChild(int Index)
+{
+    if (Index >= 0 && Index < m_Children.m_Count)
+        return m_Children[Index];
+    return 0;
+}
+
+// FUNCTION: 0x10A52F40
+void cWindow::SetChildVisibility(int Visibility, bool Recursive)
+{
+    for (int i = 0; i < m_Children.m_Count; i++)
+    {
+        cWindow* Child = m_Children[i];
+        if (Child)
+        {
+            Child->SetVisibility(Visibility);
+            if (Visibility != WINVIS_Hidden)
+            {
+                if (Child->GetParent() != this)
+                    Child->SetParent(this);
+            }
+            if (Recursive)
+                Child->SetChildVisibility(Visibility, false);
+        }
+    }
+}
+
+// FUNCTION: 0x10A52FC0
+void cWindow::SetChildStates(int State, bool Recursive)
+{
+    for (int i = 0; i < m_Children.m_Count; i++)
+    {
+        cWindow* Child = m_Children[i];
+        if (Child)
+        {
+            Child->SetState(State);
+            if (Recursive)
+                Child->SetChildStates(State, Recursive);
+        }
+    }
+}
+
+// FUNCTION: 0x10A53020
+bool cWindow::HandleMouseClick(int Key, int Action, int X, int Y)
+{
+    for (int i = 0; i < m_Children.m_Count; i++)
+    {
+        cWindow* Child = m_Children[i];
+        if (Child && Child->IsActive() && Child->HandleMouseClick(Key, Action, X, Y))
+            return true;
+    }
+    return false;
+}
+
+// FUNCTION: 0x10A530A0
+cWindow* cWindow::FindWindowAt(int X, int Y)
+{
+    if (IsVisible())
+    {
+        if (IsSelectable())
+        {
+            FVector Position = GetScreenPosition();
+            if (GetParent() && GetParent()->HasFlag(WINFLAG_ChildrenHaveDepth))
+            {
+                float ScreenDepth = GWindowManager->Unknown1DC;
+                cVector2 Center = GWindowManager->GetUIScreenSize() * 0.5f;
+                Position.X = (Position.X - Center.m_X) / (Position.Z / ScreenDepth + 1.0f) + Center.m_X;
+                Position.Y = (Position.Y - Center.m_Y) / (Position.Z / ScreenDepth + 1.0f) + Center.m_Y;
+                Position.Z = 0.0f;
+            }
+
+            // The box's Y goes up, the screen's goes down.
+            FBox Bounds = GetBounds();
+            if (X >= Bounds.Min.X + Position.X && X <= Bounds.Max.X + Position.X
+                && Y >= Bounds.Max.Y + Position.Y && Y <= Bounds.Min.Y + Position.Y)
+                return this;
+        }
+
+        for (int i = 0; i < m_Children.m_Count; i++)
+        {
+            cWindow* Found = m_Children[i]->FindWindowAt(X, Y);
+            if (Found)
+                return Found;
+        }
+    }
+    return 0;
+}
+
+// FUNCTION: 0x10A53270
+cWindow::cWindow()
+    : Unknown04(0, 0, 0), m_InitialPosition(0, 0, 0), m_Position(0, 0, 0), m_InitialSize(0, 0, 0), m_Size(0, 0, 0),
+      m_InitialRotation(0, 0, 0), m_Rotation(0, 0, 0),
+      m_Matrix(cMatrixRow(1, 0, 0, 0), cMatrixRow(0, 1, 0, 0), cMatrixRow(0, 0, 1, 0), cMatrixRow(0, 0, 0, 1)),
+      m_Scale(1, 1, 1), m_InitialScale(1, 1, 1), m_Parent(0), m_Hovered(0), m_Visibility(WINVIS_Hidden),
+      m_PauseGame(false), m_BlackScreen(false), m_Selectable(true), m_PlacementX(WINPLACE_None),
+      m_PlacementY(WINPLACE_None), m_State(WINSTATE_Normal), m_Flags(0), m_Alpha(0), m_FadeMotion(0),
+      m_PositionMotion(0), m_RotationMotion(0), m_ScaleMotion(0), m_LinkSource(0), m_LinkTarget(0), Unknown114(0)
+{
+}
+
+// FUNCTION: 0x10A53BA0
+void cWindow::Tick(float DeltaTime)
+{
+    UpdateMotions(DeltaTime);
+    Update(DeltaTime);
+    TickChildren(DeltaTime);
+}
+
+// FUNCTION: 0x10A53BD0
+cString cWindow::GetExtraStateName(int State)
+{
+    return cString("");
+}
+
+// FUNCTION: 0x10A53E90
+cWindow* cWindow::FindChild(const cString& Name)
+{
+    for (int i = 0; i < m_Children.m_Count; i++)
+    {
+        cWindow* Child = m_Children[i];
+        const cString& ChildName = Child->GetName();
+        if (strcmp(*ChildName, *Name) == 0)
+            return Child;
+    }
+    return 0;
 }
 
 // FUNCTION: 0x10B46D40

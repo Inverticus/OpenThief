@@ -22,6 +22,8 @@ public:
     virtual bool ReadValue(int Version, void* Stream);
     virtual void CopyFrom(const cTriggerParam* Other);
 
+    int GetValue();
+
     UEnum* m_Enum;                      // 0x04
     int m_Value;                        // 0x08, -1 when not set, the number of names for ANY
 };
@@ -29,7 +31,7 @@ public:
 class cTriggerSuperEnumParamFactory : public cTriggerParamFactory
 {
 public:
-    virtual cTriggerParam* Create(int Unknown, const cString& Options);
+    virtual cTriggerParam* Create(cTriggerSystem* System, const cString& Options);
 };
 
 extern int GSuperEnumValue;             // 0x10F3A1F4, the cursor over the values

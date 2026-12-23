@@ -22,6 +22,12 @@ inline bool IsInBowDraw(AGarrett* Garrett)
     return Garrett->bInBowDraw;
 }
 
+// FUNCTION: 0x10B2BB20
+int GSLean::GetState()
+{
+    return PSTATE_Lean;
+}
+
 // FUNCTION: 0x10B3D4F0
 GSLean::GSLean()
 {

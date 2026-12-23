@@ -102,7 +102,7 @@ void State_Flee::NotifyDeactivated()
     m_Brain->ClearLookTarget();
     ReleaseGoal();
     m_Goal = 0;
-    m_Brain->FUN_10bb86b0(0.5f);
+    m_Brain->ClearFacialExpression(0.5f);
 }
 
 // FUNCTION: 0x10BEBC70

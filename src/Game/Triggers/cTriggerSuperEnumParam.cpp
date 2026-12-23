@@ -7,6 +7,12 @@
 
 int GSuperEnumValue;
 
+// FUNCTION: 0x10A8C940
+void cTriggerSuperEnumParam::FirstValue()
+{
+    GSuperEnumValue = 0;
+}
+
 // FUNCTION: 0x10A8C950
 int cTriggerSuperEnumParam::IsRelated(int Relation, cTriggerParam* Other)
 {
@@ -57,7 +63,7 @@ void cTriggerSuperEnumParam::CopyFrom(const cTriggerParam* Other)
 }
 
 // FUNCTION: 0x10A8CC30
-cTriggerParam* cTriggerSuperEnumParamFactory::Create(int Unknown, const cString& Options)
+cTriggerParam* cTriggerSuperEnumParamFactory::Create(cTriggerSystem* System, const cString& Options)
 {
     EnterMemoryScope();
     cTriggerParam* Param = GAME_NEW cTriggerSuperEnumParam(Options);

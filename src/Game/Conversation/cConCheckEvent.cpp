@@ -2,7 +2,8 @@
 #include "Game/Conversation/cConCheckEvent.h"
 #include "Game/Conversation/cConversationStream.h"
 #include "Game/Core/Streams.h"
-#include "Game/Triggers/Class_10F46D9C.h"
+#include "Game/Triggers/ETriggerCondition.h"
+#include "Game/Triggers/cTriggerSystem.h"
 
 // FUNCTION: 0x10AA7B30
 int cConCheckEvent::GetType()
@@ -17,16 +18,16 @@ void cConCheckEvent::LoadData(void* Stream, int Version, int Flags)
     int ScriptVersion = 1;
     if (Version >= 7)
         ReadInt(Stream, &ScriptVersion);
-    m_Script = DAT_10f46d9c->CreateScript();
-    m_Script->LoadData(ScriptVersion, Stream, DAT_10f46d9c);
+    m_Script = GTriggerSystem->CreateScript();
+    m_Script->LoadData(ScriptVersion, Stream, GTriggerSystem);
 }
 
 // FUNCTION: 0x10AA7BA0
 void cConCheckEvent::SaveData(void* Stream, int Version, int Flags)
 {
     WriteString(Stream, m_TargetLabel);
-    WriteInt(Stream, DAT_10f46d9c->GetVersion());
-    m_Script->SaveData(DAT_10f46d9c->GetVersion(), Stream);
+    WriteInt(Stream, GTriggerSystem->GetVersion());
+    m_Script->SaveData(GTriggerSystem->GetVersion(), Stream);
 }
 
 // FUNCTION: 0x10AA7BF0
@@ -44,8 +45,8 @@ int cConCheckEvent::Check()
 {
     if (m_Instance)
     {
-        m_Instance->Virtual3(116, 0);
-        return m_Instance->Virtual10();
+        m_Instance->RunIfMet(CONDITION_Count, 0);
+        return m_Instance->HasStarted();
     }
     return 0;
 }
@@ -72,8 +73,8 @@ int cConCheckEvent::Read(cConversationStream* Stream)
     m_Label = Stream->ReadString();
     m_TargetLabel = Stream->ReadString();
     cString Name = Stream->ReadString();
-    m_Script = DAT_10f46d9c->CreateScript();
+    m_Script = GTriggerSystem->CreateScript();
     m_Script->SetName(Name);
-    m_Script->Read(Stream, DAT_10f46d9c);
+    m_Script->Read(Stream, GTriggerSystem);
     return 1;
 }

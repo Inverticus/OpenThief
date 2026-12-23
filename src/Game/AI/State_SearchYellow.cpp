@@ -57,9 +57,9 @@ int State_SearchYellow::ChooseBehavior()
         m_BehaviorCount = 1;
         UnknownA6 = false;
     }
-    if (m_Brain->FUN_10bb85e0())
+    if (m_Brain->IsInforming())
     {
-        if (m_Brain->FUN_10bb8640() == 2 || m_Brain->FUN_10bb8640() == 3)
+        if (m_Brain->GetInformStage() == 2 || m_Brain->GetInformStage() == 3)
             return STATE_SEARCH_LOOK;
     }
     switch (m_BehaviorCount % 3)

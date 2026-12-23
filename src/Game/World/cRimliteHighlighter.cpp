@@ -2,7 +2,7 @@
 
 #include "Engine/EngineClasses.h"
 #include "Game/Core/cString.h"
-#include "Game/Rendering/Class_10939570.h"
+#include "Game/Rendering/cMaterialLibrary.h"
 #include "Game/Rendering/cSceneObject.h"
 #include "Game/World/ActorExtra.h"
 

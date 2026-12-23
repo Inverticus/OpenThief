@@ -43,3 +43,9 @@ cConRandomEvent::cConRandomEvent() : m_Flags(0), m_LastLabel(-1)
 }
 
 // FUNCTION: 0x10A82E50 ??_GcConRandomEvent@@UAEPAXI@Z
+
+// FUNCTION: 0x10B36120
+cString Class_10A810F0::GetLabel() const
+{
+    return m_Label;
+}

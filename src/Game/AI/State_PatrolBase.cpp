@@ -4,5 +4,5 @@
 // FUNCTION: 0x10BECE80
 bool State_PatrolBase::UnknownVirtual9bb()
 {
-    return !m_Brain->Unknown1EC;
+    return !m_Brain->m_WatchesPlayer;
 }

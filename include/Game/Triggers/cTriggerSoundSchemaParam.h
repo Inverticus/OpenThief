@@ -31,7 +31,7 @@ public:
 class cTriggerSoundSchemaParamFactory : public cTriggerParamFactory
 {
 public:
-    virtual cTriggerParam* Create(int Unknown, const cString& Options);
+    virtual cTriggerParam* Create(cTriggerSystem* System, const cString& Options);
 };
 
 // The names FirstValue collects, and the one that is current.

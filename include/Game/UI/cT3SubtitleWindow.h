@@ -15,6 +15,7 @@ public:
     virtual void LoadConfig(const FString& File, const FString& Section);
     virtual void Update(float DeltaTime);
 
+    void AddLine(const cString& Text, const FColor& Color, bool LowPriority); // low priority: only when no other waits
     void Clear();                       // the shown subtitle and the waiting ones
 
     cObjectArray<cSubtitleLine> m_Lines; // 0x1B8, waiting

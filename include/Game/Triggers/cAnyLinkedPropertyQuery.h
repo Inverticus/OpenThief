@@ -10,7 +10,7 @@ class cAnyLinkedPropertyQuery : public cTriggerQuery
 {
 public:
     virtual int GetMessage() { return CONDITION_AnyLinkedPropertyQuery; }
-    virtual int IsMetBy(int Message, cTriggerParameterTest* Test);
+    virtual int IsMetBy(int Message, cTriggerParameters* Brought);
 };
 
 class cAnyLinkedPropertyQueryFactory : public cTriggerConditionFactory

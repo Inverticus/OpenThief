@@ -73,9 +73,9 @@ void State_Guard::CheckTransitions()
     }
     FUN_10be94c0();
     State* Next = 0;
-    Class_10BFF460* Target = m_Brain->FUN_10bbb410();
+    cAITarget* Target = m_Brain->GetTarget();
     AActor* Ward = m_Ward;
-    if (Target && Ward != Target->FUN_10bff2a0())
+    if (Target && Ward != Target->GetPawn())
     {
         FVector Delta = m_Brain->m_Pawn->GetPawn()->Location - Ward->Location;
         float Range = m_Brain->m_Pawn->GetModels()->GetBehaviorFloat(PROP_GuardCatchupDistance) * 16.0f;

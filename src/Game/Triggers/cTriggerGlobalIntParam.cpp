@@ -3,6 +3,8 @@
 #include "Game/Core/Streams.h"
 #include "Game/Triggers/cTriggerGlobalIntParam.h"
 
+// FUNCTION: 0x10A8D030 ?GetType@cTriggerGlobalIntParam@@UAE?AW4ETriggerParamType@@XZ
+
 // FUNCTION: 0x10A8D0A0
 void cTriggerGlobalIntParam::WriteValue(int Version, void* Stream)
 {
@@ -10,7 +12,7 @@ void cTriggerGlobalIntParam::WriteValue(int Version, void* Stream)
 }
 
 // FUNCTION: 0x10A8D110
-cTriggerParam* cTriggerGlobalIntParamFactory::Create(int Unknown, const cString& Options)
+cTriggerParam* cTriggerGlobalIntParamFactory::Create(cTriggerSystem* System, const cString& Options)
 {
     EnterMemoryScope();
     cTriggerParam* Param = GAME_NEW cTriggerGlobalIntParam;

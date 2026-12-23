@@ -37,7 +37,7 @@ void State_Blinded::NotifyDamaged(FVector* Location, FVector* Direction, int Unk
     State::NotifyDamaged(Location, Direction, Unknown, StimulusType, Damage);
     if (StimulusType != StimulusType_Blind)
     {
-        m_Brain->UnknownAC.FUN_10c17360();
+        m_Brain->m_Visual.FUN_10c17360();
         m_Hurt = true;
         PopState();
     }

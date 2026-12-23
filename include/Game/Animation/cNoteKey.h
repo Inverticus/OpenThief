@@ -15,6 +15,7 @@ public:
     virtual int RefersTo(UObject* Object);
 
     FString* GetNote() { return m_HasNote ? &m_Note : 0; }
+    FString* GetBoneName() { return m_HasBoneName ? &m_BoneName : 0; }
 
     char Unknown04[0x14];
     FString m_BoneName;                 // 0x18, of a footstep: the foot

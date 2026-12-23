@@ -6,11 +6,10 @@
 #include "Game/AI/cAIGlobals.h"
 #include "Game/AI/cAILOD.h"
 #include "Game/AI/cMotionController.h"
+#include "Game/Core/CoreExtra.h"
 #include "Game/Core/FArchive.h"
 #include "Game/Core/Memory.h"
 #include "Game/Physics/cPhysicsWorld.h"
-
-const DWORD RF_Destroyed = 0x800000;
 
 // FUNCTION: 0x10BCE7B0
 void DeathState::Serialize(FArchive& Ar)
@@ -50,7 +49,7 @@ void DeathState::SuspendAI()
 void DeathState::ResumeAI()
 {
     if (CanSuspendAI())
-        m_Brain->m_Pawn->FUN_10ba9fe0(AILOD_Running);
+        m_Brain->m_Pawn->SetLODLevel(AILOD_Running);
 }
 
 // FUNCTION: 0x10BCE8B0

@@ -25,6 +25,9 @@ public:
     virtual void FUN_10a5a760();                // slot 113
     virtual void FUN_10a5a920();
 
+    void SetSkin(int State, int Skin);  // in m_Skins
+    void ApplySkin(int State);          // puts it on the actor
+
     cIntArray m_Skins;                  // 0x154, by state
     char Unknown160[0x44];              // 0x160
     bool m_Activated;                   // 0x1A4

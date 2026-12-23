@@ -2,7 +2,11 @@
 #define GAME_RENDERING_CSWOOSH_H
 
 #include "Game/Core/cArray.h"
+#include "Game/Rendering/cOverriddenMaterial.h"
 #include "Game/Rendering/cSceneObject.h"
+
+class cVertexBuffer;
+class IDirect3DIndexBuffer8;
 
 // Where a bone was at some moment, relative to the swoosh.
 struct cSwooshPoint
@@ -22,8 +26,7 @@ public:
 
     DWORD m_Color;                      // 0x00
     FString m_TextureName;              // 0x04
-    cMaterial* m_Material;              // 0x10
-    int Unknown14;                      // 0x14
+    cOverriddenMaterial m_Material;          // 0x10
     int m_MaxPoints;                    // 0x18, that each bone leaves
     float m_FadeTime;                   // 0x1C, seconds until a point is gone
     bool Unknown20;                     // 0x20
@@ -60,6 +63,14 @@ public:
     virtual void Release();             // frees the vertices
     virtual void Build();
     virtual void Draw();
+
+    bool m_Built;                       // 0x04
+    int m_PointCount;                   // 0x08, of each of the two bones
+    SwooshPointTracker* m_A;            // 0x0C
+    SwooshPointTracker* m_B;            // 0x10
+    cSwooshParameters* m_Parameters;    // 0x14
+    cVertexBuffer* m_Vertices;          // 0x18
+    IDirect3DIndexBuffer8* m_Indices;   // 0x1C
 };
 
 SwooshGeometryTriStrip* CreateSwooshGeometryTriStrip();
@@ -91,23 +102,23 @@ public:
     virtual void BuildGeometry();
     virtual void ReleaseGeometry();
 
-    virtual void Update(int A);
-    virtual void Virtual1(int A);
+    virtual void Update(float DeltaTime);
+    virtual void PrepareToDraw(float DeltaTime);
     virtual FVector GetCenter();
     virtual float GetRadius();
     virtual int GetPartCount();
     virtual cMaterial** GetMaterial(int Part);
     virtual void SetTransform();
     virtual void DrawPart(int A, int Part);
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
+    virtual void SetMaterial(int Part, cMaterial* Material);
+    virtual void Virtual11(int Part, int Value);
+    virtual void DrawParts();
     virtual void DrawInColor(float R, float G, float B, int D, bool Wireframe);
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual bool Virtual16();
+    virtual void DrawShadowVolume(int Unknown);
+    virtual void Virtual15(int Unknown);
+    virtual bool IsOpaque();
     virtual bool IsDrawnInPass(int Pass, int B);
-    virtual void Virtual20();
+    virtual int GetMemoryUsage();
     virtual FVector GetBoundsMin();
     virtual FVector GetBoundsMax();
     virtual void UpdateBounds();

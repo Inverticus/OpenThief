@@ -1,4 +1,5 @@
 #include "T3Player/T3PlayerClasses.h"
+#include "Game/AI/AIEnums.h"
 #include "Game/Audio/cGameSounds.h"
 #include "Game/Core/cGameSystems.h"
 #include "Game/Player/GSArmsThrowAndDrop.h"
@@ -65,7 +66,7 @@ void GSArmsThrowAndDrop::OnEnter(AGarrett* Garrett)
             Right = BodyAnim == ANIM_Wall_Flatten_Left;
     }
     else
-        Right = Garrett->WeaponStanceTypeHolding == STANCE_Bow;
+        Right = Garrett->WeaponStanceTypeHolding == eWS_BOW;
 
     if (Drop)
     {

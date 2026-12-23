@@ -18,11 +18,11 @@ cTriggerScriptLoader* GetTriggerScriptLoader()
 }
 
 // FUNCTION: 0x10A7EC70
-void cTriggerScriptLoader::RecordScript(Class_10F46D9C* Manager, cString* Name, void* B)
+void cTriggerScriptLoader::RecordScript(cTriggerSystem* Manager, cString* Name, void* B)
 {
     if (DAT_10ffc854)
     {
-        cTriggerScript* Script = Manager->Virtual18(Name);
+        cTriggerScript* Script = Manager->FindScript(Name);
         if (Script)
         {
             int Type = FUN_10a2ed30(B);

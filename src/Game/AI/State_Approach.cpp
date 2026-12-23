@@ -56,9 +56,9 @@ void State_Approach::CheckTransitions()
     }
     FUN_10be9300();
     State* Next = 0;
-    Class_10BFF460* Target = m_Brain->FUN_10bbb410();
+    cAITarget* Target = m_Brain->GetTarget();
     AActor* Actor = m_Target;
-    if (Target && Actor != Target->FUN_10bff2a0())
+    if (Target && Actor != Target->GetPawn())
         Next = ChooseAlertState(false, false, true);
     if (!Next)
     {

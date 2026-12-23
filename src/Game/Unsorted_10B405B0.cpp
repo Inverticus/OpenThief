@@ -35,15 +35,6 @@ public:
     Class_10E7F930* Construct();
 };
 
-// FUNCTION: 0x10B405B0 ?Construct@Class_10E7F770@@QAEPAV1@XZ
-Class_10E7F770* Class_10E7F770::Construct()
-{
-    this->Class_10E67BD8::Class_10E67BD8();
-    vtable = DAT_10e7f770;
-    Unknown118 = DAT_10e7edb8;
-    return this;
-}
-
 // FUNCTION: 0x10B405D0 ?Construct@Class_10E7F930@@QAEPAV1@XZ
 Class_10E7F930* Class_10E7F930::Construct()
 {

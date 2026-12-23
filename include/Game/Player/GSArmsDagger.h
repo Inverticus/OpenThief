@@ -14,7 +14,7 @@ public:
     virtual int OnAnimEnd(AGarrett* Garrett, int Anim);
     virtual int CheckInput(AGarrett* Garrett);
 
-    unsigned char m_WeaponStance;       // 0x10, an EWeaponStance: of the weapon in hand
+    unsigned char m_WeaponStance;       // 0x10, an eWeaponStance: of the weapon in hand
     char Unknown11[3];
     int Unknown14;                      // 0x14
 };

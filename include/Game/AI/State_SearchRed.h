@@ -28,7 +28,7 @@ public:
     virtual float GetGridFillCosine();
     virtual float GetLookDuration();
 
-    bool IsUrgent(Class_10BFF460* Evidence); // it is, or was up to ten seconds ago, worth running to
+    bool IsUrgent(cEvidence* Evidence); // it is, or was up to ten seconds ago, worth running to
 };
 
 #endif // GAME_AI_STATE_SEARCHRED_H

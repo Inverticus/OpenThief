@@ -13,6 +13,7 @@ class cVectorArray : public cArray<FVector>
 {
 public:
     void SetCount(int Count);
+    int Append(const FVector& Item);    // returns its index
 };
 
 // The way from one polygon of the navigation mesh into its neighbour.
@@ -47,6 +48,7 @@ public:
     FVector GetNormal();                // up when the polygon is level
     bool AddEdge(cNavEdge* Edge);
     cArray<FVector>& GetVertices();
+    cPtrArray<cNavEdge>& GetEdges();
     unsigned char GetFlags();
 
     float Unknown04;                    // 0x04

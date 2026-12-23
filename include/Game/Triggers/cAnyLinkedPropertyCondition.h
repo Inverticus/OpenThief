@@ -9,7 +9,7 @@
 class cAnyLinkedPropertyCondition : public cMessageCondition
 {
 public:
-    cAnyLinkedPropertyCondition() : cMessageCondition(CONDITION_AnyLinkedPropertyIs) {}
+    cAnyLinkedPropertyCondition() : cMessageCondition(CONDITION_AnyLinkedProperty) {}
     virtual void HandleEvent(int Message, UObject* Sender, cMessageKey* Key, void* Data);
     virtual void StartListening();
 };

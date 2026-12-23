@@ -2,6 +2,19 @@
 
 extern cSchemaMetaFile* GSchemaMetaFile;
 
+// FUNCTION: 0x10C64AA0
+void cSchemaMetaFile::SplitId(unsigned int Id, unsigned int* File, unsigned int* Offset)
+{
+    *File = Id >> 29;
+    *Offset = Id & 0x1fffffff;
+}
+
+// FUNCTION: 0x10C64AC0
+Class_10D581A0* cSchemaMetaFile::GetFile(int Index)
+{
+    return &m_Files[Index];
+}
+
 // FUNCTION: 0x10C64CE0
 void cSchemaMetaFile::GetReadRange(unsigned int Id, unsigned int* File, int* Offset, int* Size)
 {
@@ -74,17 +87,17 @@ cSchemaMetaFile* GetSchemaMetaFile()
 }
 
 // FUNCTION: 0x10C662F0
-bool cSchemaMetaFile::TryCreate(int A, int Id, SoundSchema** Out)
+bool cSchemaMetaFile::TryCreate(int Unknown, int Id, SoundSchema** Out)
 {
     unsigned int File = (unsigned int)Id >> 29;
-    if (m_Files[File].FUN_10d57ac0(A))
+    if (m_Files[File].FUN_10d57ac0(Unknown))
     {
         EnterMemoryScope();
         *Out = GAME_NEW SoundSchema;
         LeaveMemoryScope();
         (*Out)->SetId(Id);
         FUN_10c65bf0(Id, *Out);
-        m_Files[File].FUN_10d580e0(A);
+        m_Files[File].FUN_10d580e0(Unknown);
         return true;
     }
     return false;

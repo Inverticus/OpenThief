@@ -32,3 +32,9 @@ void cSchemaText::SetText(const cString& Text)
 {
     m_Text = Text;
 }
+
+// FUNCTION: 0x10B34B10
+cString cSchemaText::CopySchemaName() const
+{
+    return m_SchemaName;
+}

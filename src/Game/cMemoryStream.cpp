@@ -1,5 +1,6 @@
 // Game/cMemoryStream.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+
 #include "Game/Class_10C64AA0.h"
 #include "Game/Class_10E4E098.h"
 
@@ -25,11 +26,4 @@ cMemoryStream* cMemoryStream::Init(int A, int B)
     m_Position = 0;
     Unknown14 = Unknown1C = 1;
     return this;
-}
-
-// FUNCTION: 0x10C64AA0 ?Split@Class_10C64AA0@@QAEXIPAI0@Z
-void Class_10C64AA0::Split(unsigned Value, unsigned* Hi, unsigned* Lo)
-{
-    *Hi = Value >> 29;
-    *Lo = Value & 0x1fffffff;
 }

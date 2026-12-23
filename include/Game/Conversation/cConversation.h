@@ -18,6 +18,12 @@ class cFlagElementGroup;
 class cConversation
 {
 public:
+    enum EFlag
+    {
+        FLAG_PlaysOnce = 0x2,
+        FLAG_AnyName = 0x80             // MatchesName is true for every name
+    };
+
     cConversation(cConversationManager* Manager);
     virtual ~cConversation();
     UNKNOWN_VIRTUALS(1, 1);
@@ -26,7 +32,7 @@ public:
     UNKNOWN_VIRTUALS(4, 1);
     // Whether it may start now: not paused, not used up, and its condition holds.
     virtual int CanStart(int SkipOwnerCheck);
-    virtual int MayPlayAgain();         // not when it plays once and has played
+    virtual int MayPlayAgain();
     // Whether Name is one of its names or in one of the name lists it holds keys of.
     virtual bool MatchesName(const cString& Name);
     virtual int HasPlayed();
@@ -78,7 +84,7 @@ public:
     cString m_Subject;                  // 0x34
     cString m_OwnerName;                // 0x38
     cString Unknown3C;                  // 0x3C
-    int m_Flags;                        // 0x40
+    int m_Flags;                        // 0x40, of EFlag
     int Unknown44;                      // 0x44
     int Unknown48;                      // 0x48
     bool Unknown4C;                     // 0x4C

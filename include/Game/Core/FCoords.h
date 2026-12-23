@@ -19,6 +19,9 @@ public:
     void Rotate(const FRotator& Rotation);
     FCoords& Unrotate(const FRotator& Rotation); // undoes roll, pitch, then yaw
     FVector Transform(const FVector& Vector) const; // from these axes; the origin does not count
+    FRotator OrthoRotation() const;                 // of the axes
+    FCoords& operator*=(const FCoords& TransformCoords); // takes them as seen from TransformCoords
+    FCoords operator*(const FCoords& TransformCoords) const { return FCoords(*this) *= TransformCoords; }
 
     FVector Origin;
     FVector XAxis;                      // 0x0C

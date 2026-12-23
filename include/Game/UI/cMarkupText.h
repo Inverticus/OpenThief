@@ -19,6 +19,10 @@ struct cTimedText
 class cMarkupText
 {
 public:
+    int GetPageCount();
+    cString GetPageText(int Page);
+    void SetAlpha(unsigned char Alpha);
+    unsigned char GetAlpha() const { return m_Alpha; }
     void SetStruckOut(bool StruckOut);
     void SetItalic(bool Italic);
     void SetUnderlined(bool Underlined);
@@ -29,7 +33,9 @@ public:
 private:
     cColor ParseColor(const cString& Tag);  // of "r,g,b"
 
-    char Unknown00[0x54];
+    char Unknown00[0x30];
+    cString* m_PageTexts;               // 0x30, one for each page
+    char Unknown34[0x20];
     bool m_Underlined;                  // 0x54
     bool m_Italic;                      // 0x55
     bool m_Bold;                        // 0x56
@@ -37,13 +43,16 @@ private:
     char Unknown58[8];
     cArray<cTimedText> m_TimedTexts;    // 0x60
     int m_CurrentTimedText;             // 0x6C, or -1
-    char Unknown70[8];
+    unsigned char m_Alpha;              // 0x70, of the text and its shadow
+    char Unknown71[7];
     FColor m_Color;                     // 0x78, of text without a color tag
 };
 
 // Cuts Text off behind its first tag and returns what was cut. Without a tag: "", and Text stays.
 cString TakeThroughTag(cString* Text);
 
+// The text defined under Tag, which may also be a whole <string=...>. False when there is none.
+bool GetDefinedString(const cString& Tag, cString& Text);
 // Stores the text up to </stringdef> under the name in Tag, for <string>.
 void DefineString(cString* Tag, cString* Text);
 

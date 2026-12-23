@@ -1,8 +1,10 @@
 #include "Game/Player/GSArmsSheath.h"
 
+#include "Game/AI/AIEnums.h"
 #include "Game/Core/Class_10E6BEA8.h"
 #include "Game/Core/cEngineSystems.h"
 #include "Game/Player/cPlayerAnimator.h"
+#include "Game/Player/cPlayerAnimTable.h"
 #include "Game/World/cRigidAttachmentManager.h"
 #include "T3Player/T3PlayerClasses.h"
 
@@ -20,7 +22,7 @@ int GSArmsSheath::GetState()
 // FUNCTION: 0x10B4CA50
 void GSArmsSheath::OnExit(AGarrett* Garrett)
 {
-    Garrett->WeaponStanceTypeHolding = STANCE_None;
+    Garrett->WeaponStanceTypeHolding = eWS_NONE;
     if (Garrett->WeaponHolding)
     {
         GEngineSystems->m_RigidAttachments->Virtual6(Garrett->WeaponHolding);
@@ -40,7 +42,7 @@ int GSArmsSheath::OnAnimEnd(AGarrett* Garrett, int Anim)
 {
     if (Anim == ANIM_BowFire)
         return GetState();
-    GetAnimator()->FUN_10b398b0(0);
+    GetAnimator()->FUN_10b398b0(BONE_Root);
     Unknown10 = 1;
     return PSTATE_ArmsNone;
 }
