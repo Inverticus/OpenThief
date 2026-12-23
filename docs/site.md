@@ -23,7 +23,7 @@ yarn typecheck      # the config and the scripts
   sidebar, in `site/.vitepress/config.ts`.
 - Write ordinary relative links, the kind that work on GitHub. Links that
   leave `docs/` (to `../CONTRIBUTING.md`, `../tools/sdk.py`, a folder) are
-  turned into links to the file on GitHub's `main` branch by
+  turned into links to the file on GitHub's `master` branch by
   `site/.vitepress/repo-links.ts`. A link to a page in `docs/` that does not
   exist fails the build; a link to a repository path that does not exist is
   printed as a warning.
@@ -54,7 +54,7 @@ comment of a member added after version 1; the page shows it.
 ## Publishing
 
 `.github/workflows/docs.yml` builds the site for every pull request that
-touches `docs/`, `site/`, `sdk/include/` or `modindex/`. A push to `main`
+touches `docs/`, `site/`, `sdk/include/` or `modindex/`. A push to `master`
 also deploys it to GitHub Pages, and so does starting the workflow by hand.
 
 Before the upload it writes the [mod index](modding/publishing.md) into the
@@ -66,5 +66,5 @@ launcher finds it at
 
 In the repository's **Settings > Pages**, under **Build and deployment**,
 set **Source** to **GitHub Actions**. The next run of the docs workflow on
-`main` publishes the site. Nothing else is needed: the workflow creates the
+`master` publishes the site. Nothing else is needed: the workflow creates the
 `github-pages` environment on its first deploy.
