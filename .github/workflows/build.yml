@@ -30,7 +30,7 @@ jobs:
 
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: "3.14"
 
       # Fails when src/, splits.txt or symbols.txt changed without the report.
       - name: Check the committed report is current
