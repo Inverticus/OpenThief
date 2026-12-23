@@ -90,7 +90,7 @@ global that is not yours alone, `clean find` it (address or placeholder name).
   placeholder: `FUN_10b3e620` for a function, `Unknown1C` for a field,
   `Class_10E7E538` for a class. A wrong name is worse than none.
 - A plan file: `{"0x10B3E820": ["cLockPickController::StopSound", "stops one of
-  the four sound handles, or all at index 4"], "Class_10A174E0": ["cStats",
+  the four sound handles, or all at index 4"], "Class_10A174E0": ["cGlobalDataManager",
   "GetStats() returns it; slot 0 reads a statistic by name"]}`. Addresses for
   functions and globals, placeholder names for classes. Add `"folded"` as a
   third item when the linker folded two identical functions into that address
@@ -117,7 +117,9 @@ global that is not yours alone, `clean find` it (address or placeholder name).
   `if (m_Sound.IsValid())`. The same goes for a named object against a
   temporary.
 - Write a floating point constant in place, or in a small inline helper: a
-  `const float` becomes a variable of its own.
+  `const float` becomes a variable of its own. When the game keeps a second copy
+  of a number near a class's vtable, that is what its source had: declare it at
+  the top of the .cpp file, with a name.
 - `0.0f == X` and `X == 0.0f` differ. So does the order of a sum's terms.
 - Passing an object by value, a smart pointer's assignment and a destructor
   leave exception tables: write the class, not its expansion.

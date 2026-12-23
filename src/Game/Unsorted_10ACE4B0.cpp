@@ -6,11 +6,6 @@
 #include "Game/Class_10E701C8.h"
 #include "Game/Class_10E70204.h"
 
-// FUNCTION: 0x10ACE5D0 ??0Class_10E70204@@QAE@XZ
-Class_10E70204::Class_10E70204()
-{
-}
-
 // FUNCTION: 0x10ACEE50 ?FUN_10acee50@Class_10ACEE50@@QAEXXZ
 void Class_10ACEE50::FUN_10acee50()
 {

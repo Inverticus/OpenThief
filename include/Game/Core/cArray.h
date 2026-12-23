@@ -1,0 +1,71 @@
+#ifndef GAME_CORE_CARRAY_H
+#define GAME_CORE_CARRAY_H
+
+#include "Game/Core/Memory.h"
+
+// A growable array of small structures, which it neither constructs nor destroys.
+template <class T> class cArray
+{
+public:
+    cArray() : m_Count(0), m_AllocatedBytes(0), m_Items(0) {}
+    ~cArray()
+    {
+        SetCount(0);
+        if (m_AllocatedBytes)
+        {
+            GetAllocator()->Free(m_Items);
+            m_Items = 0;
+            m_AllocatedBytes = 0;
+        }
+    }
+
+    // Room for exactly Count items the first time, for whole blocks of 16 after that.
+    void SetCount(int Count)
+    {
+        int Capacity = !m_Items ? 0 : m_AllocatedBytes / sizeof(T);
+        GetAllocator()->EnterScope(0, 0);
+        if (Count > Capacity)
+        {
+            int NewCapacity = Count;
+            if (Capacity)
+                NewCapacity = (Count & ~15) + 16;
+            m_Items = (T*)GetAllocator()->Reallocate(m_Items, NewCapacity * sizeof(T), 0, 0, 0, 0);
+            m_AllocatedBytes = NewCapacity * sizeof(T);
+        }
+        else if (Count <= Capacity - 16)
+        {
+            if (Count == 0)
+            {
+                GetAllocator()->Free(m_Items);
+                m_Items = 0;
+                m_AllocatedBytes = 0;
+            }
+            else
+            {
+                int NewCapacity = (Count & ~15) + 16;
+                m_Items = (T*)GetAllocator()->Reallocate(m_Items, NewCapacity * sizeof(T), 0, 0, 0, 0);
+                m_AllocatedBytes = NewCapacity * sizeof(T);
+            }
+        }
+        GetAllocator()->LeaveScope();
+        m_Count = Count;
+    }
+
+    T& operator[](int Index) { return m_Items[Index]; }
+
+    // Writes the count and the items, and reads them back.
+    void Serialize(class FArchive& Ar);
+
+    void Swap(int A, int B)
+    {
+        T Item = m_Items[A];
+        m_Items[A] = m_Items[B];
+        m_Items[B] = Item;
+    }
+
+    int m_Count;                        // 0x00
+    int m_AllocatedBytes;               // 0x04
+    T* m_Items;                         // 0x08
+};
+
+#endif // GAME_CORE_CARRAY_H

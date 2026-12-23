@@ -1,5 +1,6 @@
 // Game/Unsorted_109E4350.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+
 #include "Core/Core.h"
 #include "Game/Class_1091E3E0.h"
 #include "Game/Class_1091E3F0.h"
@@ -20,19 +21,6 @@ public:
 };
 
 extern "C" void __stdcall FUN_10d67f9a(Class_10963C40* Out, void* A, void* B);
-
-// FUNCTION: 0x109E4350 ?FUN_109e4350@Class_109E4350@@QAE?AVFVector@@PBV2@M@Z
-FVector Class_109E4350::FUN_109e4350(const FVector* In, float Param)
-{
-    if (Param == -1.0f)
-        Param = Unknown1E0;
-    FVector Result;
-    Result.X = 0;
-    Result.Y = Param * In->X * 0.5f;
-    float Ratio = Unknown0CC / Unknown0D0;
-    Result.Z = (Param * In->Y) / (Ratio + Ratio);
-    return Result;
-}
 
 // FUNCTION: 0x109E4430 ?FUN_109e4430@Class_109E4430@@QAE?AVClass_10963C40@@XZ
 Class_10963C40 Class_109E4430::FUN_109e4430()

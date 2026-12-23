@@ -1,5 +1,6 @@
 // Game/Unsorted_10B9EEB0.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+
 #include "Game/Class_10B9EEB0.h"
 #include "Game/Class_10BA1660.h"
 #include "Game/Class_10C7D570.h"
@@ -29,15 +30,6 @@ int IsBitClear(int Bit)
     if ((DAT_10f05c70 & (1 << Bit)) == 0)
         return 1;
     return 0;
-}
-
-// FUNCTION: 0x10B9FA20 ?Add@cIntArray@@QAEHPAH@Z
-int cIntArray::Add(int* Item)
-{
-    int Index = Unknown00;
-    SetCount(Index + 1);
-    Unknown08[Index] = *Item;
-    return Index;
 }
 
 // FUNCTION: 0x10BA01F0 ?Construct@Class_10E8C00C@@QAEPAV1@H@Z

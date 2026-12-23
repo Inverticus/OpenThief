@@ -50,13 +50,6 @@ void Class_10E6F388::FUN_10aba190()
     Field00 = (void*)DAT_10e6f388;
 }
 
-// FUNCTION: 0x10ABB8F0 ?FUN_10abb8f0@cHighlightMgr@@QAEXXZ
-void cHighlightMgr::FUN_10abb8f0()
-{
-    Field00 = (void*)DAT_10e6f47c;
-    FUN_10abb760();
-}
-
 // FUNCTION: 0x10ABC120 ?FUN_10abc120@@YAPAXXZ
 void* FUN_10abc120()
 {
@@ -69,43 +62,8 @@ void FUN_10abc130(void* p)
     DAT_10f3a3e4 = p;
 }
 
-// FUNCTION: 0x10AC1490 ?FUN_10ac1490@cT3Camera@@QAEPAXXZ
-void* cT3Camera::FUN_10ac1490()
-{
-    return Unknown600;
-}
-
-// FUNCTION: 0x10AC14F0 ?FUN_10ac14f0@Class_10AC14F0@@QAEXHHH_N@Z
-void Class_10AC14F0::FUN_10ac14f0(int A, int B, int C, bool D)
-{
-    Unknown608 = A;
-    Unknown60C = B;
-    Unknown610 = C;
-    Unknown614 = D;
-    Unknown615 = true;
-    Unknown604 = Unknown44;
-}
-
 // FUNCTION: 0x10AC1830 ?FUN_10ac1830@Class_10AC1830@@QAE?AUStruct_10AC1830@@XZ
 Struct_10AC1830 Class_10AC1830::FUN_10ac1830()
 {
     return UnknownE0;
-}
-
-// FUNCTION: 0x10AC2600 ?FUN_10ac2600@Class_10AC2600@@QAEEXZ
-unsigned char Class_10AC2600::FUN_10ac2600()
-{
-    return Field14;
-}
-
-// FUNCTION: 0x10AC3BF0 ?FUN_10ac3bf0@Class_10AC3BF0@@QAEEXZ
-unsigned char Class_10AC3BF0::FUN_10ac3bf0()
-{
-    return Field40;
-}
-
-// FUNCTION: 0x10AC44B0 ?FUN_10ac44b0@@YAXXZ
-void FUN_10ac44b0()
-{
-    FUN_10ac2fb0();
 }

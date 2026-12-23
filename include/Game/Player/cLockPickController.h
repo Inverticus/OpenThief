@@ -2,28 +2,15 @@
 #define GAME_PLAYER_CLOCKPICKCONTROLLER_H
 
 #include "Core/Core.h"
+#include "Game/Audio/cSoundHandle.h"
 #include "Game/Core/cRefPtr.h"
-#include "Game/Player/cPlayerModeController.h"
+#include "Game/Player/GState.h"
 
 class AGarrett;
 
-class cSoundVoice
-{
-public:
-    UNKNOWN_VIRTUALS(0, 10);
-    virtual void Stop();
-};
-
-class cSoundHandle : public cRefCounted
-{
-public:
-    char Unknown04[4];
-    cSoundVoice* m_Voice;
-};
-
 // Picking a lock: the stick moves the picks around the lock, and a tumbler sets once they have been
 // held on its sweet spot long enough.
-class cLockPickController : public cPlayerModeController
+class cLockPickController : public GState
 {
 public:
     enum EPickState { PICK_Idle = 0, PICK_Turning = 2, PICK_Probing = 3 };
@@ -33,6 +20,7 @@ public:
 
     void Reset();
     void ResetIfPending();
+    virtual void Serialize(FArchive& Ar, AGarrett* Garrett); // empty
 
 protected:
     void PlayTurnMotion(AGarrett* Garrett);
@@ -51,6 +39,7 @@ protected:
     void UpdateTurning(AGarrett* Garrett);
 
 private:
+    char Unknown10[0xC];
     FVector m_SweetSpot;                // 0x1C
     FVector m_PickPosition;             // 0x28
     char Unknown34[4];

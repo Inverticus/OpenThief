@@ -28,14 +28,6 @@ public:
     GSLean* FUN_10b3d4f0();
 };
 
-// FUNCTION: 0x10B3D4F0 ?FUN_10b3d4f0@GSLean@@QAEPAV1@XZ
-GSLean* GSLean::FUN_10b3d4f0()
-{
-    FUN_10b3acb0();
-    Unknown00 = DAT_10e7ec88;
-    return this;
-}
-
 // FUNCTION: 0x10B3E160 ?FUN_10b3e160@Class_10E7E538@@UAEXH@Z
 void Class_10E7E538::FUN_10b3e160(int p1)
 {

@@ -1,5 +1,6 @@
 // Game/Unsorted_10BA90A0.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+
 #include <math.h>
 #include "Game/Struct_10BA91E0.h"
 #include "Game/cIntArray.h"
@@ -33,16 +34,6 @@ int FUN_10ba90a0()
     if (!DAT_10ff6684)
         DAT_10ff6684 = new((int)DAT_10ff6684, 0, 0, 0, 0) Class_10E8D65C;
     return (int)DAT_10ff6684;
-}
-
-// FUNCTION: 0x10BA91A0 ?PushFront@cIntArray@@QAEXPBH@Z
-void cIntArray::PushFront(const int* Item)
-{
-    SetCount(Unknown00 + 1);
-    int Count = Unknown00 - 1;
-    if (Count)
-        memmove(Unknown08 + 1, Unknown08, Count * sizeof(int));
-    Unknown08[0] = *Item;
 }
 
 // FUNCTION: 0x10BA91E0 ?Distance@@YAMPBUStruct_10BA91E0@@0@Z

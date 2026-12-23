@@ -1,5 +1,6 @@
 // Game/Unsorted_109E5340.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+
 #include "Core/VTable.h"
 #include "Core/Core.h"
 #include "Game/Class_109E53B0.h"
@@ -97,60 +98,6 @@ struct Struct_109E5340
     char Unknown04[4];
     Class_109E5340_Param** Data;
 };
-
-// FUNCTION: 0x109E5340 ?FUN_109e5340@Class_109E5340@@QAEXPAVClass_109E5340_Param@@H@Z
-void Class_109E5340::FUN_109e5340(Class_109E5340_Param* Param, int Arg2)
-{
-    if (Param && Param->Virtual54())
-    {
-        Param->Virtual36();
-        Struct_109E5340* List = Param->Virtual43();
-        if (Param->Virtual54())
-        {
-            for (int i = 0; i < List->Count; i++)
-                FUN_109e5340(List->Data[i], Arg2);
-        }
-    }
-}
-
-// FUNCTION: 0x109E53B0 ?FUN_109e53b0@Class_109E53B0@@QAEHH@Z
-int Class_109E53B0::FUN_109e53b0(int A)
-{
-    if (Unknown98)
-    {
-        Class_10E50848 Callback;
-        return Unknown98->Unknown30.Virtual0(A, &Callback);
-    }
-    return 0;
-}
-
-// FUNCTION: 0x109E55C0 ?VisitParam@Class_10E5B7C8@@QAEXPAVClass_109E55C0_Param@@@Z
-void Class_10E5B7C8::VisitParam(Class_109E55C0_Param* Param)
-{
-    Param->Virtual57();
-    if (Param->Virtual54())
-    {
-        Struct_109E55C0* List = Param->Virtual43();
-        for (int i = 0; i < List->Count; i++)
-        {
-            Class_109E55C0_Param* Child = List->Data[i];
-            if (Child)
-                VisitParam(Child);
-        }
-    }
-}
-
-// FUNCTION: 0x109E5620 ?FUN_109e5620@Class_109E5620@@QAEXH_N@Z
-void Class_109E5620::FUN_109e5620(int A, bool B)
-{
-    if (!Unknown208 || B)
-    {
-        Class_10A4B960* Obj;
-        FUN_10a4b960(&Obj, A);
-        if (Obj)
-            Obj->Virtual2();
-    }
-}
 
 // FUNCTION: 0x109E5700 ?Clear@Class_109E5700@@QAEXXZ
 void Class_109E5700::Clear()

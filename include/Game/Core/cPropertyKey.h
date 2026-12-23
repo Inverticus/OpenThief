@@ -1,0 +1,44 @@
+#ifndef GAME_CORE_CPROPERTYKEY_H
+#define GAME_CORE_CPROPERTYKEY_H
+
+#include "Game/Core/cMessageRouter.h"
+
+// The key of MSG_PropertyChanged: the gamesys property that changed.
+class cPropertyKey : public cMessageKey
+{
+public:
+    cPropertyKey(int Property) : m_Property(Property) {}
+
+    virtual cMessageKey* Clone();
+    virtual int IsEqual(cMessageKey* Other);
+    virtual int RefersTo(UObject* Object);
+
+    int m_Property;                     // 0x04
+};
+
+// The key of MSG_LinkAdded and MSG_LinkRemoved: the type of the link.
+class cLinkKey : public cMessageKey
+{
+public:
+    cLinkKey();                         // any link
+    cLinkKey(int LinkType) : m_LinkType(LinkType) {}
+
+    virtual cMessageKey* Clone();
+    virtual int IsEqual(cMessageKey* Other);
+    virtual int RefersTo(UObject* Object);
+
+    int m_LinkType;                     // 0x04
+};
+
+// The key of MSG_Frobbed: who frobbed.
+class cFrobKey : public cMessageKey
+{
+public:
+    virtual cMessageKey* Clone();
+    virtual int IsEqual(cMessageKey* Other);
+    virtual int RefersTo(UObject* Object);
+
+    UObject* m_Frobber;                 // 0x04
+};
+
+#endif // GAME_CORE_CPROPERTYKEY_H

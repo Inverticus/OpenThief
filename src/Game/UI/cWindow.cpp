@@ -1,0 +1,330 @@
+#include "Game/UI/cWindow.h"
+
+
+
+// FUNCTION: 0x109E3650
+void cWindow::SetInitialPosition(const FVector& Position)
+{
+    m_InitialPosition = Position;
+}
+
+// FUNCTION: 0x109E3670
+void cWindow::ResetPosition()
+{
+    m_Position = m_InitialPosition;
+}
+
+// FUNCTION: 0x109E3690
+void cWindow::SetUnknown04(const FVector& Value)
+{
+    Unknown04 = Value;
+}
+
+// FUNCTION: 0x109E36B0
+void cWindow::SetScale(const FVector& Scale)
+{
+    m_Scale = Scale;
+}
+
+// FUNCTION: 0x109E36D0
+void cWindow::ResetScale()
+{
+    m_Scale = m_InitialScale;
+}
+
+// FUNCTION: 0x109E36F0
+void cWindow::SetPlacement(int X, int Y)
+{
+    m_PlacementX = X;
+    m_PlacementY = Y;
+}
+
+// FUNCTION: 0x109E3710
+void cWindow::GetPlacement(int* X, int* Y)
+{
+    *X = m_PlacementX;
+    *Y = m_PlacementY;
+}
+
+// FUNCTION: 0x109E3730
+FVector cWindow::GetContentPosition()
+{
+    return GetPlacedPosition();
+}
+
+// FUNCTION: 0x109E3750
+cString* cWindow::GetInputLayerName()
+{
+    return &m_InputLayerName;
+}
+
+// FUNCTION: 0x109E3760
+cString* cWindow::GetInputBaseModeName()
+{
+    return &m_InputBaseModeName;
+}
+
+// FUNCTION: 0x109E3770
+void cWindow::SetSize(const FVector& Size)
+{
+    m_Size = Size;
+}
+
+// FUNCTION: 0x109E3790
+void cWindow::ResetSize()
+{
+    m_Size = m_InitialSize;
+}
+
+// FUNCTION: 0x109E37B0
+bool cWindow::IsActive()
+{
+    return m_Visibility == WINVIS_Active;
+}
+
+// FUNCTION: 0x109E37C0
+bool cWindow::IsVisible()
+{
+    return m_Visibility != WINVIS_Hidden;
+}
+
+// FUNCTION: 0x109E37D0
+bool cWindow::GetPauseGame()
+{
+    return m_PauseGame;
+}
+
+// FUNCTION: 0x109E37E0
+void cWindow::SetPauseGame(bool PauseGame)
+{
+    m_PauseGame = PauseGame;
+}
+
+// FUNCTION: 0x109E37F0
+bool cWindow::GetBlackScreen()
+{
+    return m_BlackScreen;
+}
+
+// FUNCTION: 0x109E3800
+void cWindow::SetBlackScreen(bool BlackScreen)
+{
+    m_BlackScreen = BlackScreen;
+}
+
+// FUNCTION: 0x109E3810
+bool cWindow::ListensForMouseClicks()
+{
+    return HasFlag(WINFLAG_ListenForMouseClicks);
+}
+
+// FUNCTION: 0x109E3820
+bool cWindow::HasFlag(DWORD Flag)
+{
+    return (m_Flags & Flag) != 0;
+}
+
+// FUNCTION: 0x109E3840
+void cWindow::SetFlag(DWORD Flag)
+{
+    m_Flags |= Flag;
+}
+
+// FUNCTION: 0x109E3860
+void cWindow::ClearFlag(DWORD Flag)
+{
+    m_Flags &= ~Flag;
+}
+
+// FUNCTION: 0x109E3880
+bool cWindow::IsSelectable()
+{
+    return m_Selectable && GetState() != WINSTATE_Disabled;
+}
+
+// FUNCTION: 0x109E38A0
+void cWindow::SetSelectable(bool Selectable)
+{
+    m_Selectable = Selectable;
+}
+
+// FUNCTION: 0x109E38C0
+void cWindow::SetType(int Type)
+{
+    m_Type = Type;
+}
+
+// FUNCTION: 0x109E38D0
+int cWindow::GetType()
+{
+    return m_Type;
+}
+
+// FUNCTION: 0x109E38E0
+cWindow* cWindow::GetParent()
+{
+    return m_Parent;
+}
+
+// FUNCTION: 0x109E38F0
+void cWindow::SetParent(cWindow* Parent)
+{
+    m_Parent = Parent;
+    PassInputFlagToParents();
+}
+
+// FUNCTION: 0x109E3910
+const cString& cWindow::GetName()
+{
+    return m_Name;
+}
+
+// FUNCTION: 0x109E3920
+int cWindow::GetState()
+{
+    return m_State;
+}
+
+// FUNCTION: 0x109E3930
+void cWindow::SetPositionMotion(cValueMotion<FVector>* Motion)
+{
+    DeletePositionMotion();
+    m_PositionMotion = Motion;
+}
+
+// FUNCTION: 0x109E3950
+void cWindow::SetRotationMotion(cValueMotion<FRotator>* Motion)
+{
+    DeleteRotationMotion();
+    m_RotationMotion = Motion;
+}
+
+// FUNCTION: 0x109E3970
+void cWindow::SetScaleMotion(cValueMotion<FVector>* Motion)
+{
+    DeleteScaleMotion();
+    m_ScaleMotion = Motion;
+}
+
+// FUNCTION: 0x109E3990
+bool cWindow::HasPositionMotion()
+{
+    return m_PositionMotion != 0;
+}
+
+// FUNCTION: 0x109E39A0
+bool cWindow::HasRotationMotion()
+{
+    return m_RotationMotion != 0;
+}
+
+// FUNCTION: 0x109E39B0
+bool cWindow::HasScaleMotion()
+{
+    return m_ScaleMotion != 0;
+}
+
+// FUNCTION: 0x109E39C0
+cValueMotion<FVector>* cWindow::GetPositionMotion()
+{
+    return m_PositionMotion;
+}
+
+// FUNCTION: 0x109E39D0
+cValueMotion<FVector>* cWindow::GetScaleMotion()
+{
+    return m_ScaleMotion;
+}
+
+// FUNCTION: 0x109E39E0
+bool cWindow::IsPlacedByManager()
+{
+    return !HasFlag(WINFLAG_PlacesOwnActors);
+}
+
+// FUNCTION: 0x109E39F0
+cWindow* cWindow::GetHovered()
+{
+    return m_Hovered;
+}
+
+// FUNCTION: 0x109E3A00
+void cWindow::ApplyState(int State, int OldState)
+{
+    m_State = State;
+}
+
+// FUNCTION: 0x109E48B0
+void cWindow::SetChildFlags(DWORD Flag)
+{
+    for (int i = 0; i < m_Children.m_Count; i++)
+    {
+        if (m_Children[i])
+        {
+            m_Children[i]->SetFlag(Flag);
+            m_Children[i]->SetChildFlags(Flag);
+        }
+    }
+}
+
+// FUNCTION: 0x109E4900
+void cWindow::ClearChildFlags(DWORD Flag)
+{
+    for (int i = 0; i < m_Children.m_Count; i++)
+    {
+        if (m_Children[i])
+        {
+            m_Children[i]->ClearFlag(Flag);
+            m_Children[i]->ClearChildFlags(Flag);
+        }
+    }
+}
+
+// FUNCTION: 0x109E4950
+cString cWindow::GetNeighborName(int Direction)
+{
+    return cString();
+}
+
+// FUNCTION: 0x109E60A0
+void cWindow::SetColor(int State, const FColor& Color)
+{
+    if (m_Colors.m_Count < State + 1)
+        m_Colors.SetCount(State + 1);
+    ((FColor*)m_Colors.m_Items)[State] = Color;
+}
+
+// FUNCTION: 0x109E60E0
+void cWindow::AddChild(cWindow* Child)
+{
+    m_Children.Append(Child);
+}
+
+// FUNCTION: 0x109E66E0
+void cWindow::SetName(const cString& Name)
+{
+    m_Name = Name;
+}
+
+// FUNCTION: 0x10A52A90
+void cWindow::SetVisibility(int Visibility)
+{
+    bool WasVisible = IsVisible();
+    m_Visibility = Visibility;
+    if (IsVisible() != WasVisible)
+        NotifyVisibilityChanged(IsVisible());
+}
+
+// FUNCTION: 0x10B46D40
+bool cWindow::HasPositionMotionWithChildren()
+{
+    if (HasPositionMotion())
+        return true;
+    for (int i = 0; i < m_Children.m_Count; i++)
+    {
+        cWindow* Child = m_Children[i];
+        if (Child && Child->HasPositionMotion())
+            return true;
+    }
+    return false;
+}

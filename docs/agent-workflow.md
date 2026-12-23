@@ -755,6 +755,24 @@ again in each. Matching stopped until that is undone, one game system at a time.
   classes every system shares, then Sonnet on one system each, then Opus
   reviewers who try to prove the names wrong.
 
+| | Before | After the first round (2026-12-23) |
+|---|---|---|
+| Functions in clean files | 12 | 1,879, in 301 files |
+| Functions readable (function and class named) | 1,683 of 7,828 (21.5%) | 3,084 of 7,834 (39.4%) |
+| Classes named | 217 | 598 |
+| Files in `src/Game` | 4,247 | 3,412 |
+
+What the lead does after a round, beyond `land`:
+
+- Merge the pieces of a class that two agents worked on (`GSRope.cpp` and
+  `GSRope_Events.cpp`): 95 files became 44, and none of them stopped matching.
+  Functions that match only next to each other show the original file.
+- `land` warns about a constant the game has twice. The second copy is a
+  `const float` at the top of the original source file, not a number in the
+  code (`GWallReach` in `GState.cpp`).
+- A constructor or destructor used for two addresses means that a class
+  between the two is missing (`cTriggerScriptPart`).
+
 The example is `src/Game/Player/cLockPickController.cpp`: nine files and six
 conflicting copies of one class became one file, and an unknown argument turned
 out to be `AGarrett`, whose script variables name its fields.

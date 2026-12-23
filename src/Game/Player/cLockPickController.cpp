@@ -4,13 +4,16 @@
 #include "T3Player/T3PlayerClasses.h"
 #include "Game/Core/cEngineSystems.h"
 #include "Game/Core/cGameSystems.h"
-#include "Game/Core/cStats.h"
+#include "Game/Core/cGlobalDataManager.h"
 #include "Game/Input/InputInterface.h"
 #include "Game/Input/cForceFeedback.h"
 #include "Game/Player/cLockPickController.h"
 #include "Game/Player/cPlayerAnimator.h"
 #include "Game/UI/cT3LockPickWindowManager.h"
 #include "Game/World/cLockSystem.h"
+
+// The pad always rumbles a little while he probes.
+const float GMinCloseness = 0.1f;
 
 float GetStickMagnitude(float X, float Y);
 bool IsAlignedXY(FVector* A, FVector* B, float Tolerance);
@@ -154,8 +157,8 @@ void cLockPickController::Reset()
 {
     m_ResetPending = false;
     GetAnimator()->Play(ANIM_Rest, -1.0f, 1.0f, 0x101, 0, 0, -1.0f);
-    GetAnimator()->ResetHandler(ANIM_FirstProbe);
-    GetAnimator()->ResetHandler(ANIM_SecondProbe);
+    GetAnimator()->Stop(ANIM_FirstProbe);
+    GetAnimator()->Stop(ANIM_SecondProbe);
     GEngineSystems->m_ForceFeedback->Reset();
     StopSound(SOUND_Count);
 }
@@ -195,13 +198,13 @@ void cLockPickController::UpdateProbing(AGarrett* Garrett)
     if (Distance < 0.95f)
     {
         Closeness = 0.95f - Distance;
-        if (Closeness < 0.1f)
-            Closeness = 0.1f;
+        if (Closeness < GMinCloseness)
+            Closeness = GMinCloseness;
         else if (!IsAlignedXY(&m_PickPosition, &m_SweetSpot, 0.3f))
-            Closeness = 0.1f;
+            Closeness = GMinCloseness;
     }
     else
-        Closeness = 0.1f;
+        Closeness = GMinCloseness;
 
     GEngineSystems->m_ForceFeedback->SetMotors(-1.0f, 0, (int)(Closeness * 60000.0f));
     PlayProbeMotion(Garrett, 1.0f - Closeness);
@@ -224,14 +227,14 @@ void cLockPickController::OnLockPicked(AGarrett* Garrett)
     EndLockPicking(Garrett);
 
     FName Stat("sta_lockspicked", FNAME_Add);
-    int Count = GetStats()->GetValue(Stat);
-    GetStats()->SetValue(Stat, Count + 1);
+    int Count = GetStats()->GetInt(Stat);
+    GetStats()->SetInt(Stat, Count + 1);
     {
         FName TotalStat("sta_lockspickedtotal", FNAME_Add);
         Stat = TotalStat;
     }
-    int Total = GetStats()->GetValue(Stat);
-    GetStats()->SetValue(Stat, Total + 1);
+    int Total = GetStats()->GetInt(Stat);
+    GetStats()->SetInt(Stat, Total + 1);
 }
 
 // The pick is in the sweet spot: hold it there until the tumbler gives.

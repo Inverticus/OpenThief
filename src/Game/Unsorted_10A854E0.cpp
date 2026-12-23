@@ -1,5 +1,6 @@
 // Game/Unsorted_10A854E0.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+
 #include "Core/VTable.h"
 #include "Game/Struct_10AA3520.h"
 #include "Game/Class_10905A90_Member.h"
@@ -170,24 +171,4 @@ void Class_10E6C390::HandleMessage(int Message, int Value, int A, int B)
         }
         break;
     }
-}
-
-// FUNCTION: 0x10A857A0 ?Create@Class_10A857A0@@QAEPAVClass_10E6DA64@@HH@Z
-Class_10E6DA64* Class_10A857A0::Create(int A, int B)
-{
-    DAT_10f46da0->Virtual3(this, 0x26, -1, -1);
-    GetAllocator()->Virtual8(0, 0);
-    Class_10E6DA64* Obj = new(0, 0, 0, 0, 0) Class_10E6DA64;
-    GetAllocator()->Virtual9();
-    if (Unknown04 == 3)
-        Obj->Virtual1(A, 0, 0, B);
-    else
-        Obj->Virtual1(A, 0, 0, B);
-    cIntArray* Arr = Obj->Virtual4();
-    for (int i = 0; i < Arr->Count; i++)
-    {
-        if (Arr->Data[i] != 0)
-            DAT_10f46da0->Virtual1(this, 0x26, Arr->Data[i], -1);
-    }
-    return Obj;
 }

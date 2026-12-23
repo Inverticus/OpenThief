@@ -1,5 +1,6 @@
 // Game/Unsorted_10B398B0.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+
 #include "Core/VTable.h"
 #include "Game/Class_10B399B0.h"
 #include "Game/Class_10B39A70.h"
@@ -37,16 +38,6 @@ public:
     virtual void Virtual55(int A);
 };
 
-// FUNCTION: 0x10B399B0 ?FUN_10b399b0@Class_10B399B0@@QAEXPAVcIntArray@@HH@Z
-void Class_10B399B0::FUN_10b399b0(cIntArray* A, int B, int C)
-{
-    if (A->Unknown00 > 0)
-    {
-        int Index = GetEntries()->GetEntry(A->Unknown08[A->Unknown00 - 1])->m_Index;
-        m_Handlers[Index]->FUN_10b48220(A, B, C);
-    }
-}
-
 // FUNCTION: 0x10B39A70 ?FUN_10b39a70@Class_10B39A70@@QAEXH@Z
 void Class_10B39A70::FUN_10b39a70(int A)
 {
@@ -54,12 +45,4 @@ void Class_10B39A70::FUN_10b39a70(int A)
     for (int i = 0; i < 8; i++)
         m_Handlers[i]->FUN_10b47c90(A);
     Unknown08->Virtual55(A);
-}
-
-// FUNCTION: 0x10B39AB0 ?FUN_10b39ab0@Class_10B39AB0@@QAEMXZ
-float Class_10B39AB0::FUN_10b39ab0()
-{
-    if (!DAT_10f35dec->Unknown08->FUN_10b21560())
-        return Unknown0C;
-    return Unknown1C;
 }

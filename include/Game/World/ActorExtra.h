@@ -1,0 +1,158 @@
+#ifndef GAME_WORLD_ACTOREXTRA_H
+#define GAME_WORLD_ACTOREXTRA_H
+
+#include "Core/VTable.h"
+#include "Engine/EngineClasses.h"
+#include "Game/Core/CoreExtra.h"
+#include "Game/Core/cPropertyTable.h"
+#include <new>
+
+class cAnimListener;
+class USkeletalMeshInstance;
+class Class_10970890;
+struct FRenderObjectMeshStruct;
+
+// Properties the code reads and writes by number.
+enum EActorProperty
+{
+    PROP_CollisionRadius = 0x100042,
+    PROP_CollisionHeight = 0x100043,
+    PROP_FlattenedOnWall = 0x800847,    // Garrett's
+    PROP_BaseFOV = 0x100534,
+    PROP_MechEyeMaxZoomFOV = 0x100775,
+    PROP_MechEyeZoomRate = 0x100776,
+    PROP_MechExeQuickExitZoomRate = 0x100777, // the game's own spelling
+    PROP_IsLadder = 0x8000CA,
+    PROP_IsRope = 0x8000CB,
+    PROP_IsRailing = 0x80048B,
+    PROP_IsLocked = 0x800182,
+    PROP_LockGroup = 0x40183,
+    PROP_KeyOpenStr = 0x40184,          // which locks a key opens
+    PROP_IsMasterKey = 0x800186,
+    PROP_MasterLockGroup = 0x40337,
+    PROP_LockOpenStr = 0x40003CA,       // an array of KeyOpenStr
+    PROP_IsLockPlate = 0x80056A,
+    PROP_DoorController = 0x803B9,      // only doors have one
+    PROP_CityGroup = 0x200084B,         // an ECityGroup, one byte
+    PROP_DynamicPawnLimits = 0x80848,   // ACitySectionPopulationInfo's, a cCityGroupNumbers
+    PROP_MaxAllowedCorpses = 0x200849,  // its corpses in the map before one is recycled
+    PROP_LockPickInfo = 0x8056B,        // FLPInfo
+    PROP_ArrowRefireRate = 0x100588,
+    PROP_AddlMeleeAttackRange = 0x100589,
+    PROP_WeaponVelocity = 0x10058A,
+    PROP_MeleeWeaponRange = 0x10058B,
+    PROP_DontRespawnOnMapLoad = 0x80082E,
+
+    // AEnterMissionInfo's
+    PROP_BriefingFileName = 0x40812,
+    PROP_BriefingVoiceOverSchemaName = 0x40813,
+    PROP_AbortFlag = 0x800814,
+    PROP_HandDrawnMap0 = 0x200815,
+    PROP_HandDrawnMap1 = 0x200816,
+    PROP_HandDrawnMap2 = 0x200817,
+    PROP_HandDrawnMap3 = 0x200818,
+    PROP_HandDrawnMap4 = 0x200819,
+    PROP_PostStartMissionBinkFileName = 0x4081A,
+    PROP_HDMapAdded = 0x200826,
+    PROP_InventoryReplaces = 0x800863,
+    PROP_DisableDifficultySelect = 0x800864,
+
+    PROP_ZoneIsActive = 0x8004EF,       // AZoneProperties' bIsActive
+
+    PROP_Culprit = 0x2047B,             // who caused the actor to be there
+    PROP_Leaving = 0x40800648,          // a pawn's bLeaving
+    PROP_IsOnFire = 0x80028B,
+    PROP_IsBeingPicked = 0x8007CC,      // a lock's bIsBeingPicked
+    PROP_IsFleePointTaken = 0x800709,   // an AAIPathPoint's: an AI is on its way there
+    // AAIPawn's, for cAIBrain::PlayFacialExpression
+    PROP_Face_YellowSearchExpressions = 0x807FA,
+    PROP_Face_RedSearchExpressions = 0x807FB,
+    PROP_Face_SlippingExpressions = 0x807FF,
+    PROP_Face_FatiguedExpressions = 0x80801,
+
+    PROP_LeavingDistance = 0x10064C,    // ALevelInfo's
+
+    PROP_MeshInstance = 0x40020034,
+    PROP_Hidden = 0x40800056,
+
+    PROP_WeaponStance = 0x20000BD,  // a weapon's EWeaponStance, a byte
+
+    PROP_ObjectMesh = 0x80038,          // an FRenderObjectMeshStruct
+    PROP_ObjectMeshArray = 0x4000687,
+    PROP_SkeletalTag = 0x1000029,       // a name
+    PROP_MaterialSkin = 0x4067B,        // a string
+    PROP_StaticMesh = 0x4002002B
+};
+
+// AActor's members that the script class does not declare: Extra(Actor)->GetMeshInstance().
+class AActorExtra : public AActor
+{
+public:
+    USkeletalMeshInstance* GetMeshInstance(); // 0 until the mesh is loaded
+    void UpdateMeshPose(float DeltaTime); // advances the mesh's animations and places its bones
+    ULevel* GetLevel();
+    UMesh* GetMesh();
+    float GetCollisionRadius();
+    float GetCollisionHeight();
+    int SetPropertyValue(int Id, int* Value);
+    void SetIntProperty(int Id, int Value); // converts to the property's type, as does SetByteProperty
+    int HasProperty(int Id, int A);
+    int GetByteProperty(int Id, unsigned char* Value); // for a property of one byte
+    void SetByteProperty(int Id, unsigned char Value); // converts to the property's type
+    // Only for an APawn.
+    void AddAnimListener(cAnimListener* Listener);
+    void RemoveAnimListener(cAnimListener* Listener);
+    bool IsInvisible();                 // InvisibilityEndTime is still to come
+    // Like GetPropertyValue, for a string or an array, and for a structure of 16 bytes.
+    int GetArrayProperty(int Id, FArray* Value);
+    int GetStructProperty(int Id, void* Value);
+    int GetCityGroupNumbers(int Id, struct cCityGroupNumbers* Value); // one int per city group
+    template <class T> void SetStructProperty(int Id, const T* Value)
+    {
+        T* Copy = 0;
+        cPropertyType* Type = GPropertyTable->m_Types[Id & 0xFFFF];
+        Copy = (T*)Type->AllocateValue();
+        new (Copy) T;
+        Type->CopyValue(Copy, Value, 0);
+        HasFlag800();
+        SetPropertyPointer(Id, (void**)&Copy);
+    }
+    int HasFlag800();
+    void SetPropertyPointer(int Id, void** Value);
+
+    void RemoveProperty(int Id);        // its own value, and tells the game
+    void SetMesh(UMesh* NewMesh);
+    int HasOwnProperty(int Id);         // it has a value of its own, not only its class
+    int IsInstance();                   // neither a class nor the default object of one
+    int IsDefaultObject();              // of its class
+    Class_10970890* GetStaticMesh();    // the property StaticMesh
+    void SetHighlighted(int Value);       // also on what the scene draws for it
+};
+
+inline AActorExtra* Extra(AActor* Actor)
+{
+    return (AActorExtra*)Actor;
+}
+
+// AActor's virtual functions whose signature the script class does not know.
+class cActorVirtuals
+{
+public:
+    UNKNOWN_VIRTUALS(0, 69);
+    virtual float GetLightLevel();
+    UNKNOWN_VIRTUALS(70, 15);
+    virtual int GetHealthState();       // 1 or 2 when the pawn is down
+    UNKNOWN_VIRTUALS(86, 2);
+    virtual FVector Virtual88();        // AActor's returns its Location
+    virtual FRotator GetViewRotation();
+};
+
+inline cActorVirtuals* Virtuals(AActor* Actor)
+{
+    return (cActorVirtuals*)Actor;
+}
+
+AActor* CastToActor(UObject* Object);   // 0 if the object is not an actor
+void GetBoneLocationAndRotation(AActor* Actor, int Bone, FVector* Location, FRotator* Rotation);
+
+#endif // GAME_WORLD_ACTOREXTRA_H

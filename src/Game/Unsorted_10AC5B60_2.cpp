@@ -1,5 +1,6 @@
 // Game/Unsorted_10AC5B60_2.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+
 #include "Core/VTable.h"
 #include "Game/Class_1098E330.h"
 #include "Game/Class_10AA3520.h"
@@ -120,30 +121,6 @@ int cVertexBufferInfo::GetField1B0()
     return Field1B0;
 }
 
-// FUNCTION: 0x10AC84B0 ?FUN_10ac84b0@@YGHPAVClass_1098E330@@@Z
-int __stdcall FUN_10ac84b0(Class_1098E330* Obj)
-{
-    int Value = 0;
-    Obj->GetPropertyValue(0x8000ca, &Value);
-    return Value;
-}
-
-// FUNCTION: 0x10AC84E0 ?FUN_10ac84e0@@YGHPAVClass_1098E330@@@Z
-int __stdcall FUN_10ac84e0(Class_1098E330* Obj)
-{
-    int Value = 0;
-    Obj->GetPropertyValue(0x8000cb, &Value);
-    return Value;
-}
-
-// FUNCTION: 0x10AC8510 ?FUN_10ac8510@@YGHPAVClass_1098E330@@@Z
-int __stdcall FUN_10ac8510(Class_1098E330* Obj)
-{
-    int Value = 0;
-    Obj->GetPropertyValue(0x80048b, &Value);
-    return Value;
-}
-
 // FUNCTION: 0x10AC8660 ?FUN_10ac8660@Class_10E6FC78@@QAEPAV1@XZ
 Class_10E6FC78* Class_10E6FC78::FUN_10ac8660()
 {
@@ -158,45 +135,6 @@ Class_10E6FC7C* Class_10E6FC7C::FUN_10ac87c0()
     return this;
 }
 
-// FUNCTION: 0x10AC92E0 ?FUN_10ac92e0@Class_10AC92E0@@QAEXXZ
-void Class_10AC92E0::FUN_10ac92e0()
-{
-    Field05 = 0x1;
-}
-
-// FUNCTION: 0x10AC92F0 ?FUN_10ac92f0@Class_10AC92F0@@QAEXXZ
-void Class_10AC92F0::FUN_10ac92f0()
-{
-    Field05 = 0;
-}
-
-// FUNCTION: 0x10AC9300 ?FUN_10ac9300@Class_10AC9300@@QAEXXZ
-void Class_10AC9300::FUN_10ac9300()
-{
-    Field07 = 1;
-}
-
-// FUNCTION: 0x10AC9310 ?FUN_10ac9310@Class_10AC9310@@QAEXXZ
-void Class_10AC9310::FUN_10ac9310()
-{
-    Field08 = 1;
-}
-
-// FUNCTION: 0x10AC9330 ??0Class_10E6FCF8@@QAE@XZ
-Class_10E6FCF8::Class_10E6FCF8()
-{
-    Unknown04 = 0;
-    Unknown05 = 0;
-    Unknown06 = 0;
-    Unknown07 = 0;
-    Unknown08 = 0;
-    Unknown0C = 0;
-    Unknown10 = 0;
-}
-
-// FUNCTION: 0x10AC9420 ??_GClass_10E6FCF8@@UAEPAXI@Z
-// Compiler-generated: emitted with the class's vtable by 0x10AC9330's definition in this unit.
-
 // FUNCTION: 0x10ACA670 ?FUN_10aca670@Class_10E6FEDC@@QAEPAV1@XZ
 Class_10E6FEDC* Class_10E6FEDC::FUN_10aca670()
 {
@@ -204,69 +142,10 @@ Class_10E6FEDC* Class_10E6FEDC::FUN_10aca670()
     return this;
 }
 
-// FUNCTION: 0x10ACC480 ?FUN_10acc480@@YGHHHH@Z
-int __stdcall FUN_10acc480(int p1, int p2, int p3)
-{
-    return 2;
-}
-
-// FUNCTION: 0x10ACC490 ?FUN_10acc490@Class_10E7007C@@UAEMHHH@Z
-float Class_10E7007C::FUN_10acc490(int a, int b, int c)
-{
-    return DAT_10e58a20;
-}
-
-// FUNCTION: 0x10ACC4A0 ?FUN_10acc4a0@@YGMPAVClass_1098E330@@HH@Z
-float __stdcall FUN_10acc4a0(Class_1098E330* Obj, int, int)
-{
-    float Value = -1.0f;
-    Obj->GetPropertyValue(0x10058a, (int*)&Value);
-    return Value;
-}
-
-// FUNCTION: 0x10ACD6A0 ??0Class_10E700F0@@QAE@XZ
-Class_10E700F0::Class_10E700F0()
-{
-}
-
-// FUNCTION: 0x10ACE450 ?HandleEvent@@YGXHHHH@Z
-void __stdcall HandleEvent(int A, int B, int C, int D)
-{
-    if (A == 0x10)
-        DAT_10f46da0->Virtual5(0x39, B, 0, 0);
-}
-
-// FUNCTION: 0x10ACE4A0 ?FUN_10ace4a0@Class_10E701C8@@QAEXXZ
-void Class_10E701C8::FUN_10ace4a0()
-{
-    *(void**)this = (void*)DAT_10e701c8;
-    FUN_10a4c5f0();
-}
-
-// FUNCTION: 0x10ACFB10 ?FUN_10acfb10@@YGXHPAX@Z
-void __stdcall FUN_10acfb10(int A, void* B)
-{
-    Class_10B82390* Obj = FUN_10acf690(A);
-    if (Obj)
-        Obj->FUN_10b82390(0x8056b, B);
-}
-
 // FUNCTION: 0x10ACFDD0 ?FUN_10acfdd0@@YAXXZ
 void FUN_10acfdd0()
 {
     FUN_10acf940();
-}
-
-// FUNCTION: 0x10AD0040 ?Matches@Class_10ACFDE0@@QAEHHPAUStruct_10AD0040@@@Z
-int Class_10ACFDE0::Matches(int A, Struct_10AD0040* B)
-{
-    return FUN_10acfde0(A, B->UnknownEC == 0 ? 0 : B->UnknownE8);
-}
-
-// FUNCTION: 0x10AD0200 ?FUN_10ad0200@@YAXXZ
-void FUN_10ad0200()
-{
-    FUN_10ad01a0();
 }
 
 // FUNCTION: 0x10AD0900 ?FUN_10ad0900@@YGHHHH@Z

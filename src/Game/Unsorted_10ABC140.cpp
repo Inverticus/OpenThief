@@ -1,5 +1,6 @@
 // Game/Unsorted_10ABC140.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+
 #include "Core/Core.h"
 #include "Game/Class_1098E330.h"
 #include "Game/Class_10ABEA80.h"
@@ -50,70 +51,6 @@ struct Object_10ABC530
 extern "C" double sin(double);
 
 extern "C" double fabs(double);
-
-// FUNCTION: 0x10ABC480 ?FUN_10abc480@@YAMMMM@Z
-float FUN_10abc480(float A, float B, float C)
-{
-    return fabs(2.0f * (B * B) * sin(2.0f * C) / A);
-}
-
-// FUNCTION: 0x10ABC530 ?FUN_10abc530@@YA?AUStruct_10ABC530@@PAUObject_10ABC530@@@Z
-Struct_10ABC530 FUN_10abc530(Object_10ABC530* P)
-{
-    if (P && P->Unknown68)
-        return Struct_10ABC530(0, 0, 0);
-    return Struct_10ABC530(0, 0, 0);
-}
-
-// FUNCTION: 0x10ABC6F0 ?FUN_10abc6f0@@YAXPAUStruct_10ABC6F0@@ABVFVector@@@Z
-void FUN_10abc6f0(Struct_10ABC6F0* Out, const FVector& V)
-{
-    Out->Unknown00 = 1.0f;
-    Out->Unknown04 = FVector(0.0f, 0.0f, 0.0f);
-    Out->Unknown10 = V;
-    Out->Unknown1C = 0x18;
-    Out->Unknown1D = 0;
-    Out->Unknown20 = -1;
-}
-
-// FUNCTION: 0x10ABD7F0 ?FUN_10adb3a0@ASpellProjectile@@UAEXXZ
-void ASpellProjectile::FUN_10adb3a0()
-{
-    if (Unknown0D0)
-    {
-        delete Unknown0D0;
-        Unknown0D0 = 0;
-    }
-    Class_10993EC0::FUN_10adb3a0();
-}
-
-// FUNCTION: 0x10ABE100 ?FUN_10abe100@@YA_NPAVClass_1098E330@@@Z
-bool FUN_10abe100(Class_1098E330* Obj)
-{
-    int Value = 0;
-    Obj->GetPropertyValue(0x800863, &Value);
-    return Value == 1;
-}
-
-// FUNCTION: 0x10ABE130 ?FUN_10abe130@@YA_NPAVClass_1098E330@@@Z
-bool FUN_10abe130(Class_1098E330* Obj)
-{
-    int Value = 0;
-    Obj->GetPropertyValue(0x800864, &Value);
-    return Value == 1;
-}
-
-// FUNCTION: 0x10ABEA80 ?FUN_10abea80@Class_10ABEA80@@QAEXXZ
-void Class_10ABEA80::FUN_10abea80()
-{
-    FUN_10abe270(1);
-}
-
-// FUNCTION: 0x10ABF1F0 ?FUN_10abf1f0@@YAPAHXZ
-int* FUN_10abf1f0()
-{
-    return &DAT_10f35dec->Unknown08->Unknown214;
-}
 
 // FUNCTION: 0x10ABFBB0 ?Clear@Class_10ABFBB0@@QAEPAV1@XZ
 Class_10ABFBB0* Class_10ABFBB0::Clear()

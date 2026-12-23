@@ -5,12 +5,6 @@
 #include "Game/Class_10A288C0.h"
 #include "Game/Class_10A2B480.h"
 
-// FUNCTION: 0x10A243E0 ?FUN_10a243e0@Class_10A243E0@@QAEXPAH@Z
-void Class_10A243E0::FUN_10a243e0(int* p1)
-{
-    Unknown78 = *p1;
-}
-
 // FUNCTION: 0x10A2B480 ?Free@Class_10A2B480@@QAEXXZ
 void Class_10A2B480::Free()
 {

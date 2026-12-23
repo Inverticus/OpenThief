@@ -1,5 +1,6 @@
 // Game/Unsorted_10B4C0A0.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+
 #include "Game/Class_10B39870.h"
 #include "Game/Struct_10B4C2C0.h"
 #include "Game/Struct_10B48890.h"
@@ -68,22 +69,4 @@ void Class_10E7E898::FUN_10b4c2c0(Struct_10B3AF40_Param* A)
     if (!S->FUN_10b83ee0(&Vec, 0))
         S->Unknown14 = Vec;
     Virtual4();
-}
-
-// FUNCTION: 0x10B4CA50 ?ReleaseHandles@Class_10E7EA00@@UAGXXZ
-void __stdcall Class_10E7EA00::ReleaseHandles()
-{
-    Unknown44C = 0;
-    if (Unknown440)
-    {
-        DAT_10f35dec->Unknown64->Virtual6(Unknown440);
-        DAT_10f35dec->Unknown28->Virtual2(Unknown440);
-    }
-    Unknown440 = 0;
-    if (Unknown444)
-    {
-        DAT_10f35dec->Unknown64->Virtual6(Unknown444);
-        DAT_10f35dec->Unknown28->Virtual2(Unknown444);
-    }
-    Unknown444 = 0;
 }

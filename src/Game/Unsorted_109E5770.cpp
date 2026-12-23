@@ -1,5 +1,6 @@
 // Game/Unsorted_109E5770.cpp: functions matched byte for byte, assembled by tools/agent/integrate.py.
 // Declarations above the functions belong in include/ once they settle.
+
 #include "Core/VTable.h"
 #include "Game/cString.h"
 #include "Game/Class_109E5910.h"
@@ -42,33 +43,6 @@ public:
     virtual void Virtual40(int A);
 };
 
-// FUNCTION: 0x109E5770 ?FUN_109e5770@Class_109E5770@@QAEPAVClass_109E5770_Obj@@H@Z
-Class_109E5770_Obj* Class_109E5770::FUN_109e5770(int A)
-{
-    GetAllocator()->Virtual8(0, 0);
-    Class_109E5770_Obj* Found = this->Virtual0(A);
-    GetAllocator()->Virtual9();
-    if (Found)
-    {
-        Found->Virtual40(A);
-        return Found;
-    }
-    GetAllocator()->Virtual8(0, 0);
-    Found = FUN_109e49c0(A);
-    GetAllocator()->Virtual9();
-    if (Found)
-        Found->Virtual40(A);
-    return Found;
-}
-
-// FUNCTION: 0x109E5910 ?IsAbsolute@Class_109E5910@@QAEHABVcString@@@Z
-int Class_109E5910::IsAbsolute(const cString& Name)
-{
-    if (!FUN_10af36e0(Name.Unknown00 ? Name.Unknown00 : DAT_10e47660, "ABSOLUTE"))
-        return 1;
-    return FUN_10af36e0(Name.Unknown00 ? Name.Unknown00 : DAT_10e47660, "RELATIVE") != 0;
-}
-
 // FUNCTION: 0x109E59D0 ?FindEntry@Class_109E59D0@@QAEPAUEntry_10C32C30@@PAH@Z
 Entry_10C32C30* Class_109E59D0::FindEntry(int* Key)
 {
@@ -80,13 +54,4 @@ Entry_10C32C30* Class_109E59D0::FindEntry(int* Key)
         Entry = Found;
     }
     return Entry;
-}
-
-// FUNCTION: 0x109E60E0 ?AddValue@Class_10E5B2C0@@UAEXH@Z
-void Class_10E5B2C0::AddValue(int Value)
-{
-    cIntArray* List = &m_Values;
-    int Index = List->Count;
-    List->SetCount(Index + 1);
-    List->Data[Index] = Value;
 }
