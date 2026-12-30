@@ -110,10 +110,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource/grenze@npm:^5.3.1":
-  version: 5.3.1
-  resolution: "@fontsource/grenze@npm:5.3.1"
-  checksum: 10c0/a330894e86d40289d67db16ac4ae60ec8f70b619e5d638056afea9e685d6e48cf52ed0a985076f01df9b178fcbae4e2336ba094c8de7dd9a08583d2f9f160686
+"@fontsource/grenze@npm:^6.0.0":
+  version: 6.0.0
+  resolution: "@fontsource/grenze@npm:6.0.0"
+  checksum: 10c0/d38f540230dc966bf5b0d5e9e50a150604c0851c7281a4dd452fa4eaa902bceb0f62fa94c8bff206c7be0ce8516e56f4e73adc5762ab5b7ed29db3e985ce9c0b
   languageName: node
   linkType: hard
 
@@ -2285,7 +2285,7 @@ __metadata:
   dependencies:
     "@eslint/js": "npm:^10.0.1"
     "@fontsource/barlow": "npm:^5.3.1"
-    "@fontsource/grenze": "npm:^5.3.1"
+    "@fontsource/grenze": "npm:^6.0.0"
     "@sveltejs/ts-content-mapper": "npm:^0.2.2"
     "@sveltejs/vite-plugin-svelte": "npm:^7.4.0"
     "@tauri-apps/api": "npm:^2.13.0"
