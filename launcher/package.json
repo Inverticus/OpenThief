@@ -16,7 +16,7 @@
     "tauri": "node scripts/tauri.js"
   },
   "dependencies": {
-    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow": "^6.0.0",
     "@fontsource/grenze": "^5.3.1",
     "@tauri-apps/api": "^2.13.0",
     "@tauri-apps/plugin-dialog": "^2.9.0",

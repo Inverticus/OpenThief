@@ -103,10 +103,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource/barlow@npm:^5.3.1":
-  version: 5.3.1
-  resolution: "@fontsource/barlow@npm:5.3.1"
-  checksum: 10c0/9d0727aad386d50ef865ff61bea40a2e2c2363032bb7c87a07cd88f93a843b170ba8c7467b60ee392483560f46b41dc3a051a4108b251c147aee40013696fc48
+"@fontsource/barlow@npm:^6.0.0":
+  version: 6.0.0
+  resolution: "@fontsource/barlow@npm:6.0.0"
+  checksum: 10c0/191614abf5b084ebcd35dadb7f907dcf79d0d1c87c63f4853a4823875f7087f358d145c981a4a164a975fbfd451d4e61121ea8d0ad1c0407b67aa62000e9d634
   languageName: node
   linkType: hard
 
@@ -2284,7 +2284,7 @@ __metadata:
   resolution: "t3sdk-launcher@workspace:."
   dependencies:
     "@eslint/js": "npm:^10.0.1"
-    "@fontsource/barlow": "npm:^5.3.1"
+    "@fontsource/barlow": "npm:^6.0.0"
     "@fontsource/grenze": "npm:^5.3.1"
     "@sveltejs/ts-content-mapper": "npm:^0.2.2"
     "@sveltejs/vite-plugin-svelte": "npm:^7.4.0"
